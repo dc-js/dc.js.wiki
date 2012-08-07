@@ -4,6 +4,7 @@
 * elastic x axis support
 * improved bar chart position accuracy
 * renderlet support for injecting custom rendering logic
+* chart scoping support with update/redraw group
 * grid lines support on all coordinate charts
 
 ## 0.6 release - Aug 01, 2012
