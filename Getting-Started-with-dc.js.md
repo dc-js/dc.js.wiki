@@ -1,3 +1,5 @@
+For reference full working example here: http://jsbin.com/anuted/1/edit
+
 
     var pieChartValue = dc.pieChart("#pie-chart-value")
             .width(250)
