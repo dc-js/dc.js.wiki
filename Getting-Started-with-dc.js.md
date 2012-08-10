@@ -46,6 +46,11 @@ TODO: what handles the callbacks for interaction with the chart?
             })
             .renderTitle(true);
 The last method renders all registered charts.
+
     dc.renderAll();
 
-Changing the data we can see that crossfilter is aggregating the count of id:2 and adjusts the pie chart appropriately: http://jsbin.com/anuted/2/edit
+Changing the data we can see that crossfilter is aggregating the count of id:2 and adjusts the pie chart appropriately: 
+
+    [{"color": "red", "id": 1, "value": 2}, {"color": "green", "id": 2, "value": 1},{"color": "red", "id": 3, "value": 2}, {"color": "green", "id": 2, "value": 1}]
+
+Update here: http://jsbin.com/anuted/2/edit
