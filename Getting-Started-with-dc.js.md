@@ -3,8 +3,10 @@ For reference full working example here: http://jsbin.com/anuted/1/edit
 ### Reference: 
 
 
-d3.js tutorial: 
-crossfilter example: 
+d3.js introduction: http://vimeo.com/35005701 
+
+TODO: need a better example for crossfilter
+crossfilter example: http://square.github.com/crossfilter/
 
 ### Creating Dimensions:
 
@@ -16,13 +18,20 @@ Create the initial crossfilter object
 
     var data = crossfilter(json);
 
-Define a data dimension, here we are creating a dimension on the id attribute
+Define a data dimension, here we are creating a dimension on the id attribute, the dimension method will iterate through every object in the json array and use the id attribute to sort the data.
 
     var idDimension = data.dimension(function(d){
          return d.id
       });
 
 ### Rendering the charts:
+
+This is where the association between dimensions and svg happens. The critical sections are .dimension and .group
+
+.group() call .all() on the object passed to it.  In this case valueDimension.all() returns a 2 element array since we only have 2 ids.
+
+TODO: what handles the callbacks for interaction with the chart?
+
 
 
     var pieChartValue = dc.pieChart("#pie-chart-value")
@@ -36,5 +45,5 @@ Define a data dimension, here we are creating a dimension on the id attribute
                 return d.data.key + ": " + d.data.value;
             })
             .renderTitle(true);
-
+The last method renders all registered charts.
     dc.renderAll();
