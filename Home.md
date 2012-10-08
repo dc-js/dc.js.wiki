@@ -8,7 +8,7 @@
 * introduced bubble overlay chart
 * switch data-table widget from using block elements to table
 * updated dc.css structure for better re-usability
-* added [crime in major Canadian cities](http://nickqizhu.github.com/dc.js/crime/index.html)
+* added [crime in major Canadian cities](http://nickqizhu.github.com/dc.js/crime/index.html) example 
 
 ## 0.8 release - Aug 17, 2012
 * data driven coloring
