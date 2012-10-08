@@ -8,6 +8,7 @@
 * introduced bubble overlay chart
 * switch data-table widget from using block elements to table
 * updated dc.css structure for better re-usability
+* introduced brush off mode and tooltip support on all coordinate grid charts (line, bar, and bubble chart)
 * added [crime in major Canadian cities](http://nickqizhu.github.com/dc.js/crime/index.html) example 
 
 ## 0.8 release - Aug 17, 2012
