@@ -1,7 +1,7 @@
 # Release Notes
 
 ## 0.9.1 release - Oct 08, 2012
-* major bug fixes to correctly handling of crossfilter.add()
+* major bug fixes to correctly handle crossfilter.add()
 * minor bug fixes and enhancement
 
 ## 0.9 release - Sept 15, 2012
