@@ -1,24 +1,50 @@
 The entire dc.js library is scoped under **dc** name space. It does not introduce anything else into the global name space. 
 
+### Function Chain
+Majority of dc functions are designed to allow function chaining, meaning it will return the current chart instance whenever it is appropriate. Therefore configuration of a chart can be written in the following style.
+```js
+chart.width(300)
+    .height(300)
+    .filter("sunday")
+```
+The API references will highlight the fact if a particular function is not chainable. 
+
 ## Base Chart
 Base chart is an abstract functional object representing a basic dc chart object for all chart and widget implementation. Every function on base chart are also inherited available on all concrete chart implementation in dc library. 
 
 #### .width([value])
-Set or get width attribute of a chart. If the value is given, then it will be used as the new width and a reference to the current chart instance will be returned to allow function chaining. 
+Set or get width attribute of a chart. If the value is given, then it will be used as the new width.
 
 If no value specified then value of the current width attribute will be returned. 
 
 #### .height([value])
-Set or get height attribute of a chart. If the value is given, then it will be used as the new height and a reference to the current chart instance will be returned to allow function chaining.
+Set or get height attribute of a chart. If the value is given, then it will be used as the new height.
 
 If no value specified then value of the current height attribute will be returned. 
 
 #### .dimension([value])
-Set or get dimension attribute of a chart. In dc a dimension can be any valid [crossfilter dimension](https://github.com/square/crossfilter/wiki/API-Reference#wiki-dimension). If the value is given, then it will be used as the new dimension and a reference to the current chart instance will be returned to allow function chaining.
+Set or get dimension attribute of a chart. In dc a dimension can be any valid [crossfilter dimension](https://github.com/square/crossfilter/wiki/API-Reference#wiki-dimension). If the value is given, then it will be used as the new dimension.
 
 If no value specified then the current dimension will be returned. 
 
 #### .group([value])
-Set or get group attribute of a chart. In dc a group is a [crossfilter group](https://github.com/square/crossfilter/wiki/API-Reference#wiki-group). Usually the group should be created from the particular dimension associated with the same chart. If the value is given, then it will be used as the new group and a reference to the current chart instance will be returned to allow function chaining.
+Set or get group attribute of a chart. In dc a group is a [crossfilter group](https://github.com/square/crossfilter/wiki/API-Reference#wiki-group). Usually the group should be created from the particular dimension associated with the same chart. If the value is given, then it will be used as the new group.
 
 If no value specified then the current group will be returned. 
+
+#### .filterAll()
+Clear all filters associated with this chart. 
+
+#### .select(selector)
+Execute in scope d3 single selection using the given selector and return d3 selection result. Roughly the same as:
+```js
+d3.select("#chart-id").select(selector);
+```
+This function is **not chainable** since it does not return a chart instance; however the d3 selection result is chainable from d3's perspective.
+
+#### .selectAll(selector)
+Execute in scope d3 selectAll using the given selector and return d3 selection result. Roughly the same as:
+```js
+d3.select("#chart-id").selectAll(selector);
+```
+This function is **not chainable** since it does not return a chart instance; however the d3 selection result is chainable from d3's perspective.
