@@ -4,7 +4,7 @@ dc.js is a multi-dimensional charting library built to work natively with crossf
 
 * [Release Notes](wiki/Releases-Notes)
 * [Example Site](http://nickqizhu.github.com/dc.js/)
-* [API Doc](wiki/Api-Doc)
+* [API Doc](wiki/API)
 
 ## Dependencies
 
