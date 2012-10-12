@@ -8,12 +8,10 @@ dc.js is a multi-dimensional charting library built to work natively with crossf
 
 ## How to install
 
-Install with npm
---------------------
+### Install with npm
 npm install dc
 
-Install without npm
---------------------
+### Install without npm
 Download
 * [d3.js](https://github.com/mbostock/d3)
 * [crossfilter.js](https://github.com/square/crossfilter)
