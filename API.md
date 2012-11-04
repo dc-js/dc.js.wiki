@@ -68,6 +68,20 @@ Turn on/off optional control elements within the root element. dc.js currently s
 #### .transitionDuration([duration])
 Set or get animation transition duration(in milliseconds) for specific chart instance. Default duration is 750ms. 
 
+#### .render()
+Invoke this method will force the chart to re-render everything from scratch. Generally it should be only used to render the chart for the first time on the page or if you want to make sure everything is redrawn from scratch instead of relying on the default incremental redrawing behaviour. 
+
+#### .redraw()
+Calling redraw will cause the chart to re-render delta in data change incrementally. If there is no change in the underlying data dimension then calling this method will have no effect on the chart. Most of the chart interaction in dc library will automatically trigger this method through its internal event engine, therefore you only need to manually invoke this function if data is manipulated outside of dc's control; for example if data is loaded on a periodic basis in the background using crossfilter.add(). 
+
+#### .keyAccessor([keyAccessorFunction])
+Set or get the key accessor function. Key accessor function is used to retrieve key value in crossfilter group. Key values are used differently in different charts, for example keys correspond to slices in pie chart, bubbles in bubble chart, and x axis value in grid coordinate chart.
+```js
+// default key accessor
+chart.keyAccessor(function(d) { return d.key; });
+// custom key accessor for a multi-value crossfilter reduction
+chart.keyAccessor(function(p) { return p.value.absGain; });
+```
 
 ## Color Chart [Abstract]
 Color chart is an abstract chart functional class created to provide universal coloring support as a mix-in for any concrete chart implementation.
