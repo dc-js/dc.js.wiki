@@ -107,10 +107,21 @@ Filter the chart by the given value or return the current filter if the input pa
 ```js
 // filter by a single string 
 chart.filter("Sunday");
+// filter by a single age
+chart.filter(18);
 ```
 
 #### .hasFilter()
 Check whether is an active filter associated with particular chart instance. This function is **not chainable**.
 
+## Stackable Chart [Abstract]
+Stackable chart is an abstract chart introduced to provide cross-chart support of stackability.
 
-
+#### .stack(group[, retriever])
+Stack a new crossfilter group into this chart with optionally a custom value retriever. All stacks in the same chart will share the same key accessor therefore share the same set of keys. In more concrete words, imagine in a stacked bar chart all bars will be positioned using the same set of keys on the x axis while stacked vertically.
+```js
+// stack group using default accessor
+chart.stack(valueSumGroup)
+// stack group using custom accessor
+.stack(avgByDayGroup, function(d){return d.value.avgByDay;});
+```
