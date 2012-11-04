@@ -64,3 +64,6 @@ Set or get filter printer function. Filter printer function is used to generate 
 Turn on/off optional control elements within the root element. dc.js currently support the following html control elements.
 * root.selectAll(".reset") elements are turned on if the chart has an active filter. This type of control elements are usually used to store reset link to allow user to reset filter on a certain chart. This element will be turned off automatically if the filter is cleared.
 * root.selectAll(".filter") elements are turned on if the chart has an active filter. The text content of this element is then replaced with the current filter value using the filter printer function. This type of element will be turned off automatically if the filter is cleared.
+
+#### .transitionDuration([duration])
+Set or get animation transition duration(in milliseconds) for specific chart instance. Default duration is 750ms. 
