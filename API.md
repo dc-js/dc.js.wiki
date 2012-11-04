@@ -70,7 +70,7 @@ Set or get animation transition duration(in milliseconds) for specific chart ins
 
 
 ## Color Chart [Abstract]
-Color chart is an abstract chart object created to provide universal coloring support as a mix-in. 
+Color chart is an abstract chart functional class created to provide universal coloring support as a mix-in for any concrete chart implementation.
 
 #### .colors([colorScale or colorArray])
 Retrieve current color scale or set a new color scale. This function accepts both d3 color scale and arbitrary color array. By default d3.scale.category20c() is used.
@@ -98,3 +98,19 @@ chart.colorDomain([0, 11])
 // custom domain for day of year 
 chart.colorDomain([0, 364])
 ```
+
+## Single Selection Chart [Abstract]
+Single selection chart is an abstract functional class created to provide cross-chart support for single value filtering capability. 
+
+#### .filter([filterValue])
+Filter the chart by the given value or return the current filter if the input parameter is missing. 
+```js
+// filter by a single string 
+chart.filter("Sunday");
+```
+
+#### .hasFilter()
+Check whether is an active filter associated with particular chart instance. This function is **not chainable**.
+
+
+
