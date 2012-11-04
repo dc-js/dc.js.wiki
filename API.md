@@ -11,7 +11,7 @@ chart.width(300)
 ```
 The API references will highlight the fact if a particular function is not chainable. 
 
-## Base Chart
+## Base Chart [Abstract]
 Base chart is an abstract functional object representing a basic dc chart object for all chart and widget implementation. Every function on base chart are also inherited available on all concrete chart implementation in dc library. 
 
 #### .width([value])
@@ -67,3 +67,24 @@ Turn on/off optional control elements within the root element. dc.js currently s
 
 #### .transitionDuration([duration])
 Set or get animation transition duration(in milliseconds) for specific chart instance. Default duration is 750ms. 
+
+
+## Color Chart [Abstract]
+Color chart is an abstract chart object created to provide universal coloring support as a mix-in. 
+
+#### .colors([colorScale or colorArray])
+Retrieve current color scale or set a new color scale. This function accepts both d3 color scale and arbitrary color array. By default d3.scale.category20c() is used.
+```js
+// colors example
+chart.colors(d3.scale.category20b());
+chart.colors(["#a60000","#ff0000", "#ff4040","#ff7373","#67e667","#39e639","#00cc00"]);
+```
+
+#### .colorAccessor([colorAccessorFunction])
+Set or get color accessor function. This function will be used to map a data point on crossfilter group to a specific color value on the color scale. Default implementation of this function simply returns the next color on the scale using the index of a group. 
+```js
+// default index based color accessor
+.colorAccessor(function(d, i){return i;})
+// color accessor for a multi-value crossfilter reduction
+.colorAccessor(function(d){return d.value.absGain;})
+```
