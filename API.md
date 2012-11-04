@@ -75,8 +75,9 @@ Color chart is an abstract chart object created to provide universal coloring su
 #### .colors([colorScale or colorArray])
 Retrieve current color scale or set a new color scale. This function accepts both d3 color scale and arbitrary color array. By default d3.scale.category20c() is used.
 ```js
-// colors example
+// color scale
 chart.colors(d3.scale.category20b());
+// arbitrary color array
 chart.colors(["#a60000","#ff0000", "#ff4040","#ff7373","#67e667","#39e639","#00cc00"]);
 ```
 
@@ -87,4 +88,13 @@ Set or get color accessor function. This function will be used to map a data poi
 .colorAccessor(function(d, i){return i;})
 // color accessor for a multi-value crossfilter reduction
 .colorAccessor(function(d){return d.value.absGain;})
+```
+
+#### .colorDomain([domain])
+Set or get the current domain for the color mapping function. This allows user to provide a custom domain for the mapping function used to map the return value of the colorAccessor function to the target color range calculated based on the color scale.
+```js
+// custom domain for month of year 
+chart.colorDomain([0, 11])
+// custom domain for day of year 
+chart.colorDomain([0, 364])
 ```
