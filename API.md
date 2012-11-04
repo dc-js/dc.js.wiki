@@ -50,3 +50,17 @@ Execute in scope d3 selectAll using the given selector and return d3 selection r
 d3.select("#chart-id").selectAll(selector);
 ```
 This function is **not chainable** since it does not return a chart instance; however the d3 selection result is chainable from d3's perspective.
+
+#### .root([rootElement])
+Returns the root element which a chart resides. Usually it will be the parent div element where svg was created. You can also pass in a new root element however this is usually handled as part of the dc internal. Resetting root element on a chart outside dc internal might have unexpected consequences.
+
+#### .svg([svgElement])
+Returns the top svg element for this specific chart. You can also pass in a new svg element however this is usually handled as part of the dc internal. Resetting svg element on a chart outside dc internal might have unexpected consequences.
+
+#### .filterPrinter([filterPrinterFunction])
+Set or get filter printer function. Filter printer function is used to generate human friendly text for filter value(s) associated with the chart instance. By default dc charts shipped with a default filter printer implementation dc.printers.filter that provides simple printing support for both single value and ranged filters.
+
+#### .turnOnControls() & .turnOffControls
+Turn on/off optional control elements within the root container element. dc.js currently support the following html control elements.
+* root.selectAll(".reset") elements is turned on if the chart has an active filter associated with. This control element is usually used to store reset link to allow user to reset filter on a certain chart. This element will be turned off automatically if the filter is cleared.
+* root.selectAll(".filter") element is turned on if the chart has an active filter associated with. The text content of this element is then replaced with the current filter value using the filter printer function set on the chart instance. This element will be turned off automatically if the filter is cleared.
