@@ -75,12 +75,63 @@ Invoke this method will force the chart to re-render everything from scratch. Ge
 Calling redraw will cause the chart to re-render delta in data change incrementally. If there is no change in the underlying data dimension then calling this method will have no effect on the chart. Most of the chart interaction in dc library will automatically trigger this method through its internal event engine, therefore you only need to manually invoke this function if data is manipulated outside of dc's control; for example if data is loaded on a periodic basis in the background using crossfilter.add(). 
 
 #### .keyAccessor([keyAccessorFunction])
-Set or get the key accessor function. Key accessor function is used to retrieve key value in crossfilter group. Key values are used differently in different charts, for example keys correspond to slices in pie chart, bubbles in bubble chart, and x axis value in grid coordinate chart.
+Set or get the key accessor function. Key accessor function is used to retrieve key value in crossfilter group. Key values are used differently in different charts, for example keys correspond to slices in pie chart and x axis position in grid coordinate chart.
 ```js
 // default key accessor
 chart.keyAccessor(function(d) { return d.key; });
 // custom key accessor for a multi-value crossfilter reduction
 chart.keyAccessor(function(p) { return p.value.absGain; });
+```
+
+#### .valueAccessor([valueAccessorFunction])
+Set or get the value accessor function. Value accessor function is used to retrieve value in crossfilter group. Group values are used differently in different charts, for example group values correspond to slices size in pie chart and y axis position in grid coordinate chart.
+```js
+// default value accessor
+chart.valueAccessor(function(d) { return d.value; });
+// custom value accessor for a multi-value crossfilter reduction
+chart.valueAccessor(function(p) { return p.value.percentageGain; });
+```
+
+#### .label([labelFunction])
+Set or get the label function. Chart class will use this function to render label for each child element in the chart, i.e. a slice in a pie chart or a bubble in a bubble chart. Not every chart supports label function for example bar chart and line chart do not use this function at all.
+```js
+// default label function just return the key
+chart.label(function(d) { return d.key; });
+// label function has access to the standard d3 data binding and can get quite complicated
+chart.label(function(d) { return d.data.key + "(" + Math.floor(d.data.value / all.value() * 100) + "%)"; });
+```
+
+#### .renderLabel(boolean)
+Turn on/off label rendering
+
+#### .title([titleFunction])
+Set or get the title function. Chart class will use this function to render svg title(usually interrupted by browser as tooltips) for each child element in the chart, i.e. a slice in a pie chart or a bubble in a bubble chart. Almost every chart supports title function however in grid coordinate chart you need to turn off brush in order to use title otherwise the brush layer will block tooltip trigger.
+```js
+// default title function just return the key
+chart.title(function(d) { return d.key + ": " + d.value; });
+// title function has access to the standard d3 data binding and can get quite complicated
+chart.title(function(p) {
+    return p.key.getFullYear()
+        + "\n"
+        + "Index Gain: " + numberFormat(p.value.absGain) + "\n"
+        + "Index Gain in Percentage: " + numberFormat(p.value.percentageGain) + "%\n"
+        + "Fluctuation / Index Ratio: " + numberFormat(p.value.fluctuationPercentage) + "%";
+});
+```
+
+#### .renderTitle(boolean)
+Turn on/off title rendering
+
+#### .renderlet(renderletFunction)
+Renderlet is similar to an event listener on rendering event. Multiple renderlets can be added to an individual chart. Every time when chart is rerendered or redrawn renderlet then will be invoked right after the chart finishes its own drawing routine hence given you a way to override or modify certain behaviour. Renderlet function accepts the chart instance as the only input parameter and you can either rely on dc API or use raw d3 to achieve pretty much any effect. 
+```js
+// renderlet function
+chart.renderlet(function(chart){
+    // mix of dc API and d3 manipulation
+    chart.select("g.y").style("display", "none");
+    // its a closure so you can also access other chart variable available in the closure scope
+    moveChart.filter(chart.filter());
+});
 ```
 
 ## Color Chart [Abstract]
