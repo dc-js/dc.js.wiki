@@ -1,4 +1,4 @@
-### [Work in Progresss]
+### [Work in Progress]
 
 The entire dc.js library is scoped under **dc** name space. It does not introduce anything else into the global name space. 
 
@@ -190,3 +190,22 @@ chart.stack(valueSumGroup)
 // stack group using custom accessor
 .stack(avgByDayGroup, function(d){return d.value.avgByDay;});
 ```
+
+## Pie Chart [Concrete] < Single Selection Chart < Color Chart < Base Chart 
+This chart is a concrete pie chart implementation usually used to visualize small number of categorical distributions. Pie chart implementation uses keyAccessor to generate slices, and valueAccessor to calculate the size of each slice(key) relatively to the total sum of all values. 
+
+## .radius([radius])
+Get or set the radius on a particular pie chart instance. Default radius is 90px.
+
+## .innerRadius([innerRadius])
+Get or set the inner radius on a particular pie chart instance. If inner radius is greater than 0px then the pie chart will be essentially rendered as a donut chart. Default inner radius is 0px.
+
+## .cx()
+Get center x coordinate position.
+
+## .cy()
+Get center y coordinate position. 
+
+## .minAngelForLabel([minAngle]) 
+Get or set the minimal slice angle for label rendering. Any slice with a smaller angle will not render slice label. Default min angel is 0.5.
+
