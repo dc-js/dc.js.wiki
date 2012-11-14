@@ -219,10 +219,10 @@ Get or set the radius on a particular pie chart instance. Default radius is 90px
 Get or set the inner radius on a particular pie chart instance. If inner radius is greater than 0px then the pie chart will be essentially rendered as a donut chart. Default inner radius is 0px.
 
 #### .cx()
-Get center x coordinate position.
+Get center x coordinate position. This function is **not chainable**. 
 
 #### .cy()
-Get center y coordinate position. 
+Get center y coordinate position. This function is **not chainable**.
 
 #### .minAngelForLabel([minAngle]) 
 Get or set the minimal slice angle for label rendering. Any slice with a smaller angle will not render slice label. Default min angel is 0.5.
