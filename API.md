@@ -10,6 +10,7 @@ The entire dc.js library is scoped under **dc** name space. It does not introduc
 * [Pie Chart [concrete] < Single Selection Chart < Color Chart < Base Chart](#pie-chart)
 * [Bar Chart [concrete] < Stackable Chart < CoordinateGrid Chart](#bar-chart)
 * [Line Chart [concrete] < Stackable Chart < CoordinateGrid Chart](#line-chart)
+* [Composite Chart [concrete] < CoordinateGrid Chart](#composite-chart)
 
 ### Function Chain
 Majority of dc functions are designed to allow function chaining, meaning it will return the current chart instance
@@ -381,3 +382,33 @@ Concrete line/area chart implementation.
 
 #### .dotRadius([dotRadius])
 Get or set the radius (in px) for data points. Default dot radius is 5.
+
+## <a name="composite-chart" href="#composite-chart">#</a> Composite Chart [Concrete] < [CoordinateGrid Chart](#coordinate-grid-chart)
+Composite chart is a special kind of chart that resides somewhere between abstract and concrete charts. It does not
+generate data visualization directly, but rather working with other concrete charts to do the job. You can essentially
+overlay(compose) different bar/line/area charts in a single composite chart to achieve some quite flexible charting
+effects.
+
+#### .compose(<charts array>)
+Combine the given charts into one single composite coordinate grid chart.
+
+```js
+// compose the given charts in the array into one single composite chart
+moveChart.compose([
+    // when creating sub-chart you need to pass in the parent chart
+    dc.lineChart(moveChart)
+        .group(indexAvgByMonthGroup) // if group is missing then parent's group will be used
+        .valueAccessor(function(d){return d.value.avg;})
+        // most of the normal functions will continue to work in a composed chart
+        .renderArea(true)
+        .stack(monthlyMoveGroup, function(d){return d.value;})
+        .title(function(d){
+            var value = d.value.avg?d.value.avg:d.value;
+            if(isNaN(value)) value = 0;
+            return dateFormat(d.key) + "\n" + numberFormat(value);
+        }),
+    dc.barChart(moveChart)
+        .group(volumeByMonthGroup)
+        .centerBar(true)
+]);
+```
