@@ -370,10 +370,10 @@ Default min angel is 0.5.
 ## <a name="bar-chart" href="#bar-chart">#</a> Bar Chart [Concrete] < [Stackable Chart](#stackable-chart) < [CoordinateGrid Chart](#coordinate-grid-chart)
 Concrete bar chart/histogram implementation.
 
-#### .centerBar(<boolean>)
+#### .centerBar(boolean)
 Whether the bar chart will render each bar centered around the data position on x axis. Default to false.
 
-#### .gap(<gapBetweenBars>)
+#### .gap(gapBetweenBars)
 Manually set fixed gap (in px) between bars instead of relying on the default auto-generated gap. By default bar chart
 implementation will calculate and set the gap automatically based on the number of data points and the length of the x axis.
 
@@ -389,7 +389,7 @@ generate data visualization directly, but rather working with other concrete cha
 overlay(compose) different bar/line/area charts in a single composite chart to achieve some quite flexible charting
 effects.
 
-#### .compose(<charts array>)
+#### .compose(subChartArray)
 Combine the given charts into one single composite coordinate grid chart.
 
 ```js
