@@ -1,5 +1,14 @@
 # Release Notes
 
+## 1.0 release - Dec 04, 2012
+* updated example site
+* introduced [API reference](API)
+* scoped dc css classes under "dc" prefix to avoid conflict
+* removed pie chart slice reordering - contributed by [Sean Bell](https://github.com/seanbell)
+* introduce smooth axis rescaling - contributed by [Sean Bell](https://github.com/seanbell)
+* fixed issue when clicking on bar chart outside of brush - contributed by [Sean Bell](https://github.com/seanbell)
+* introduced the ability to use custom projection in choropleth chart  - contributed by [Paul English](https://github.com/nrub)
+
 ## 0.9.1 release - Oct 08, 2012
 * major bug fixes to correctly handle crossfilter.add()
 * minor bug fixes and enhancement
