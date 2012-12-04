@@ -1,5 +1,3 @@
-### [Work in Progress]
-
 The entire dc.js library is scoped under **dc** name space. It does not introduce anything else into the global name space.
 
 * [Base Chart [abstract]](#base-chart)
