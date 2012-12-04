@@ -1,7 +1,7 @@
 # Release Notes
 
 ## 1.0 release - Dec 04, 2012
-* updated example site
+* updated [example site](http://nickqizhu.github.com/dc.js/)
 * introduced [API reference](API)
 * scoped dc css classes under "dc" prefix to avoid conflict
 * removed pie chart slice reordering - contributed by [Sean Bell](https://github.com/seanbell)
