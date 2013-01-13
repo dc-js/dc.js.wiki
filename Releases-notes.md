@@ -1,5 +1,13 @@
 # Release Notes
 
+## 1.1 release - Jan 13, 2013
+* context+focus ability on coordinate grid chart 
+* updated [NASDAQ example](http://nickqizhu.github.com/dc.js/) with focus and zoom demo
+* listeners support for {preRender, postRender, preRedraw, postRedraw, filtered} events
+* ordinal scale support on bar chart and line chart
+* fixed area chart drawing issue when new data is added in crossfilter - contribued by [Steven Lindberg](https://github.com/slindberg)
+* many minor bug fixes and enhancement (see issue [details](https://github.com/NickQiZhu/dc.js/issues?milestone=6&sort=created&state=closed))
+
 ## 1.0 release - Dec 04, 2012
 * updated [example site](http://nickqizhu.github.com/dc.js/)
 * created [API reference](API)
