@@ -1,5 +1,3 @@
-### [Work in Progress]
-
 The entire dc.js library is scoped under **dc** name space. It does not introduce anything else into the global name space.
 
 * [Base Chart [abstract]](#base-chart)
@@ -351,6 +349,19 @@ Turn on/off the brush based in-place range filter. When the brush is on then use
 across the chart to perform range filtering based on the extend of the brush. However turning on brush filter will essentially
 disable other interactive elements on the chart such as the highlighting, tool-tip, and reference lines on a chart. Default
 value is "true".
+
+#### .focus([range])
+Zoom this chart to focus on the given range. The given range should be an array containing only 2 element([start, end])
+defining an range in x domain. If the range is not given or set to null, then the zoom will be reset.
+```js
+chart.renderlet(function(chart){
+    // smooth the rendering through event throttling
+    dc.events.trigger(function(){
+        // focus some other chart to the range selected by user on this chart
+        someOtherChart.focus(chart.filter());
+    });
+})
+```
 
 ## <a name="pie-chart" href="#pie-chart">#</a> Pie Chart [Concrete] < [Single Selection Chart](#single-selection-chart) < [Color Chart](#color-chart) < [Base Chart](#base-chart)
 This chart is a concrete pie chart implementation usually used to visualize small number of categorical distributions.
@@ -802,7 +813,7 @@ allows the library to smooth out the rendering by throttling event flood and onl
 chart.renderlet(function(chart){
     // smooth the rendering through event throttling
     dc.events.trigger(function(){
-        // focus some other chart to range selected by user on this chart
+        // focus some other chart to the range selected by user on this chart
         someOtherChart.focus(chart.filter());
     });
 })
