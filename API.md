@@ -1,3 +1,5 @@
+### [Work in Progress]
+
 The entire dc.js library is scoped under **dc** name space. It does not introduce anything else into the global name space.
 
 * [Base Chart [abstract]](#base-chart)
@@ -6,7 +8,7 @@ The entire dc.js library is scoped under **dc** name space. It does not introduc
 * [Stackable Chart [abstract]](#stackable-chart)
 * [Coordinate Grid Chart [abstract] < Base Chart](#coordinate-grid-chart)
 * [Pie Chart [concrete] < Single Selection Chart < Color Chart < Base Chart](#pie-chart)
-* [Bar Chart [concrete] < Stackable Chart < CoordinateGrid Chart](#bar-chart)
+* [Bar Chart [concrete] < Single Selection Chart < Stackable Chart < CoordinateGrid Chart](#bar-chart)
 * [Line Chart [concrete] < Stackable Chart < CoordinateGrid Chart](#line-chart)
 * [Composite Chart [concrete] < CoordinateGrid Chart](#composite-chart)
 * [Abstract Bubble Chart [abstract] < Single Selection Chart < Color Chart](#abstract-bubble-chart)
@@ -15,6 +17,7 @@ The entire dc.js library is scoped under **dc** name space. It does not introduc
 * [Geo Choropleth Chart [concrete] < Single Selection Chart < Color Chart < Base Chart](#geo-choropleth-chart)
 * [Data Count Widget [concrete] < Base Chart](#data-count)
 * [Data Table Widget [concrete] < Base Chart](#data-table)
+* [Utilities](#utilities)
 
 ### Function Chain
 Majority of dc functions are designed to allow function chaining, meaning it will return the current chart instance
@@ -394,7 +397,7 @@ Get center y coordinate position. This function is **not chainable**.
 Get or set the minimal slice angle for label rendering. Any slice with a smaller angle will not render slice label.
 Default min angel is 0.5.
 
-## <a name="bar-chart" href="#bar-chart">#</a> Bar Chart [Concrete] < [Stackable Chart](#stackable-chart) < [CoordinateGrid Chart](#coordinate-grid-chart)
+## <a name="bar-chart" href="#bar-chart">#</a> Bar Chart [Concrete] < [Single Selection Chart](#single-selection-chart) < [Stackable Chart](#stackable-chart) < [CoordinateGrid Chart](#coordinate-grid-chart)
 Concrete bar chart/histogram implementation.
 
 Examples:
@@ -764,3 +767,17 @@ Get or set sort order. Default value: ``` d3.ascending ```
 ```js
     chart.order(d3.descending);
 ```
+
+## <a name="utilities" href="#utilities">#</a> Utilities
+
+### dc.renderAll([chartGroup])
+
+Re-render all charts belong to the given chart group. If the chart group is not given then only charts that belong to
+ the default chart group will be re-rendered.
+  
+### dc.redrawAll([chartGroup])
+
+Redraw all charts belong to the given chart group. If the chart group is not given then only charts that belong to the
+  default chart group will be re-drawn. Redraw is different from re-render since when redrawing dc charts try to update
+  the graphic incrementally instead of starting from scratch. 
+  
