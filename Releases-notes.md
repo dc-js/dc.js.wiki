@@ -1,5 +1,11 @@
 # Release Notes
 
+## 1.2 release - Mar 09, 2013
+* Overhaul how Coordinate Grid chart handles negative values
+* Upgrade dc.js to d3 version 3
+* Improve GeoJson layer control in Geo Choropleth Chart (thanks to Christophe Geiser's contribution)
+* Introduced filter handler so custom filter logic can be implemented
+
 ## 1.1 release - Jan 13, 2013
 * context+focus ability on coordinate grid chart 
 * updated [NASDAQ example](http://nickqizhu.github.com/dc.js/) with focus and zoom demo
