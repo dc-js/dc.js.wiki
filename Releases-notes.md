@@ -1,5 +1,10 @@
 # Release Notes
 
+## 1.3 release - Apr 17, 2013
+* introduced [Row Chart](https://github.com/NickQiZhu/dc.js/wiki/API#wiki-row-chart)
+* supports runtime dimension switching
+* many minor bug fixes (see issues [details](https://github.com/NickQiZhu/dc.js/issues?milestone=8&page=1&state=closed))
+
 ## 1.2 release - Mar 09, 2013
 * overhaul how Coordinate Grid chart handles negative values
 * upgrade dc.js to d3 version 3
