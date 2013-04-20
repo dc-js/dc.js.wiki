@@ -6,7 +6,7 @@ The entire dc.js library is scoped under **dc** name space. It does not introduc
 * [Stackable Chart [abstract]](#stackable-chart)
 * [Coordinate Grid Chart [abstract] < Base Chart](#coordinate-grid-chart)
 * [Pie Chart [concrete] < Single Selection Chart < Color Chart < Base Chart](#pie-chart)
-* [Row Chart [concrete] < Single Selection Chart < Colro Chart < Base chart](#row-chart)
+* [Row Chart [concrete] < Single Selection Chart < Color Chart < Base chart](#row-chart)
 * [Bar Chart [concrete] < Single Selection Chart < Stackable Chart < CoordinateGrid Chart](#bar-chart)
 * [Line Chart [concrete] < Stackable Chart < CoordinateGrid Chart](#line-chart)
 * [Composite Chart [concrete] < CoordinateGrid Chart](#composite-chart)
