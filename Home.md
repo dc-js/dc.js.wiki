@@ -16,3 +16,7 @@ dc.js depends on the following javascript libraries to function properly.
 ## Where to get dc.js
 * [Latest dc.js from master branch](https://github.com/NickQiZhu/dc.js)
 * [Tagged stable version](https://github.com/NickQiZhu/dc.js/tags)
+
+## Examples contributed by community
+* [Example by Eamonn O'Loughlin](http://arcane-coast-3553.herokuapp.com/sna/visual)
+* [Example by Evan Wheeler](http://bl.ocks.org/ewheeler/5354775)
