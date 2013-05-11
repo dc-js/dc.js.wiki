@@ -18,5 +18,6 @@ dc.js depends on the following javascript libraries to function properly.
 * [Tagged stable version](https://github.com/NickQiZhu/dc.js/tags)
 
 ## Examples contributed by community
+* [Snack Dashboard by Jeroen Ooms](http://jeroenooms.github.io/dashboard/snack/)
 * [Example by Eamonn O'Loughlin](http://arcane-coast-3553.herokuapp.com/sna/visual)
 * [Example by Evan Wheeler](http://bl.ocks.org/ewheeler/5354775)
