@@ -199,8 +199,9 @@ chart.filter(18);
 Return all current filters. This method does not perform defensive cloning of the internal filter array before returning
 therefore any modification of returned array will affact chart's internal filter storage.
 
-#### .hasFilter()
-Check whether is an active filter associated with particular chart instance. This function is **not chainable**.
+#### .hasFilter([filter])
+Check whether is any active filter or a specific filter is associated with particular chart instance.
+This function is **not chainable**.
 
 #### .filterHandler([function])
 Set or get filter handler. Filter handler is a function that performs the filter action on a specific dimension. Using
