@@ -783,7 +783,7 @@ Set custom geo projection function. Available [d3 geo projection functions](http
 Default value: albersUsa.
 
 #### .geoJsons()
-Return all GeoJson layers currently registered with thit chart. The returned array is a reference to this chart's internal
+Return all GeoJson layers currently registered with this chart. The returned array is a reference to this chart's internal
 registration data structure without copying thus any modification to this array will also modify this chart's internal
 registration.
 
