@@ -20,5 +20,6 @@ dc.js depends on the following javascript libraries to function properly.
 ## Examples contributed by community
 * [Snack Dashboard by Jeroen Ooms](http://jeroenooms.github.io/dashboard/snack/)
 * [Example by Eamonn O'Loughlin](http://arcane-coast-3553.herokuapp.com/sna/visual)
+* [2nd Example by Eamonn O'Loughlin](http://frozen-hollows-5121.herokuapp.com/)
 * [Example by Evan Wheeler](http://bl.ocks.org/ewheeler/5354775)
 * [Public Accounts of Canada 2009-2012 by Ted Strauss](http://tedstrauss.github.io/expenditures/)
