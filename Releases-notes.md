@@ -1,5 +1,11 @@
 # Release Notes
 
+## 1.4 release - June 22, 2013
+* multi-selection filtering (initially implemented by [@davidda](https://github.com/davidda))
+* elastic x-axis for row chart
+* mouse zoomable line/bar/composite chart (contributed by [@ChaksChigurupati](https://github.com/ChaksChigurupati)) 
+* various bug fixes and minor enhancements (see v1.4.0 issue log for details)
+
 ## 1.3 release - Apr 17, 2013
 * introduced [Row Chart](https://github.com/NickQiZhu/dc.js/wiki/API#wiki-row-chart)
 * supports runtime dimension switching
