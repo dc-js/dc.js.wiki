@@ -1,6 +1,6 @@
 ### Version 1.4
 
-The entire dc.js library is scoped under **dc** name space. It does not introduce anything else into the global
+The entire dc.js library is scoped under the **dc** name space. It does not introduce anything else into the global
 name space.
 
 * [Base Chart [abstract]](#base-chart)
@@ -22,7 +22,7 @@ name space.
 * [Utilities](#utilities)
 
 ### Function Chain
-Majority of dc functions are designed to allow function chaining, meaning it will return the current chart instance
+The majority of dc functions are designed to allow function chaining, meaning they will return the current chart instance
 whenever it is appropriate. Therefore configuration of a chart can be written in the following style.
 ```js
 chart.width(300)
@@ -32,39 +32,39 @@ chart.width(300)
 The API references will highlight the fact if a particular function is not chainable.
 
 ## <a name="base-chart" href="#base-chart">#</a> Base Chart [Abstract]
-Base chart is an abstract functional object representing a basic dc chart object for all chart and widget implementation.
-Every function on base chart are also inherited available on all concrete chart implementation in dc library.
+Base chart is an abstract functional object representing a basic dc chart object for all chart and widget implementations.
+Every function on the base chart is also inherited by all concrete chart implementations in the dc library.
 
 #### .width([value])
-Set or get width attribute of a chart. If the value is given, then it will be used as the new width.
+Set or get the width attribute of a chart. If the value is given, then it will be used as the new width.
 
-If no value specified then value of the current width attribute will be returned.
+If no value is specified then the value of the current width attribute will be returned.
 
 #### .height([value])
-Set or get height attribute of a chart. If the value is given, then it will be used as the new height.
+Set or get the height attribute of a chart. If a value is given, then it will be used as the new height.
 
-If no value specified then value of the current height attribute will be returned.
+If no value is specified then the value of the current height attribute will be returned.
 
 #### .dimension([value]) - **mandatory**
-Set or get dimension attribute of a chart. In dc a dimension can be any valid
+Set or get the dimension attribute of a chart. In dc a dimension can be any valid
 [crossfilter dimension](https://github.com/square/crossfilter/wiki/API-Reference#wiki-dimension). If the value is given,
 then it will be used as the new dimension.
 
-If no value specified then the current dimension will be returned.
+If no value is specified then the current dimension will be returned.
 
 #### .group([value]) - **mandatory**
-Set or get group attribute of a chart. In dc a group is a
+Set or get the group attribute of a chart. In dc a group is a
 [crossfilter group](https://github.com/square/crossfilter/wiki/API-Reference#wiki-group). Usually the group should be
-created from the particular dimension associated with the same chart. If the value is given, then it will be used as
+created from the same dimension associated with the chart. If a value is given, then it will be used as
 the new group.
 
-If no value specified then the current group will be returned.
+If no value is specified then the current group will be returned.
 
 #### .filterAll()
 Clear all filters associated with this chart.
 
 #### .select(selector)
-Execute in scope d3 single selection using the given selector and return d3 selection result. Roughly the same as:
+Execute in d3 scope the single selection using the given selector, and return the d3 selection result. Roughly the same as:
 ```js
 d3.select("#chart-id").select(selector);
 ```
@@ -72,7 +72,7 @@ This function is **not chainable** since it does not return a chart instance; ho
 from d3's perspective.
 
 #### .selectAll(selector)
-Execute in scope d3 selectAll using the given selector and return d3 selection result. Roughly the same as:
+Execute in d3 scope selectAll using the given selector, and return the d3 selection result. Roughly the same as:
 ```js
 d3.select("#chart-id").selectAll(selector);
 ```
@@ -80,44 +80,44 @@ This function is **not chainable** since it does not return a chart instance; ho
 chainable from d3's perspective.
 
 #### .root([rootElement])
-Returns the root element where a chart resides. Usually it will be the parent div element where svg was created. You
-can also pass in a new root element however this is usually handled as part of the dc internal. Resetting root element
-on a chart outside of dc internal might have unexpected consequences.
+Returns the root element where a chart resides. Usually it will be the parent div element where the svg element was created. You
+can also pass in a new root element however this is usually handled internally as part of dc. Resetting the root element
+on a chart outside of dc internals might have unexpected consequences.
 
 #### .svg([svgElement])
 Returns the top svg element for this specific chart. You can also pass in a new svg element however this is usually
-handled as part of the dc internal. Resetting svg element on a chart outside of dc internal might have unexpected
+handled as part of the dc internal. Resetting the svg element on a chart outside of dc internals might have unexpected
 consequences.
 
 #### .filterPrinter([filterPrinterFunction])
-Set or get filter printer function. Filter printer function is used to generate human friendly text for filter value(s)
-associated with the chart instance. By default dc charts shipped with a default filter printer implementation dc.printers.filter
+Set or get the filter printer function. A filter printer function is used to generate human friendly text for filter value(s)
+associated with the chart instance. By default dc charts use a default filter printer implementation dc.printers.filter
 that provides simple printing support for both single value and ranged filters.
 
 #### .turnOnControls() & .turnOffControls
-Turn on/off optional control elements within the root element. dc.js currently support the following html control elements.
-* root.selectAll(".reset") elements are turned on if the chart has an active filter. This type of control elements are usually used to store reset link to allow user to reset filter on a certain chart. This element will be turned off automatically if the filter is cleared.
+Turn on/off optional control elements within the root element. dc.js currently supports the following html control elements:
+* root.selectAll(".reset") elements are turned on if the chart has an active filter. These types of control elements are usually used to store a reset link to allow the user to reset the filter on a certain chart. This element will be turned off automatically if the filter is cleared.
 * root.selectAll(".filter") elements are turned on if the chart has an active filter. The text content of this element is then replaced with the current filter value using the filter printer function. This type of element will be turned off automatically if the filter is cleared.
 
 #### .transitionDuration([duration])
-Set or get animation transition duration(in milliseconds) for specific chart instance. Default duration is 750ms.
+Set or get the animation transition duration(in milliseconds) for specific chart instance. Default duration is 750ms.
 
 #### .render()
-Invoke this method will force the chart to re-render everything from scratch. Generally it should be only used to
+Invoking this method will force the chart to re-render everything from scratch. Generally it should only be used to
 render the chart for the first time on the page or if you want to make sure everything is redrawn from scratch instead
 of relying on the default incremental redrawing behaviour.
 
 #### .redraw()
-Calling redraw will cause the chart to re-render delta in data change incrementally. If there is no change in the
-underlying data dimension then calling this method will have no effect on the chart. Most of the chart interaction in
-dc library will automatically trigger this method through its internal event engine, therefore you only need to manually
+Calling redraw will cause the chart to re-render a data change incrementally. If there is no change in the
+underlying data dimension then calling this method will have no effect on the chart. Most chart interactions in the
+dc library will automatically trigger this method through the internal event engine, therefore you only need to manually
 invoke this function if data is manipulated outside of dc's control; for example if data is loaded on a periodic basis
 in the background using crossfilter.add().
 
 #### .keyAccessor([keyAccessorFunction])
-Set or get the key accessor function. Key accessor function is used to retrieve key value in crossfilter group. Key
-values are used differently in different charts, for example keys correspond to slices in pie chart and x axis position
-in grid coordinate chart.
+Set or get the key accessor function. The key accessor function is used to retrieve the key value from crossfilter groups. Key
+values are used differently in different charts, for example keys correspond to slices in pie charts and x axis positions
+in grid coordinate charts.
 ```js
 // default key accessor
 chart.keyAccessor(function(d) { return d.key; });
@@ -126,9 +126,9 @@ chart.keyAccessor(function(p) { return p.value.absGain; });
 ```
 
 #### .valueAccessor([valueAccessorFunction])
-Set or get the value accessor function. Value accessor function is used to retrieve value in crossfilter group. Group
-values are used differently in different charts, for example group values correspond to slices size in pie chart and y
-axis position in grid coordinate chart.
+Set or get the value accessor function. The value accessor function is used to retrieve values from crossfilter groups. Group
+values are used differently in different charts, for example group values correspond to slice sizes in pie charts and y
+axis positions in grid coordinate charts.
 ```js
 // default value accessor
 chart.valueAccessor(function(d) { return d.value; });
@@ -137,8 +137,8 @@ chart.valueAccessor(function(p) { return p.value.percentageGain; });
 ```
 
 #### .label([labelFunction])
-Set or get the label function. Chart class will use this function to render label for each child element in the chart,
-i.e. a slice in a pie chart or a bubble in a bubble chart. Not every chart supports label function for example bar chart
+Set or get the label function. Chart classes use this function to render labels for each child element in the chart,
+e.g. a slice in a pie chart or a bubble in a bubble chart. Not every chart supports the label function; for example the bar chart
 and line chart do not use this function at all.
 ```js
 // default label function just return the key
@@ -151,10 +151,10 @@ chart.label(function(d) { return d.data.key + "(" + Math.floor(d.data.value / al
 Turn on/off label rendering
 
 #### .title([titleFunction])
-Set or get the title function. Chart class will use this function to render svg title(usually interrupted by browser
-as tooltips) for each child element in the chart, i.e. a slice in a pie chart or a bubble in a bubble chart. Almost
-every chart supports title function however in grid coordinate chart you need to turn off brush in order to use title
-otherwise the brush layer will block tooltip trigger.
+Set or get the title function. Chart classes use this function to render the svg title (usually interpreted by the browser
+as tooltips) for each child element in the chart, e.g. a slice in a pie chart or a bubble in a bubble chart. Almost
+every chart supports the title function; however in grid coordinate charts you need to turn off brushing in order to see titles,
+otherwise the brush layer will block tooltips from triggering.
 ```js
 // default title function just return the key
 chart.title(function(d) { return d.key + ": " + d.value; });
@@ -172,9 +172,9 @@ chart.title(function(p) {
 Turn on/off title rendering
 
 #### .renderlet(renderletFunction)
-Renderlet is similar to an event listener on rendering event. Multiple renderlets can be added to an individual chart.
-Every time when chart is rerendered or redrawn renderlet then will be invoked right after the chart finishes its own
-drawing routine hence given you a way to override or modify certain behaviour. Renderlet function accepts the chart
+A renderlet is similar to an event listener on a rendering event. Multiple renderlets can be added to each chart.
+Every time the chart is rerendered or redrawn the renderlet will be invoked right after the chart finishes its own
+drawing routine, hence giving you a way to override or modify behaviours. The renderlet function accepts the chart
 instance as the only input parameter and you can either rely on dc API or use raw d3 to achieve pretty much any effect.
 ```js
 // renderlet function
@@ -187,7 +187,7 @@ chart.renderlet(function(chart){
 ```
 
 #### .filter([filterValue])
-Filter the chart by the given value or return the current filter if the input parameter is missing.
+Filter the chart by the given function or return the current filter function if the input parameter is missing.
 ```js
 // filter by a single string
 chart.filter("Sunday");
@@ -196,16 +196,16 @@ chart.filter(18);
 ```
 
 #### .filters()
-Return all current filters. This method does not perform defensive cloning of the internal filter array before returning
-therefore any modification of returned array will affact chart's internal filter storage.
+Return all current filters. This method does not perform defensive cloning of the internal filter array before returning,
+therefore any modification of the returned array will affect the chart's internal filter storage.
 
 #### .hasFilter([filter])
-Check whether is any active filter or a specific filter is associated with particular chart instance.
+Check whether there is any active filter, or if a specific filter is associated with particular chart instance.
 This function is **not chainable**.
 
 #### .filterHandler([function])
-Set or get filter handler. Filter handler is a function that performs the filter action on a specific dimension. Using
-custom filter handler give you the flexibility to perform additional logic before or after filtering.
+Set or get the filter handler. A filter handler is a function that performs a filter action on a specific dimension. Using
+a custom filter handler gives you the flexibility to perform additional logic before or after filtering.
 
 ```js
 // default filter handler
