@@ -181,7 +181,7 @@ instance as the only input parameter and you can either rely on dc API or use ra
 chart.renderlet(function(chart){
     // mix of dc API and d3 manipulation
     chart.select("g.y").style("display", "none");
-    // its a closure so you can also access other chart variable available in the closure scope
+    // it's a closure so you can also access other chart variable available in the closure scope
     moveChart.filter(chart.filter());
 });
 ```
@@ -646,7 +646,7 @@ moveChart.compose([
 An abstraction provides reusable functionalities for any chart that needs to visualize data using bubbles.
 
 #### .r([bubbleRadiusScale])
-Get or set bubble radius scale. By default bubble chart uses ```d3.scale.linear().domain([0, 100])``` as it's r scale .
+Get or set bubble radius scale. By default bubble chart uses ```d3.scale.linear().domain([0, 100])``` as its r scale .
 
 #### .radiusValueAccessor([radiusValueAccessor])
 Get or set the radius value accessor function. The radius value accessor function if set will be used to retrieve data value
@@ -699,7 +699,7 @@ to fit the chart better.
 ## <a name="bubble-overlay-chart" href="#bubble-overlay-chart">#</a> Bubble Overlay Chart [Concrete] < [Abstract Bubble Chart](#abstract-bubble-chart) < [Base Chart](#base-chart)
 Bubble overlay chart is quite different from the typical bubble chart. With bubble overlay chart you can arbitrarily place
 a finite number of bubbles on an existing svg or bitmap image (overlay on top of it), thus losing the typical x and y
-positioning that we are used to whiling retaining the capability to visualize data using it's bubble radius and
+positioning that we are used to whiling retaining the capability to visualize data using its bubble radius and
 coloring.
 
 Examples:
