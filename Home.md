@@ -23,3 +23,4 @@ dc.js depends on the following javascript libraries to function properly.
 * [2nd Example by Eamonn O'Loughlin](http://frozen-hollows-5121.herokuapp.com/)
 * [Example by Evan Wheeler](http://bl.ocks.org/ewheeler/5354775)
 * [Public Accounts of Canada 2009-2012 by Ted Strauss](http://tedstrauss.github.io/expenditures/)
+* [Stock Market Selection Strategy by Lon Riesberg](http://www.acrodatics.com)
