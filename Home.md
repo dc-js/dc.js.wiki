@@ -27,4 +27,4 @@ dc.js depends on the following javascript libraries to function properly.
 * [Earthquake Data Discovery by d3noob](http://bl.ocks.org/d3noob/6077996)
 
 ## Books and Tutorials
-* [D3 Tips and Tricks (Free)](https://leanpub.com/D3-Tips-and-Tricks)
+* [D3 Tips and Tricks (Free-$0.99)](https://leanpub.com/D3-Tips-and-Tricks)
