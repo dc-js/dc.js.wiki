@@ -22,8 +22,8 @@ name space.
 * [Utilities](#utilities)
 
 ### Function Chain
-Majority of dc functions are designed to allow function chaining, meaning it will return the current chart instance
-whenever it is appropriate. Therefore configuration of a chart can be written in the following style.
+The majority of dc functions are designed to allow function chaining, meaning they return the current chart instance
+whenever it is appropriate. Therefore configuration of a chart can be written in the following style:
 ```js
 chart.width(300)
     .height(300)
@@ -32,21 +32,21 @@ chart.width(300)
 The API references will highlight the fact if a particular function is not chainable.
 
 ## <a name="base-chart" href="#base-chart">#</a> Base Chart [Abstract]
-Base chart is an abstract functional object representing a basic dc chart object for all chart and widget implementation.
-Every function on base chart are also inherited available on all concrete chart implementation in dc library.
+Base chart is an abstract functional object representing a basic dc chart object for all chart and widget implementations.
+Every function on the base chart is also available on all concrete chart implementations in the dc library.
 
 #### .width([value])
-Set or get width attribute of a chart. If the value is given, then it will be used as the new width.
+Set or get the width attribute of a chart. If the value is given, then it will be used as the new width.
 
-If no value specified then value of the current width attribute will be returned.
+If no value is specified then the value of the current width attribute will be returned.
 
 #### .height([value])
-Set or get height attribute of a chart. If the value is given, then it will be used as the new height.
+Set or get the height attribute of a chart. If the value is given, then it will be used as the new height.
 
-If no value specified then value of the current height attribute will be returned.
+If no value is specified then the current value of the height attribute will be returned.
 
 #### .dimension([value]) - **mandatory**
-Set or get dimension attribute of a chart. In dc a dimension can be any valid
+Set or get the dimension attribute of a chart. In dc a dimension can be any valid
 [crossfilter dimension](https://github.com/square/crossfilter/wiki/API-Reference#wiki-dimension). If the value is given,
 then it will be used as the new dimension.
 
