@@ -1,5 +1,11 @@
 # Release Notes
 
+## 1.5 release - Aug 22, 2013
+* enhanced focus and zoom capability
+* overhaul stacking logic to better support different stacking styles
+* introduced legend widget 
+* various bug fixes and minor enhancements (see v1.5 issue log for details)
+
 ## 1.4 release - June 22, 2013
 * multi-selection filtering (initially implemented by [@davidda](https://github.com/davidda))
 * elastic x-axis for row chart
