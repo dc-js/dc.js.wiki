@@ -3,6 +3,7 @@
 dc.js is a multi-dimensional charting library built to work natively with crossfilter and rendered using d3.js. 
 
 * [Release Notes](wiki/Releases-notes)
+* [Roadmap](wiki/Roadmap)
 * [Example Site](http://nickqizhu.github.com/dc.js/)
 * [API Reference Doc](wiki/API)
 * [User Group](https://groups.google.com/forum/?fromgroups#!forum/dc-js-user-group) - a better place to post your questions :) _Group contributor wanted!_
