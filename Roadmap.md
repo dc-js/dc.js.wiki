@@ -2,6 +2,9 @@
 * Better tutorial
 * More chart types (scatterplot, packed bubble)
 
+### Goals for 1.7
+* Minor improvements to 1.6 while we work on the 2.0 branch
+
 ### Goals for 2.0
 * Driver concept to support different backend
 * Better crossfilter to support full drill-up-down & slice-dice 
