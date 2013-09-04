@@ -1,7 +1,7 @@
 ### Goals for 1.6
 * Move build to grunt
 * Better tutorial
-* More chart types (scatterplot, packed bubble, number display)
+* More chart types (scatterplot, number display)
 
 ### Goals for 1.7
 * Minor improvements to 1.6 while we work on the 2.0 branch
