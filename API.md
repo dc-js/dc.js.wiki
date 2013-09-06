@@ -8,7 +8,7 @@ name space.
 * [Stackable Chart [abstract]](#stackable-chart)
 * [Coordinate Grid Chart [abstract] < Color Chart < Base Chart](#coordinate-grid-chart)
 * [Pie Chart [concrete] < Color Chart < Base Chart](#pie-chart)
-* [Row Chart [concrete] < Colro Chart < Base chart](#row-chart)
+* [Row Chart [concrete] < Color Chart < Base chart](#row-chart)
 * [Bar Chart [concrete] < Stackable Chart < CoordinateGrid Chart](#bar-chart)
 * [Line Chart [concrete] < Stackable Chart < CoordinateGrid Chart](#line-chart)
 * [Composite Chart [concrete] < CoordinateGrid Chart](#composite-chart)
