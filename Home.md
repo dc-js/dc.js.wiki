@@ -26,6 +26,8 @@ dc.js depends on the following javascript libraries to function properly.
 * [Public Accounts of Canada 2009-2012 by Ted Strauss](http://tedstrauss.github.io/expenditures/)
 * [Stock Market Selection Strategy by Lon Riesberg](http://www.acrodatics.com)
 * [Earthquake Data Discovery by d3noob](http://bl.ocks.org/d3noob/6077996)
+* [Signal Analysis on S&P 500 using dc.js & crossfilter by @timelyportfolio](http://timelyportfolio.github.io/rCharts_crossfilter_dcjs/signal_slidify_withcumul.html)
+* [Explore New Zealand Youth Court Data by Blair Nilsson](http://nzyouthcourt.meteor.com/)
 
 ## Books and Tutorials
 * [D3 Tips and Tricks (Free-$0.99)](https://leanpub.com/D3-Tips-and-Tricks)
