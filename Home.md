@@ -1,4 +1,5 @@
-# dc.js - JavaScript Library for Multi-Dimensional Charting
+# dc.js
+JavaScript Library for Multi-Dimensional Charting
 
 dc.js is a multi-dimensional charting library built to work natively with crossfilter and rendered using d3.js. 
 
