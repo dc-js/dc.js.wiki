@@ -31,6 +31,7 @@ dc.js depends on the following javascript libraries to function properly.
 * [Signal Analysis on S&P 500 using dc.js & crossfilter by @timelyportfolio](http://timelyportfolio.github.io/rCharts_crossfilter_dcjs/signal_slidify_withcumul.html)
 * [Explore New Zealand Youth Court Data by Blair Nilsson](http://nzyouthcourt.meteor.com/)
 * [Texas Death Row visualization by Joe Nudell](http://joenoodles.com/2013/7/texecutions)
+* [UC System Campuses : Revenue & Expense Trends by Sara Quigley] (http://saraquigley.github.io/uc-trends/)
 
 ## Books and Tutorials
 * [D3 Tips and Tricks (Free-$0.99)](https://leanpub.com/D3-Tips-and-Tricks)
