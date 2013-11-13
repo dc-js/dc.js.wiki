@@ -7,6 +7,13 @@ Currently zooming exhibits some strange behavior, especially when coupled with b
 
 **Proposed:** When zoomOutRestrict is true, limit zooming to chart's original x extent. Continue to set zoomOutRestrict to true by default.
 
+## Zoom + Box Plot
+**Current:** Zoom is broken for box plot (possibly for all ordinal charts.) This can be reproduced simply by enabling mouse zoom on the [box plot example](http://nickqizhu.github.io/dc.js/examples/box-plot.html).
+
+**Analysis:** Have only investigated superficially so far; d3 rescale is throwing the exception, doesn't seem to like the domain.
+
+**Proposed:** After fixing current error, need to test and see if ordinal charts need any custom zoom behavior due to relatively small domain extents.
+
 ## Zoom + Line Chart Series Mouseover
 **Current:** If brush is disabled, when mousing over the series of a line chart, a dot appears highlighting the data point under the mouse. If you zoom while the dot is visible, the dot will seem to 'wander.' After zoom, the dot is still visible, even though it is no longer under the mouse.
 
