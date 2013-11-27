@@ -33,6 +33,7 @@ dc.js depends on the following javascript libraries to function properly.
 * [Texas Death Row visualization by Joe Nudell](http://joenoodles.com/2013/7/texecutions)
 * [UC System Campuses : Revenue & Expense Trends by Sara Quigley] (http://saraquigley.github.io/uc-trends/)
 * [Ireland's Property Price Register by Colm McDonnell] (http://colmmcdonnell.github.io/ppr/)
+* [World Innovation Forum Kuala Lumpur (WIF-KL 2013) Social Media Analytics by Cawcah] (http://s.cawcah.com/wifkl2013)
 
 ## Books and Tutorials
 * [D3 Tips and Tricks (Free-$0.99)](https://leanpub.com/D3-Tips-and-Tricks)
