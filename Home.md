@@ -38,6 +38,7 @@ dc.js depends on the following javascript libraries to function properly.
 ## Books and Tutorials
 * [D3 Tips and Tricks (Free-$0.99)](https://leanpub.com/D3-Tips-and-Tricks)
 * Data Visualization with D3.js Cookook - [Amazon](http://www.amazon.com/dp/178216216X/), [Safari](http://my.safaribooksonline.com/9781782162162?cid=packt-cat-readnow-9781782162162), [Barnes & Noble](http://www.barnesandnoble.com/s/?keyword=Data+Visualization+with+D3.js+Cookbook), [O'Reilly](http://shop.oreilly.com/product/9781782162162.do)
+* [Tutorial Part 1](http://www.codeproject.com/Articles/693841/Making-Dashboards-with-Dc-js-Part-1-Using-Crossfil), [Tutorial Part 2](http://www.codeproject.com/Articles/697043/Making-Dashboards-with-Dc-js-Part-2-Graphing)
 
 ## Optimizing & Performance Tuning
 * [Read about ](https://github.com/NickQiZhu/dc.js/wiki/Optimization-and-Performance-Tuning) tips on how to increase number of records, decrease latency and general optimization tricks.
