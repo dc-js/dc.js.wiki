@@ -3,11 +3,11 @@ JavaScript Library for Multi-Dimensional Charting
 
 dc.js is a multi-dimensional charting library built to work natively with crossfilter and rendered using d3.js. 
 
-* [Release Notes](http://github.com/NickQiZhu/dc.js/releases/)
+* [Release Notes](http://github.com/dc-js/dc.js/releases/)
 * [Roadmap](wiki/Roadmap)
-* [Example Site](http://nickqizhu.github.com/dc.js/)
-* [API Reference - Stable](https://github.com/NickQiZhu/dc.js/blob/master/web/docs/api-1.6.0.md)
-* [API Reference - Master](https://github.com/NickQiZhu/dc.js/blob/master/web/docs/api-latest.md)
+* [Example Site](http://dc-js.github.com/dc.js/)
+* [API Reference - Stable](https://github.com/dc-js/dc.js/blob/master/web/docs/api-1.6.0.md)
+* [API Reference - Master](https://github.com/dc-js/dc.js/blob/master/web/docs/api-latest.md)
 * [User Group](https://groups.google.com/forum/?fromgroups#!forum/dc-js-user-group) - a better place to post your questions :) _Group contributions wanted!_
 
 ## Dependencies
@@ -17,8 +17,8 @@ dc.js depends on the following javascript libraries to function properly.
 * [crossfilter.js](https://github.com/square/crossfilter)
 
 ## Where to get dc.js
-* [Latest dc.js from master branch](https://github.com/NickQiZhu/dc.js)
-* [Tagged stable version](https://github.com/NickQiZhu/dc.js/tags)
+* [Latest dc.js from master branch](https://github.com/dc-js/dc.js)
+* [Tagged stable version](https://github.com/dc-js/dc.js/tags)
 
 ## Examples contributed by community
 * [Snack Dashboard by Jeroen Ooms](http://jeroenooms.github.io/dashboard/snack/)
@@ -41,4 +41,4 @@ dc.js depends on the following javascript libraries to function properly.
 * [Tutorial Part 1](http://www.codeproject.com/Articles/693841/Making-Dashboards-with-Dc-js-Part-1-Using-Crossfil), [Tutorial Part 2](http://www.codeproject.com/Articles/697043/Making-Dashboards-with-Dc-js-Part-2-Graphing)
 
 ## Optimizing & Performance Tuning
-* [Read about ](https://github.com/NickQiZhu/dc.js/wiki/Optimization-and-Performance-Tuning) tips on how to increase number of records, decrease latency and general optimization tricks.
+* [Read about ](https://github.com/dc-js/dc.js/wiki/Optimization-and-Performance-Tuning) tips on how to increase number of records, decrease latency and general optimization tricks.
