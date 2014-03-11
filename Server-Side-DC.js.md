@@ -1,1 +1,1 @@
-The `server-side` branch contains jsdom as a development dependency, as well as the files `index.js` and `globals.js`. These should allow the dc.js repository to be required as a server-side node module. This may be useful for server-side graph generation.
+Check out [dc-node](https://github.com/dc-js/dc-node).
