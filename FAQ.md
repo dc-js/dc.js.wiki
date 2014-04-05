@@ -8,6 +8,9 @@ Set a breakpoint on the chart initialization, after the groups are created. Run 
 
 
 ## Why the heck...?
+* **Is the data returned from `d3.csv` or `d3.json` undefined?**
+Make sure you are using the data within the callback from the function. These functions return immediately and the data will not be defined outside of the callback. Once the data fetch and parsing has been done, the callback will be called.
+
 * **Are my bars one pixel wide?**
 Check that you have set `.xUnits` on your chart. The parameter should be [one of the `dc.units`](https://github.com/dc-js/dc.js/blob/master/web/docs/api-latest.md#dcunitsintegers) helpers.
 
