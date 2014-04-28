@@ -7,7 +7,7 @@ dc.js uses [Crossfilter's generic group reduce](https://github.com/square/crossf
 Set a breakpoint on the chart initialization, after the groups are created. Run `group.all()` in the debug console and see whether the keys and values make sense.
 
 
-## Why the heck...?
+## Why...?
 * **Is the data returned from `d3.csv` or `d3.json` undefined?**
 Make sure you are using the data within the callback from the function. These functions return immediately and the data will not be defined outside of the callback. Once the data fetch and parsing has been done, the callback will be called.
 
