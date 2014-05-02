@@ -6,6 +6,25 @@ dc.js uses [Crossfilter's generic group reduce](https://github.com/square/crossf
 * **Tell whether my groups are functioning correctly / whether my input data is good?**
 Set a breakpoint on the chart initialization, after the groups are created. Run `group.all()` in the debug console and see whether the keys and values make sense.
 
+* **Filter the data before it's charted?** E.g. to completely remove empty groups, create a cumulative line chart or bar chart.
+There are two ways to do this.  
+ 1. The more elegant way is to use the [`.data()` function](https://github.com/dc-js/dc.js/blob/master/web/docs/api-latest.md#datacallback).  However, this currently won't work with charts that use `.data()` internally, which is most of them; see [#584](https://github.com/dc-js/dc.js/issues/584).
+ 2. The less elegant way is to create a "fake group".  E.g. you can create a cumulative group based on another group like this: 
+
+```
+var group = {
+   all:function () {
+    var cumulate = 0;
+    var g = [];
+    _group.all().forEach(function(d,i) {
+      cumulate += d.value;
+      g.push({key:d.key,value:cumulate})
+    });
+    return g;
+   }
+ };
+```
+(thanks Xavier Dutoit!)
 
 ## Why...?
 * **Is the data returned from `d3.csv` or `d3.json` undefined?**
