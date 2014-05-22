@@ -1,7 +1,37 @@
 # dc.js Frequently Asked Questions
 ## How do I...?
 ### Reuse custom reduce functions?
-dc.js uses [Crossfilter's generic group reduce](https://github.com/square/crossfilter/wiki/API-Reference#group_reduce) to let you specify initialize, add, and remove functions for custom aggregation of groups. Typically, these are anonymous inline functions with field names hardcoded, but you can instead  [use a closure to return such a function with custom parameters](https://github.com/dc-js/dc.js/issues/563#issuecomment-39503927).
+dc.js uses [Crossfilter's generic group reduce](https://github.com/square/crossfilter/wiki/API-Reference#group_reduce) to let you specify initialize, add, and remove functions for custom aggregation of groups. Typically, these are anonymous inline functions with field names hardcoded, but you can instead use a closure to return such a function with custom parameters (thanks @jefffriesen):
+
+```
+// create functions to generate averages for any attribute
+function reduceAddAvg(attr) {
+  return function(p,v) {
+    if (_.isLegitNumber(v[attr])) {
+      ++p.count
+      p.sums += v[attr];
+      p.averages = (p.count === 0) ? 0 : p.sums/p.count; // gaurd against dividing by zero
+    }
+    return p;
+  };
+}
+function reduceRemoveAvg(attr) {
+  return function(p,v) {
+    if (_.isLegitNumber(v[attr])) {
+      --p.count
+      p.sums -= v[attr];
+      p.averages = (p.count === 0) ? 0 : p.sums/p.count;
+    }
+    return p;
+  };
+}
+function reduceInitAvg() {
+  return {count:0, sums:0, averages:0};
+}
+...
+var group = dim.group().reduce(reduceAddAvg(attr), reduceRemoveAvg(attr), reduceInitAvg);
+
+```
 
 ### Tell whether my groups are functioning correctly / whether my input data is good?
 Set a breakpoint on the chart initialization, after the groups are created. Run `group.all()` in the debug console and see whether the keys and values make sense.
