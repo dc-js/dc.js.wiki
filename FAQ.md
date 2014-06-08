@@ -68,6 +68,8 @@ var group = {
 };
 ```
 
+For some charts, you may also need to define a `top` method on the fake group.
+
 
 ## Why...?
 ### Is the data returned from `d3.csv` or `d3.json` undefined?
