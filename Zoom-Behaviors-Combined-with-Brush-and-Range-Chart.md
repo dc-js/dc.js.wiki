@@ -29,7 +29,7 @@ Currently zooming exhibits some strange behavior, especially when coupled with b
 **Proposed:** When focus() is invoked, the same behaviors should occur as when zoom happens due to user interaction, since focus() is basically a synonym for zoom in context of dc.js.
 
 ## Zoom + Range Chart
-**Current:** According to [coordinate grid API doc](https://github.com/dc-js/dc.js/blob/master/web/docs/api-latest-dev.md#coordinate-grid-chart), zoomOutRestrict(true) should limit zooming on focus chart based on initial extent of range chart. But on stock example page, you can easily zoom out to infinity on the monthly move chart, even though it has a range chart and its zoomOutRestrict is defaulted to true.
+**Current:** According to [coordinate grid API doc](https://github.com/dc-js/dc.js/blob/master/web/docs/api-latest.md#coordinate-grid-mixin), zoomOutRestrict(true) should limit zooming on focus chart based on initial extent of range chart. But on stock example page, you can easily zoom out to infinity on the monthly move chart, even though it has a range chart and its zoomOutRestrict is defaulted to true.
 
 **Analysis:** Currently updateRangeSelChart is the only place where zoomOutRestrict(true) triggers any behavior, so it seems like the documented behavior was never implemented.
 
