@@ -22,6 +22,15 @@ dc.js depends on the following javascript libraries to function properly.
 * [Latest dc.js from master branch](https://github.com/dc-js/dc.js)
 * [Tagged stable version](https://github.com/dc-js/dc.js/tags)
 
+## CDN location
+```
+http://cdnjs.cloudflare.com/ajax/libs/dc/1.7.0/dc.js
+http://cdnjs.cloudflare.com/ajax/libs/dc/1.7.0/dc.min.js
+http://cdnjs.cloudflare.com/ajax/libs/dc/1.7.0/dc.css
+```
+Please do not use github.io as a CDN unless you need the bleeding-edge features, as it is not
+stable (and GitHub doesn't like you doing that).  In particular, we are sorry to report that `nickqizhu.github.io/dc.js/*` went away when we transfered the project to dc-js.github.io.
+
 ## Examples contributed by community
 * [Snack Dashboard by Jeroen Ooms](http://jeroenooms.github.io/dashboard/snack/)
 * [Example by Eamonn O'Loughlin](http://arcane-coast-3553.herokuapp.com/sna/visual)
