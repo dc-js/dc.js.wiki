@@ -32,7 +32,7 @@ function reduceInitAvg() {
 var group = dim.group().reduce(reduceAddAvg(attr), reduceRemoveAvg(attr), reduceInitAvg);
 
 ```
-Or, check out Ethan Jewett's [https://github.com/esjewett/reductio](reductio library).
+Or, check out Ethan Jewett's [reductio library](https://github.com/esjewett/reductio).
 
 ### Tell whether my groups are functioning correctly / whether my input data is good?
 Set a breakpoint on the chart initialization, after the groups are created. Run `group.all()` in the debug console and see whether the keys and values make sense.
