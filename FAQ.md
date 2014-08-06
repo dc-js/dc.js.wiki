@@ -41,7 +41,9 @@ Set a breakpoint on the chart initialization, after the groups are created. Run 
 (E.g. to completely remove empty groups, or create a cumulative line chart or bar chart.)
 There are two ways to do this.  
  1. The more elegant way is to use the [`.data()` function](https://github.com/dc-js/dc.js/blob/master/web/docs/api-latest.md#datacallback).  However, this currently won't work with charts that use `.data()` internally, which is most of them; see [#584](https://github.com/dc-js/dc.js/issues/584).
- 2. The less elegant way is to create a "fake group".  E.g. you can create a cumulative group based on another group like this (where `_group` is the original group, and we are creating a fake group `group`): 
+ 2. The less elegant way is to create a "fake group".  The idea is to wrap the original group from crossfilter in another object which will first fetch the results from the original group and then do something to them: add bins, remove bins, manipulate keys or values. Then you pass this fake group to your chart where you would have passed the original group, and your chart will read from it instead.
+
+For example, you can create a cumulative group based on another group like this (where `_group` is the original group, and we are creating a fake group `group`): 
 
 ```
 var group = {
@@ -69,7 +71,7 @@ var group = {
 };
 ```
 
-For some charts, you may also need to define a `top` method on the fake group.
+For some charts, you may also need to define a `top` method on the fake group, which returns items in sorted order just like [crossfilter's group.top does](https://github.com/square/crossfilter/wiki/API-Reference#group_top).
 
 
 ## Why...?
