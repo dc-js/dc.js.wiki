@@ -93,3 +93,32 @@ https://github.com/square/crossfilter/wiki/API-Reference#dimension_group
 The assumption is that you don't want to remove data from the current chart when you filter within it.  (Instead, dc.js will draw filtered-out data in grey.)
 
 If you want to have two charts tracking the same dimension and filtering each other, create a duplicate dimension.
+
+### Does a function I created in a loop not work?
+(This is a general JavaScript question, but it comes up a lot with d3 & dc because a lot of function objects are used.)
+
+If you refer to a variable outside the body of the lambda function, you are using the variable by reference, not by value.  So when the function is run, it will have the current value of the variable, not the value the variable had when you created the function:
+
+```
+var a = []
+for(var i = 0; i < 10; ++i) a.push(function() { return i;});
+a.map(function(f) { return f(); }); // returns [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+```
+
+One way around this is to "capture" the value using an auxiliary function:
+```
+var a = []
+function helper(i) { return function() { return i; }; };
+for(var i = 0; i < 10; ++i) a.push(helper(i));
+a.map(function(f) { return f(); }); // returns [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+```
+
+Or to keep the code in one place, you can use an [IIFE](http://en.wikipedia.org/wiki/Immediately-invoked_function_expression):
+```
+var a = []
+for(var i = 0; i < 10; ++i) 
+  a.push(function(i) { 
+    return function() { return i; }; 
+  }(i));
+a.map(function(f) { return f(); }); // returns [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+```
