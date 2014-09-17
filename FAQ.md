@@ -35,7 +35,7 @@ var group = dim.group().reduce(reduceAddAvg(attr), reduceRemoveAvg(attr), reduce
 Or, check out Ethan Jewett's [reductio library](https://github.com/esjewett/reductio).
 
 ### Tell whether my groups are functioning correctly / whether my input data is good?
-Set a breakpoint on the chart initialization, after the groups are created. Run `group.all()` in the debug console and see whether the keys and values make sense.
+Set a breakpoint on the chart initialization, after the groups are created. Run `group.all()` in the debug console and see whether the keys and values make sense. In particular, take a look at whether the value member of each item in the array matches what the accessors (which usually take those array items as input, not just the value part) expect.
 
 ### Filter the data before it's charted?
 (E.g. to completely remove empty groups, or create a cumulative line chart or bar chart.)
