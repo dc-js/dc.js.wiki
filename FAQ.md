@@ -41,35 +41,61 @@ Set a breakpoint on the chart initialization, after the groups are created. Run 
 (E.g. to completely remove empty groups, or create a cumulative line chart or bar chart.)
 There are two ways to do this.  
  1. The more elegant way is to use the [`.data()` function](https://github.com/dc-js/dc.js/blob/master/web/docs/api-latest.md#datacallback).  However, this currently won't work with charts that use `.data()` internally, which is most of them; see [#584](https://github.com/dc-js/dc.js/issues/584).
- 2. The less elegant way is to create a "fake group".  The idea is to wrap the original group from crossfilter in another object which will first fetch the results from the original group and then do something to them: add bins, remove bins, manipulate keys or values. Then you pass this fake group to your chart where you would have passed the original group, and your chart will read from it instead.
+ 2. The less elegant way is to create a "fake group".  The idea is to wrap the original group from crossfilter in another object which will first fetch the results from the original group and then do something to them: add bins, remove bins, manipulate keys or values. 
 
-For example, you can create a cumulative group based on another group like this (where `_group` is the original group, and we are creating a fake group `group`): 
+Pass this fake group to your chart where you would have passed the original group, and your chart will read from it instead.
 
-```
-var group = {
-   all:function () {
-    var cumulate = 0;
-    var g = [];
-    _group.all().forEach(function(d,i) {
-      cumulate += d.value;
-      g.push({key:d.key,value:cumulate})
-    });
-    return g;
-   }
- };
-```
-(thanks Xavier Dutoit!)
+Some fake group generation functions are shown below.  Each takes a group and produces a fake group which you pass to dc.js instead of the original group.
 
-To remove empty groups:
+
+Remove empty bins:
 ```
-var group = {
-   all:function () {
-    return _group.all().filter(function(d) {
-      return d.value != 0;
-    })
-   }
+function remove_empty_bins(source_group) {
+    return {
+        all:function () {
+            return source_group.all().filter(function(d) {
+                return d.value != 0;
+            });
+        }
+    };
+}
+```
+
+Ensure that bins exist even if there are no values in them:
+```
+function ensure_group_bins(source_group, bins) {
+    return {
+        all:function () {
+            var result = source_group.all().slice(0), // copy original results (we mustn't modify them)
+                found = {};
+            source_group.all().forEach(function(d) {
+                found[d.key] = true;
+            });
+            bins.forEach(function(d) {
+                if(!found[d])
+                    result.push({key: d, value: 0});
+            });
+            return result;
+        }
+    };
 };
 ```
+Accumulate values:
+```
+function accumulate_group(source_group) {
+    return {
+        all:function () {
+            var cumulate = 0;
+            var result = [];
+            return source_group.all().map(function(d) {
+                cumulate += d.value;
+                return {key:d.key, value:cumulate};
+            });
+        }
+    };
+}
+```
+(thanks Xavier Dutoit!)
 
 For some charts, you may also need to define a `top` method on the fake group, which returns items in sorted order just like [crossfilter's group.top does](https://github.com/square/crossfilter/wiki/API-Reference#group_top).
 
