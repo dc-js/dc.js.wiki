@@ -68,7 +68,7 @@ function ensure_group_bins(source_group, bins) {
         all:function () {
             var result = source_group.all().slice(0), // copy original results (we mustn't modify them)
                 found = {};
-            source_group.all().forEach(function(d) {
+            result.forEach(function(d) {
                 found[d.key] = true;
             });
             bins.forEach(function(d) {
