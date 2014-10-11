@@ -107,8 +107,14 @@ Make sure you are using the data within the callback from the function. These fu
 ### Are my bars one pixel wide?
 Check that you have set `.xUnits` on your chart. The parameter should be [one of the `dc.units`](https://github.com/dc-js/dc.js/blob/master/web/docs/api-latest.md#dcunitsintegers) helpers.
 
-### Does everything break after a call to `.xAxis`??
-`xAxis` returns an axis object which is not the chart. 
+### Does everything break after a call to `.xAxis` or `.yAxis`??
+Although most methods in dc.js chain, some do not chain to the same object. `xAxis` returns a d3 axis object which is not the chart. If you access the axis objects of a chart, do it last or do it in a separate line:
+
+```
+var chart = dc.barChart(...).this(...).that(...);
+var xAxis = chart.xAxis().tickFormat(...).ticks(...);
+var yAxis = chart.yAxis().tickFormat(...).ticks(...);
+```
 
 ### Do two charts on the same dimension not filter each other?
 This is the design of crossfilter:
