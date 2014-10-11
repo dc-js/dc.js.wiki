@@ -108,7 +108,7 @@ Make sure you are using the data within the callback from the function. These fu
 Check that you have set `.xUnits` on your chart. The parameter should be [one of the `dc.units`](https://github.com/dc-js/dc.js/blob/master/web/docs/api-latest.md#dcunitsintegers) helpers.
 
 ### Does everything break after a call to `.xAxis` or `.yAxis`??
-Although most methods in dc.js chain, some do not chain to the same object. `xAxis` returns a d3 axis object which is not the chart. If you access the axis objects of a chart, do it last or do it in a separate line:
+Although most dc.js methods chain, some do not chain to the same object. `xAxis` returns a d3 axis object which is not the chart. If you access the axis objects of a chart, do it last or do it in a separate line:
 
 ```
 var chart = dc.barChart(...).this(...).that(...);
