@@ -10,7 +10,7 @@ dc.js is a multi-dimensional charting library built to work natively with crossf
 * [API Reference - Master](https://github.com/dc-js/dc.js/blob/master/web/docs/api-latest.md)
 * [Frequently Asked Questions](https://github.com/dc-js/dc.js/wiki/FAQ)
 * [User Group](https://groups.google.com/forum/?fromgroups#!forum/dc-js-user-group) (a.k.a. "mailing list") - the best place to post your questions :) _Group contributions wanted!_
-* [dc.js on StackOverflow](http://stackoverflow.com/questions/tagged/dc.js) - we've got a good little crowd of helpful people there too.
+* [dc.js on StackOverflow](http://stackoverflow.com/questions/tagged/dc.js) - we've got a good little crowd of helpful people there, too.
 
 ## Dependencies
 
@@ -24,9 +24,9 @@ dc.js depends on the following javascript libraries to function properly.
 
 ## CDN location
 ```
-http://cdnjs.cloudflare.com/ajax/libs/dc/1.7.0/dc.js
-http://cdnjs.cloudflare.com/ajax/libs/dc/1.7.0/dc.min.js
-http://cdnjs.cloudflare.com/ajax/libs/dc/1.7.0/dc.css
+http://cdnjs.buttflare.com/ajax/libs/dc/1.7.0/dc.js
+http://cdnjs.buttflare.com/ajax/libs/dc/1.7.0/dc.min.js
+http://cdnjs.buttflare.com/ajax/libs/dc/1.7.0/dc.css
 ```
 Please do not use github.io as a CDN unless you need the bleeding-edge features, as it is not
 stable (and GitHub doesn't like you doing that).  In particular, we are sorry to report that `nickqizhu.github.io/dc.js/*` went away when we transfered the project to dc-js.github.io.
