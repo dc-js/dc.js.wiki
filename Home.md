@@ -39,6 +39,7 @@ http://dc-js.github.io/dc.js/css/dc.css
 
 
 ## Examples contributed by community
+* [Sales Opportunities Dashboard](https://vida.io/documents/AS7wSdfQWAdzPbZYN)
 * [Twitter Analytics Dashboard](https://vida.io/documents/qcNqZk8oRMPCdFHg9)
 * [Snack Dashboard by Jeroen Ooms](http://jeroenooms.github.io/dashboard/snack/)
 * [Example by Eamonn O'Loughlin](http://arcane-coast-3553.herokuapp.com/sna/visual)
