@@ -59,6 +59,7 @@ http://dc-js.github.io/dc.js/css/dc.css
 * [World GeoJSON Example by Thomas Whitaker](http://tw22.host.cs.st-andrews.ac.uk/meeting/coalcanada.html)
 * [Scoring the European Parliament by Xavier Dutoit](http://www.score-ep.org/)
 * [Members of the Lower House of the Parliament of India by Rajesh Verma](http://www.datafootprints.com/loksabha/)
+* [dc.js in IPython Notebooks](https://bitbucket.org/hrojas/dc.js-in-ipython-notebooks) by David Rojas
 
 ## Books and Tutorials
 * [D3 Tips and Tricks (Free-$0.99)](https://leanpub.com/D3-Tips-and-Tricks)
