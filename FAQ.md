@@ -61,6 +61,19 @@ function remove_empty_bins(source_group) {
 }
 ```
 
+Filter out bins by a predicate function on the values:
+```
+function filter_bins(source_group, f) {
+    return {
+        all:function () {
+            return source_group.all().filter(function(d) {
+                return f(d.value);
+            });
+        }
+    };
+}
+```
+
 Ensure that bins exist even if there are no values in them:
 ```
 function ensure_group_bins(source_group, bins) {
