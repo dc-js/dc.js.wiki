@@ -40,12 +40,26 @@ Set a breakpoint on the chart initialization, after the groups are created. Run 
 ### Filter the data before it's charted?
 (E.g. to completely remove empty groups, or create a cumulative line chart or bar chart.)
 There are two ways to do this.  
- 1. The more elegant way is to use the [`.data()` function](https://github.com/dc-js/dc.js/blob/master/web/docs/api-latest.md#datacallback).  However, this currently won't work with charts that use `.data()` internally, which is most of them; see [#584](https://github.com/dc-js/dc.js/issues/584).
- 2. The less elegant way is to create a "fake group".  The idea is to wrap the original group from crossfilter in another object which will first fetch the results from the original group and then do something to them: add bins, remove bins, manipulate keys or values. 
+ 1. One way is to use the [`.data()` function](https://github.com/dc-js/dc.js/blob/master/web/docs/api-latest.md#datacallback).  However, this currently won't work with charts that use `.data()` internally, which is most of them; see [#584](https://github.com/dc-js/dc.js/issues/584).
+ 2. Another way is to create a "fake group".  The idea is to wrap the original group from crossfilter in another object which will first fetch the results from the original group and then do something to them: add bins, remove bins, manipulate keys or values. 
 
 Pass this fake group to your chart where you would have passed the original group, and your chart will read from it instead.
 
 Some fake group generation functions are shown below.  Each takes a group and produces a fake group which you pass to dc.js instead of the original group.
+
+Add them to your usual crossfilter code like this:
+
+```
+var ndx = crossfilter(...)
+var dim = ndx.dimension(...)
+var group = dim.group(...) ... 
+
+var filtered_group = remove_empty_bins(group) // or filter_bins, or whatever
+
+chart.dimension(dim)
+    .group(filtered_group)
+    ...
+```
 
 
 Remove empty bins:
