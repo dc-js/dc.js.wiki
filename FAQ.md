@@ -66,16 +66,16 @@ function reduceFieldsAdd(fields) {
     return function(p, v) {
         fields.forEach(function(f) {
             p[f] += v[f];
-            return p;
         });
+        return p;
     };
 }
 function reduceFieldsRemove(fields) {
     return function(p, v) {
         fields.forEach(function(f) {
             p[f] -= v[f];
-            return p;
         });
+        return p;
     };
 }
 function reduceFieldsInitial(fields) {
