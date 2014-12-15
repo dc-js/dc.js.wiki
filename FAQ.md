@@ -45,11 +45,11 @@ Say there is a field `type` in each row which determines which type of value the
 ```
 var group = dimension.group().reduce(
     function(p, v) { // add
-        p[v.type] = (p[v.type] || 0) + p.value;
+        p[v.type] = (p[v.type] || 0) + v.value;
         return p;
     },
     function(p, v) { // remove
-        p[v.type] -= p.value;
+        p[v.type] -= v.value;
         return p;
     },
     function() { // initial
