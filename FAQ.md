@@ -38,7 +38,9 @@ Or, check out Ethan Jewett's [reductio library](https://github.com/esjewett/redu
 
 There are lots of ways to do reductions with crossfilter.  I'll just cover the two most common cases here, rows that contain a single value but a different value per row, and rows that contain multiple values.  Both use [the general form of group.reduce](https://github.com/square/crossfilter/wiki/API-Reference#group_reduce)
 
- 1. Rows contain a single value but a different value per row.  Say there is a field `type` in each row which determines which type of value the row's `value` field contributes to.
+#### Rows contain a single value but a different value per row.  
+
+Say there is a field `type` in each row which determines which type of value the row's `value` field contributes to.
 
 ```
 var group = dimension.group().reduce(
@@ -54,7 +56,11 @@ var group = dimension.group().reduce(
         return {};
     });
 ```
- 2. Rows contain multiple values (using the reusable reduce function pattern from above to avoid tying the functions to global variables):
+This reduces the sum of any field `type`s it finds; if you want a count, use `1` instead of `p.value`.
+
+#### Rows contain multiple values
+
+Here we use the reusable reduce function pattern from above, to avoid tying the functions to global variables:
 ```
 function reduceFieldsAdd(fields) {
     return function(p, v) {
@@ -85,6 +91,8 @@ function reduceFieldsInitial(fields) {
 var fields = ['a', 'b', 'c'...]; // whatever fields you need
 var group = dimension.group().reduce(reduceFieldsAdd(fields), reduceFieldsRemove(fields), reduceFieldsInitial(fields));
 ```
+As above, if you want a count instead of a sum, use `1` instead of `v[f]`.
+
 
 ### Tell whether my groups are functioning correctly / whether my input data is good?
 Set a breakpoint on the chart initialization, after the groups are created. Run `group.all()` in the debug console and see whether the keys and values make sense. In particular, take a look at whether the value member of each item in the array matches what the accessors (which usually take those array items as input, not just the value part) expect.
