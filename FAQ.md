@@ -34,6 +34,58 @@ var group = dim.group().reduce(reduceAddAvg(attr), reduceRemoveAvg(attr), reduce
 ```
 Or, check out Ethan Jewett's [reductio library](https://github.com/esjewett/reductio).
 
+### Reduce multiple values at once?
+
+There are lots of ways to do reductions with crossfilter.  I'll just cover the two most common cases here, rows that contain a single value but a different value per row, and rows that contain multiple values.  Both use [the general form of group.reduce](https://github.com/square/crossfilter/wiki/API-Reference#group_reduce)
+
+ 1. Rows contain a single value but a different value per row.  Say there is a field `type` in each row which determines which type of value the row's `value` field contributes to.
+
+```
+var group = dimension.group().reduce(
+    function(p, v) { // add
+        p[v.type] = (p[v.type] || 0) + p.value;
+        return p;
+    },
+    function(p, v) { // remove
+        p[v.type] -= p.value;
+        return p;
+    },
+    function() { // initial
+        return {};
+    });
+```
+ 2. Rows contain multiple values (using the reusable reduce function pattern from above to avoid tying the functions to global variables):
+```
+function reduceFieldsAdd(fields) {
+    return function(p, v) {
+        fields.forEach(function(f) {
+            p[f] += v[f];
+            return p;
+        });
+    };
+}
+function reduceFieldsRemove(fields) {
+    return function(p, v) {
+        fields.forEach(function(f) {
+            p[f] -= v[f];
+            return p;
+        });
+    };
+}
+function reduceFieldsInitial(fields) {
+    return function() {
+        var ret = {};
+        fields.forEach(function(f) {
+            ret[f] = 0;
+        });
+        return ret;
+    };
+}
+
+var fields = ['a', 'b', 'c'...]; // whatever fields you need
+var group = dimension.group().reduce(reduceFieldsAdd(fields), reduceFieldsRemove(fields), reduceFieldsInitial(fields));
+```
+
 ### Tell whether my groups are functioning correctly / whether my input data is good?
 Set a breakpoint on the chart initialization, after the groups are created. Run `group.all()` in the debug console and see whether the keys and values make sense. In particular, take a look at whether the value member of each item in the array matches what the accessors (which usually take those array items as input, not just the value part) expect.
 
