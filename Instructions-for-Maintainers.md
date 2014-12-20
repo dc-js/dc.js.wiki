@@ -42,6 +42,7 @@ If needed, the baseline test for the demos can be rebuilt by running `grunt upda
  2. `grunt docs`
  3. `grunt update-stock-example`
  4. `grunt test && grunt test-browserify`
+ 4. Check in artifacts
  4. `git push`
  5. **Wait for Travis tests to cycle!**
  4. `git tag ##.##.##`
