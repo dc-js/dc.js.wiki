@@ -38,13 +38,14 @@ If needed, the baseline test for the demos can be rebuilt by running `grunt upda
 
 
 # Tagging a version
+A lot of steps here, easy to miss one and end up with a bad tag, which is permanent.
  1. Change version in package.json
  2. `grunt docs`
  3. `grunt update-stock-example`
  4. `grunt test && grunt test-browserify`
  4. Check in artifacts
  4. `git push`
- 5. **Wait for Travis tests to cycle!**
+ 5. *Wait for Travis tests to cycle!*
  4. `git tag ##.##.##`
  5. `git push --tags`
  6. `npm publish` (cdnjs will pick up automatically)
