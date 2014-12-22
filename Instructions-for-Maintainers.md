@@ -1,4 +1,4 @@
-# Merging Pull Requests
+## Merging Pull Requests
 
 Ensure origin looks like this in `.git/config`. The key element here is the second fetch statement
 ```
@@ -37,7 +37,7 @@ grunt web
 If needed, the baseline test for the demos can be rebuilt by running `grunt update-stock-regression`.
 
 
-# Tagging a version
+## Tagging a version
 A lot of steps here, easy to miss one and end up with a bad tag, which is permanent.
  1. Change version in package.json
  2. `grunt docs`
