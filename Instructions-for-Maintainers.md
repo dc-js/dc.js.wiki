@@ -44,6 +44,7 @@ A lot of steps here, easy to miss one and end up with a bad tag, which is perman
  3. `grunt update-stock-example`
  4. `grunt test && grunt test-browserify`
  4. Check in artifacts
+ 4. Add entries to Changelog.md
  4. `git push`
  5. *Wait for Travis tests to cycle!*
  4. `git tag ##.##.##`
