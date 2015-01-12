@@ -46,9 +46,45 @@ Fix stuff, make sure there are tests and (if relevant) that the tests fail befor
 ```
 git flow hotfix finish <tag>
 ```
-This will do all the merges, and you may have to work the mergetool a few times.
+This will do all the merges, and you may have to work the mergetool a few times.  
 
-Now we're ready to push it out.
+#### Ugh, merge conflicts!
+
+Unfortunately, you will get a bunch of merge conflicts at this point due to all the artifacts!
+
+Get a list of conflicts with `git status`
+
+First, look for the conflicts that are not artifacts.  Build artifacts include `dc.*js*`, `web/docs/*`, `web/js/*`.  Ignore those for now.
+
+For any that you want to keep as it was, for example (usually), `package.json`:
+
+```
+git checkout --ours package.json
+git add package.json
+```
+
+For any that you want to merge, for example (usually), `Changelog.md`:
+
+```
+git mergetool Changelog.md
+```
+
+Now generate all the artifacts
+
+```
+grunt
+grunt docs
+grunt update-stock-example
+```
+
+Add all of them (warning: this is powerful, you should test again before to make sure everything has been generated):
+```
+git add dc.*js web/docs/*.* web/js/* regression/rendered-stock-fixture.html
+```
+
+
+#### Push the changes
+
 ```
 git checkout develop; git push
 git checkout master; git push
