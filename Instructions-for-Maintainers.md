@@ -45,10 +45,34 @@ Fix stuff, make sure there are tests and (if relevant) that the tests fail befor
 
 ```
 git flow hotfix finish <tag>
+```
+This will do all the merges, and you may have to work the mergetool a few times.
+
+Now we're ready to push it out.
+```
+git checkout develop; git push
+git checkout master; git push
 git push --tags
 ```
 
-This will do all the merges, and you may have to work the mergetool a few times.
+Now: wait for Travis to validate the changes.  If it fails, you will have to tag a new version, so it's important not to publish to npm until we know it's good.
+
+To avoid this uncertainty, test in various browsers using 
+
+```
+grunt server
+```
+
+and navigate to http://127.0.0.1:8888/spec/
+
+Finally, if Travis says it's okay:
+
+```
+npm publish
+```
+cdnjs will pick it up automatically.
+
+
 
 ### Merge a feature
 
