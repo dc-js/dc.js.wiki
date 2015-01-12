@@ -8,47 +8,68 @@ Ensure origin looks like this in `.git/config`. The key element here is the seco
   fetch = +refs/pull/*/head:refs/remotes/origin/pr/*
 ```
 
-Run these commands (or their approximation):
-```
-# clean master branch
-git stash
+As of January 2015, we use the git-flow workflow to support two active versions at once.  An excellent introduction is here: http://jeffkreeftmeijer.com/2010/why-arent-you-using-git-flow/
 
-# update node modules that may be pulled into `web/`
-npm update
+First, decide whether you will merge the change as a hotfix (to master), or as a feature (to develop).
 
-# double check your aren't going to blow away local commits
-git fetch origin
-git checkout master
-git diff origin/master
+### General build steps
 
-# Merge - substitute the PR number for $PR. Warning this runs git reset --hard, ensure you are ready
-grunt merge:$PR
+Follow these rigorously when tagging a new version!
 
-# manually verify the changes and review the demos/examples
-
-# deploy
-git push origin master
-
-# review changes before site deployment
-git diff origin/gh-pages master:web
-grunt web
-```
-
-If needed, the baseline test for the demos can be rebuilt by running `grunt update-stock-regression`.
-
-
-## Tagging a version
-A lot of steps here, easy to miss one and end up with a bad tag, which is permanent.
  1. Change version in package.json
  2. `grunt docs`
  3. `grunt update-stock-example`
  4. `grunt test && grunt test-browserify`
  4. Check in artifacts
  4. Add entries to Changelog.md
+
+### Publish to the web (after each merge to `develop`)
  4. `git push`
  5. *Wait for Travis tests to cycle!*
- 4. `git tag ##.##.##`
- 5. `git push --tags`
- 6. `npm publish` (cdnjs will pick up automatically)
- 
+ 3. `git diff origin/gh-pages master:web` (review changes before site deployment)
+ 5. `grunt web`
 
+### Merge a hotfix
+
+Every hotfix gets merged to `master`, tagged, and merged to `develop`.  Usually the tag will be a version number, but names are also acceptable if you don't plan to make a release.  It's not recommended to have multiple hotfix branches open at once, and not a good idea to publish/push hotfix branches to GitHub.
+
+```
+# update node modules that may be pulled into `web/`
+npm update
+
+git flow hotfix start <tag>
+git merge origin/pr/###
+```
+
+Fix stuff, make sure there are tests and (if relevant) that the tests fail before the PR.
+
+```
+git flow hotfix finish <tag>
+git push --tags
+```
+
+This will do all the merges, and you may have to work the mergetool a few times.
+
+### Merge a feature
+
+Feature names should be short but descriptive.  It's acceptable to have many feature branches open at once (as long as you're happy with your mergetool).  `develop` can always be merged to a feature branch.  When a feature is ready, `finish` it to merge it back to `develop`.  Feature branches can be published (pushed) back to GitHub.
+
+```
+# update node modules that may be pulled into `web/`
+npm update
+
+git flow feature start <tag>
+git merge origin/pr/###
+```
+
+Fix stuff, make sure there are tests and (if relevant) that the tests fail before the PR.
+
+```
+git flow feature finish <tag>
+```
+
+Merges to develop
+
+```
+git push
+```
