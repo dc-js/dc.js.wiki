@@ -1,5 +1,7 @@
 ## Merging Pull Requests
 
+Also applies to changes without PRs.
+
 Ensure origin looks like this in `.git/config`. The key element here is the second fetch statement
 ```
 [remote "origin"]
@@ -16,14 +18,15 @@ First, decide whether you will merge the change as a hotfix (to master), or as a
 
 Follow these rigorously when tagging a new version!
 
- 1. Change version in package.json
+ 0. `npm update` (update node modules that may be pulled into `web/`)
+ 1. Change version in package.json (if doing a hotfix)
  2. `grunt docs`
- 3. `grunt update-stock-example`
+ 3. `grunt update-stock-example` (if changing the version or making other changes you know will affect the stock example)
  4. `grunt test && grunt test-browserify`
  4. Check in artifacts
  4. Add entries to Changelog.md
 
-### Publish to the web (after each merge to `develop`)
+### Publish to the web (after each merge to `develop`, i.e. finishing a hotfix or feature)
  4. `git push`
  5. *Wait for Travis tests to cycle!*
  3. `git diff origin/gh-pages master:web` (review changes before site deployment)
@@ -34,9 +37,6 @@ Follow these rigorously when tagging a new version!
 Every hotfix gets merged to `master`, tagged, and merged to `develop`.  Usually the tag will be a version number, but names are also acceptable if you don't plan to make a release.  It's not recommended to have multiple hotfix branches open at once, and not a good idea to publish/push hotfix branches to GitHub.
 
 ```
-# update node modules that may be pulled into `web/`
-npm update
-
 git flow hotfix start <tag>
 git merge origin/pr/###
 ```
