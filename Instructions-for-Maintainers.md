@@ -63,6 +63,9 @@ git checkout --ours package.json
 git add package.json
 ```
 
+http://gitready.com/advanced/2009/02/25/keep-either-file-in-merge-conflicts.html
+
+
 For any that you want to merge, for example (usually), `Changelog.md`:
 
 ```
