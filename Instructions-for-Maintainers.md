@@ -55,9 +55,6 @@ This will do all the merges, and you may have to work the mergetool a few times.
 Feature names should be short but descriptive.  It's acceptable to have many feature branches open at once (as long as you're happy with your mergetool).  `develop` can always be merged to a feature branch.  When a feature is ready, `finish` it to merge it back to `develop`.  Feature branches can be published (pushed) back to GitHub.
 
 ```
-# update node modules that may be pulled into `web/`
-npm update
-
 git flow feature start <tag>
 git merge origin/pr/###
 ```
