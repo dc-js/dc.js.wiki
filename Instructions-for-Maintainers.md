@@ -16,7 +16,7 @@ First, decide whether you will merge the change as a hotfix (to master), or as a
 
 ### General build steps
 
-Follow these rigorously when tagging a new version!
+Follow these rigorously when tagging a new version!  Follow them even if you're not.
 
  0. `npm update` (update node modules that may be pulled into `web/`)
  1. Change version in package.json (if doing a hotfix)
