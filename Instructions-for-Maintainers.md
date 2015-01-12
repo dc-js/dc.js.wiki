@@ -29,7 +29,7 @@ Follow these rigorously when tagging a new version!  Follow them even if you're 
 ### Publish to the web (after each merge to `develop`, i.e. finishing a hotfix or feature)
  4. `git push`
  5. *Wait for Travis tests to cycle!*
- 3. `git diff origin/gh-pages master:web` (review changes before site deployment)
+ 3. `git diff origin/gh-pages develop:web` (review changes before site deployment)
  5. `grunt web`
 
 ### Merge a hotfix
