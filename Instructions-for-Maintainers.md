@@ -63,6 +63,8 @@ git checkout --ours package.json
 git add package.json
 ```
 
+(Or `--theirs` if you want to take the change made to `master`.)
+
 http://gitready.com/advanced/2009/02/25/keep-either-file-in-merge-conflicts.html
 
 
