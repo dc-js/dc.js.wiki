@@ -56,7 +56,7 @@ Get a list of conflicts with `git status`
 
 First, look for the conflicts that are not artifacts.  Build artifacts include `dc.*js*`, `web/docs/*`, `web/js/*`.  Ignore those for now.
 
-For any that you want to keep as it was, for example (usually), `package.json`:
+For any that you want to keep as it was, for example (usually, but **think about it**), `package.json`:
 
 ```
 git checkout --ours package.json
