@@ -184,7 +184,28 @@ function accumulate_group(source_group) {
 ```
 (thanks Xavier Dutoit!)
 
-For some charts, you may also need to define a `top` method on the fake group, which returns items in sorted order just like [crossfilter's group.top does](https://github.com/square/crossfilter/wiki/API-Reference#group_top).
+#### But I need `.top()`
+If you are using one of the capped charts (e.g. the row chart with `.rowsCap()`, you may also need to define a `top` method on the fake group, which returns items in sorted order just like [crossfilter's group.top does](https://github.com/square/crossfilter/wiki/API-Reference#group_top).  
+
+Here is an example expanding `remove_empty_bins` with `.top()`.  The process is similar for the other fake groups:
+
+```
+function remove_empty_bins(source_group) {
+    function non_zero_pred(d) {
+        return d.value != 0;
+    }
+    return {
+        all: function () {
+            return source_group.all().filter(non_zero_pred);
+        },
+        top: function(n) {
+            return source_group.top(Infinity)
+                .filter(non_zero_pred)
+                .slice(0, n);
+        }
+    };
+}
+```
 
 
 ## Why...?
