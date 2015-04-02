@@ -167,6 +167,21 @@ function ensure_group_bins(source_group, bins) {
     };
 };
 ```
+
+Sometimes crossfilter groups with floating point values don't cancel out to zero when stuff is added and then removed. This fake group will "clamp" the values to zero when they get close:
+```
+function clamp_zeroes(source_group) {
+    return {
+        all:function () {
+            return source_group.all().map(function(d) {
+                return {key: d.key, 
+                        value: (Math.abs(d.value)<1e-6) ? 0 : d.value};
+            });
+        }
+    };
+}
+```
+
 Accumulate values:
 ```
 function accumulate_group(source_group) {
