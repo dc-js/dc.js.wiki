@@ -168,7 +168,12 @@ function ensure_group_bins(source_group, bins) {
 };
 ```
 
-Sometimes crossfilter groups with floating point values don't cancel out to zero when stuff is added and then removed. In mathematical terms, [floating point numbers are not associative or distributive](https://en.m.wikipedia.org/wiki/Floating_point#Accuracy_problems).
+Sometimes crossfilter groups with floating point values don't cancel out to zero when the same values are added and then removed. This can cause strange artifacts like [negative bars when there are no negative numbers](http://stackoverflow.com/questions/29232203/crossfilter-showing-negative-numbers-on-dc-js-with-no-negative-numbers-in-the-da) and [the "blank" color not showing for ordinal colors](http://stackoverflow.com/questions/29266793/dc-js-choropleth-filtering-issue)
+
+In mathematical terms, [floating point numbers are not associative or distributive](https://en.m.wikipedia.org/wiki/Floating_point#Accuracy_problems), so e.g.
+```
+1 + .2 - 1 - .2 === -5.551115123125783e-17
+```
 
 This fake group will "snap" values to zero when they get close:
 ```
