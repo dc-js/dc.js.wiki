@@ -21,8 +21,7 @@ Follow these rigorously when tagging a new version!  Follow them even if you're 
  0. `npm update` (update node modules that may be pulled into `web/`)
  1. **Change version** in package.json (if doing a hotfix or release)
  2. `grunt docs`
- 3. `grunt update-stock-example` (if changing the version or making other changes you know will affect the stock example)
- 4. `grunt test && grunt test-browserify`
+ 3. `grunt test && grunt test-browserify`
  4. Check in artifacts
  4. Add entries to Changelog.md
 
@@ -79,12 +78,11 @@ Now generate all the artifacts
 ```
 grunt
 grunt docs
-grunt update-stock-example
 ```
 
 Add all of them (warning: this is powerful, you should test again before to make sure everything has been generated):
 ```
-git add dc.*js web/docs/*.* web/js/* regression/rendered-stock-fixture.html
+git add dc.*js web/docs/*.* web/js/*
 ```
 
 
