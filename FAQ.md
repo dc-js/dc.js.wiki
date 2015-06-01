@@ -284,3 +284,15 @@ for(var i = 0; i < 10; ++i)
   }(i));
 a.map(function(f) { return f(); }); // returns [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 ```
+
+### Why don't date scales work for me?
+Often a chart will work with ordinal or linear scales, but not work when using `d3.time` scales. 
+
+The usual reason for this is that the dates need to be parsed as JavaScript [Date Objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) in order to be used with d3 time scales.
+
+Before passing your data to crossfilter, do something like this:
+```
+    data.forEach(function(d) {
+        d.date = new Date(d.date);
+    });
+```
