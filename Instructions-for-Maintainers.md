@@ -19,7 +19,7 @@ First, decide whether you will merge the change as a hotfix (to master), or as a
 Follow these rigorously when tagging a new version!  Follow them even if you're not.
 
  0. `npm update` (update node modules that may be pulled into `web/`)
- 1. **Change version** in package.json (if doing a hotfix or release)
+ 1. **Change version** in package.json, bower.json, component.json (if doing a hotfix or release)
  2. `grunt docs`
  3. `grunt test && grunt test-browserify`
  4. Check in artifacts
