@@ -83,7 +83,7 @@ grunt docs
 
 Add all of them (warning: this is powerful, you should test again before to make sure everything has been generated):
 ```
-git add dc.*js web/docs/*.* web/js/*
+git add dc.*js dc.*map web/docs/*.* web/js/*
 ```
 
 
