@@ -1,6 +1,6 @@
 # dc.js Frequently Asked Questions
 ## How do I...?
-### Reuse custom reduce functions?
+### How do I reuse custom reduce functions?
 dc.js uses [Crossfilter's generic group reduce](https://github.com/square/crossfilter/wiki/API-Reference#group_reduce) to let you specify initialize, add, and remove functions for custom aggregation of groups. Typically, these are anonymous inline functions with field names hardcoded, but you can instead use a closure to return such a function with custom parameters (thanks @jefffriesen):
 
 ```
@@ -34,11 +34,11 @@ var group = dim.group().reduce(reduceAddAvg(attr), reduceRemoveAvg(attr), reduce
 ```
 Or, check out Ethan Jewett's [reductio library](https://github.com/esjewett/reductio).
 
-### Reduce multiple values at once?
+### How do I reduce multiple values at once?
 
 There are lots of ways to do reductions with crossfilter.  I'll just cover the two most common cases here, rows that contain a single value but a different value per row, and rows that contain multiple values.  Both use [the general form of group.reduce](https://github.com/square/crossfilter/wiki/API-Reference#group_reduce)
 
-#### Rows contain a single value but a different value per row.  
+#### What if rows contain a single value but a different value per row?
 
 Say there is a field `type` in each row which determines which type of value the row's `value` field contributes to.
 
@@ -58,7 +58,7 @@ var group = dimension.group().reduce(
 ```
 This reduces the sum of any field `type`s it finds; if you want a count, use `1` instead of `p.value`.
 
-#### Rows contain multiple values
+#### What if the rows contain multiple values?
 
 Here we use the reusable reduce function pattern from above, to avoid tying the functions to global variables:
 ```
@@ -94,10 +94,10 @@ var group = dimension.group().reduce(reduceFieldsAdd(fields), reduceFieldsRemove
 As above, if you want a count instead of a sum, use `1` instead of `v[f]`.
 
 
-### Tell whether my groups are functioning correctly / whether my input data is good?
+### How do I tell whether my groups are functioning correctly / whether my input data is good?
 Set a breakpoint on the chart initialization, after the groups are created. Run `group.all()` in the debug console and see whether the keys and values make sense. In particular, take a look at whether the value member of each item in the array matches what the accessors (which usually take those array items as input, not just the value part) expect.
 
-### Filter the data before it's charted?
+### How do I filter the data before it's charted?
 (E.g. to completely remove empty groups, or create a cumulative line chart or bar chart.)
 There are two ways to do this.  
  1. One way is to use the [`.data()` function](https://github.com/dc-js/dc.js/blob/master/web/docs/api-latest.md#datacallback).  However, this currently won't work with charts that use `.data()` internally, which is most of them; see [#584](https://github.com/dc-js/dc.js/issues/584).
@@ -206,7 +206,7 @@ function accumulate_group(source_group) {
 ```
 (thanks Xavier Dutoit!)
 
-#### But I need `.top()`
+#### ... but I need `.top()`?
 If you are using one of the capped charts (e.g. the row chart with `.rowsCap()`, you may also need to define a `top` method on the fake group, which returns items in sorted order just like [crossfilter's group.top does](https://github.com/square/crossfilter/wiki/API-Reference#group_top).  
 
 Here is an example expanding `remove_empty_bins` with `.top()`.  The process is similar for the other fake groups:
@@ -231,13 +231,13 @@ function remove_empty_bins(source_group) {
 
 
 ## Why...?
-### Is the data returned from `d3.csv` or `d3.json` undefined?
+### Why is the data returned from `d3.csv` or `d3.json` undefined?
 Make sure you are using the data within the callback from the function. These functions return immediately and the data will not be defined outside of the callback. Once the data fetch and parsing has been done, the callback will be called.
 
-### Are my bars one pixel wide?
+### Why are my bars one pixel wide?
 Check that you have set `.xUnits` on your chart. The parameter should be [one of the `dc.units`](https://github.com/dc-js/dc.js/blob/master/web/docs/api-latest.md#dcunitsintegers) helpers.
 
-### Does everything break after a call to `.xAxis` or `.yAxis`??
+### Why does everything break after a call to `.xAxis` or `.yAxis`??
 Although most dc.js methods chain, some do not chain to the same object. `xAxis` returns a d3 axis object which is not the chart. If you access the axis objects of a chart, do it last or do it in a separate line:
 
 ```
@@ -246,7 +246,7 @@ var xAxis = chart.xAxis().tickFormat(...).ticks(...);
 var yAxis = chart.yAxis().tickFormat(...).ticks(...);
 ```
 
-### Do two charts on the same dimension not filter each other?
+### Why do two charts on the same dimension not filter each other?
 This is the design of crossfilter:
 > Note: a grouping intersects the crossfilter's current filters, **except for the associated dimension's filter**. Thus, group methods consider only records that satisfy every filter except this dimension's filter. So, if the crossfilter of payments is filtered by type and total, then group by total only observes the filter by type.
 
@@ -256,7 +256,7 @@ The assumption is that you don't want to remove data from the current chart when
 
 If you want to have two charts tracking the same dimension and filtering each other, create a duplicate dimension.
 
-### Does a function I created in a loop not work?
+### Why does a function I created in a loop not work?
 (This is a general JavaScript question, but it comes up a lot with d3 & dc because a lot of function objects are used.)
 
 If you refer to a variable outside the body of the lambda function, you are using the variable by reference, not by value.  So when the function is run, it will have the current value of the variable, not the value the variable had when you created the function:
