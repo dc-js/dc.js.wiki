@@ -25,11 +25,12 @@ Follow these rigorously when tagging a new version!  Follow them even if you're 
  4. Check in artifacts
  4. Add entries to Changelog.md
 
-### Publish to the web (after each merge to `develop`, i.e. finishing a hotfix or feature)
- 4. `git push`
- 5. *Wait for Travis tests to cycle!*
+### Publish to the web
+The website now follows `master`, so it needs to be updated after each hotfix or release. This is especially important because github.io is a decent CDN for anyone who just wants the latest release of dc.js.
+ 1. `git push`
+ 2. *Wait for Travis tests to cycle!*
  3. `git diff origin/gh-pages develop:web` (review changes before site deployment)
- 5. `grunt web`
+ 4. `grunt web`
 
 ### Merge a hotfix
 
