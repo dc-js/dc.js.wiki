@@ -50,7 +50,7 @@ This will do all the merges, and you may have to work the mergetool a few times.
 
 #### Ugh, merge conflicts!
 
-Unfortunately, you will get a bunch of merge conflicts at this point due to all the artifacts!
+Unfortunately, you ***will*** get a bunch of merge conflicts at this point due to all the artifacts.
 
 Get a list of conflicts with `git status`
 
