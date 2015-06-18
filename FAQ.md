@@ -120,9 +120,9 @@ chart.dimension(dim)
     .group(filtered_group)
     ...
 ```
+Some examples of "fake groups" follow.
 
-
-#### Remove empty bins:
+#### Remove empty bins
 ```
 function remove_empty_bins(source_group) {
     return {
@@ -135,7 +135,7 @@ function remove_empty_bins(source_group) {
 }
 ```
 
-#### Filter out bins by a predicate function on the values:
+#### Filter out bins by a predicate function on the values
 ```
 function filter_bins(source_group, f) {
     return {
@@ -148,7 +148,7 @@ function filter_bins(source_group, f) {
 }
 ```
 
-#### Ensure that bins exist even if there are no values in them:
+#### Ensure that bins exist even if there are no values in them
 ```
 function ensure_group_bins(source_group, bins) {
     return {
@@ -198,7 +198,6 @@ function combine_groups() {
 ```
 
 The stacks can be accessed by index:
-
 ```
 var combined = combine_groups(group1, group2, ...);
 
@@ -231,7 +230,8 @@ function snap_to_zero(source_group) {
 }
 ```
 
-#### Accumulate values:
+#### Accumulate values
+(thanks Xavier Dutoit!)
 ```
 function accumulate_group(source_group) {
     return {
@@ -246,7 +246,7 @@ function accumulate_group(source_group) {
     };
 }
 ```
-(thanks Xavier Dutoit!)
+
 
 #### ... but I need `.top()`?
 If you are using one of the capped charts (e.g. the row chart with `.rowsCap()`, you may also need to define a `top` method on the fake group, which returns items in sorted order just like [crossfilter's group.top does](https://github.com/square/crossfilter/wiki/API-Reference#group_top).  
