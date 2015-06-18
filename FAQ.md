@@ -122,7 +122,7 @@ chart.dimension(dim)
 ```
 
 
-Remove empty bins:
+#### Remove empty bins:
 ```
 function remove_empty_bins(source_group) {
     return {
@@ -135,7 +135,7 @@ function remove_empty_bins(source_group) {
 }
 ```
 
-Filter out bins by a predicate function on the values:
+#### Filter out bins by a predicate function on the values:
 ```
 function filter_bins(source_group, f) {
     return {
@@ -148,7 +148,7 @@ function filter_bins(source_group, f) {
 }
 ```
 
-Ensure that bins exist even if there are no values in them:
+#### Ensure that bins exist even if there are no values in them:
 ```
 function ensure_group_bins(source_group, bins) {
     return {
@@ -167,6 +167,48 @@ function ensure_group_bins(source_group, bins) {
     };
 };
 ```
+#### Combine groups
+
+Say we have a few groups we want to stack, but they have different X values, so the stack mixin won't display them properly as they are. 
+
+```
+function combine_groups() {
+    var groups = Array.prototype.slice.call(arguments);
+    return {
+        all: function() {
+            var alls = groups.map(function(g) { return g.all(); });
+            var gm = {};
+            alls.forEach(function(a, i) {
+                a.forEach(function(b) {
+                    if(!gm[b.key]) {
+                        gm[b.key] = new Array(groups.length);
+                        for(var j=0; j<groups.length; ++j)
+                            gm[b.key][j] = 0;
+                    }
+                    gm[b.key][i] = b.value;
+                });
+            });
+            var ret = [];
+            for(var k in gm)
+                ret.push({key: k, value: gm[k]});
+            return ret;
+        }
+    };
+}
+```
+
+The stacks can be accessed by index:
+
+```
+var combined = combine_groups(group1, group2, ...);
+
+chart
+    .group(combined, "1", function(d) { return d.value[0]; })
+    .stack(combined, "2", function(d) { return d.value[1]; })
+    ...
+```
+
+#### Snap to zero
 
 Sometimes crossfilter groups with floating point values don't cancel out to zero when the same values are added and then removed. This can cause strange artifacts like [negative bars when there are no negative numbers](http://stackoverflow.com/questions/29232203/crossfilter-showing-negative-numbers-on-dc-js-with-no-negative-numbers-in-the-da) and [the "blank" color not showing for ordinal colors](http://stackoverflow.com/questions/29266793/dc-js-choropleth-filtering-issue)
 
@@ -189,7 +231,7 @@ function snap_to_zero(source_group) {
 }
 ```
 
-Accumulate values:
+#### Accumulate values:
 ```
 function accumulate_group(source_group) {
     return {
