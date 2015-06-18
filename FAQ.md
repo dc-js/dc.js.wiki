@@ -150,7 +150,8 @@ function filter_bins(source_group, f) {
 
 #### Ensure that bins exist even if there are no values in them
 ```
-function ensure_group_bins(source_group, bins) {
+function ensure_group_bins(source_group) { // (source_group, bins...}
+    var bins = Array.prototype.slice.call(arguments, 1);
     return {
         all:function () {
             var result = source_group.all().slice(0), // copy original results (we mustn't modify them)
@@ -167,12 +168,28 @@ function ensure_group_bins(source_group, bins) {
     };
 };
 ```
+
+#### Remove particular bins
+(Really just a specialization of `filter_bins`, but a common one.)
+```
+function remove_bins(source_group) { // (source_group, bins...}
+    var bins = Array.prototype.slice.call(arguments, 1);
+    return {
+        all:function () {
+            return source_group.all().filter(function(d) {
+                return bins.indexOf(d.key) !== -1;
+            });
+        }
+    };
+}
+```
+
 #### Combine groups
 
 Say we have a few groups we want to stack, but they have different X values, so the stack mixin won't display them properly as they are. 
 
 ```
-function combine_groups() {
+function combine_groups() { // (groups...)
     var groups = Array.prototype.slice.call(arguments);
     return {
         all: function() {
