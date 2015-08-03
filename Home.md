@@ -24,9 +24,9 @@ dc.js depends on the following javascript libraries to function properly.
 
 ## CDN location
 ```
-http://cdnjs.buttflare.com/ajax/libs/dc/1.7.0/dc.js
-http://cdnjs.buttflare.com/ajax/libs/dc/1.7.0/dc.min.js
-http://cdnjs.buttflare.com/ajax/libs/dc/1.7.0/dc.css
+http://cdnjs.cloudflare.com/ajax/libs/dc/1.7.0/dc.js
+http://cdnjs.cloudflare.com/ajax/libs/dc/1.7.0/dc.min.js
+http://cdnjs.cloudflare.com/ajax/libs/dc/1.7.0/dc.css
 ```
 Please do not use github.io as a CDN unless you need the bleeding-edge features, as it is not
 stable (and GitHub doesn't like you doing that).  In particular, we are sorry to report that `nickqizhu.github.io/dc.js/*` went away when we transfered the project to dc-js.github.io.
