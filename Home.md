@@ -67,6 +67,7 @@ http://dc-js.github.io/dc.js/css/dc.css
 * [D3 Tips and Tricks (Free-$0.99)](https://leanpub.com/D3-Tips-and-Tricks)
 * Data Visualization with D3.js Cookbook - [Amazon](http://www.amazon.com/dp/178216216X/), [Safari](http://my.safaribooksonline.com/9781782162162?cid=packt-cat-readnow-9781782162162), [Barnes & Noble](http://www.barnesandnoble.com/s/?keyword=Data+Visualization+with+D3.js+Cookbook), [O'Reilly](http://shop.oreilly.com/product/9781782162162.do)
 * [Tutorial Part 1](http://www.codeproject.com/Articles/693841/Making-Dashboards-with-Dc-js-Part-1-Using-Crossfil), [Tutorial Part 2](http://www.codeproject.com/Articles/697043/Making-Dashboards-with-Dc-js-Part-2-Graphing), [Tutorial Part 3](http://www.codeproject.com/Articles/703261/Making-Dashboards-with-Dc-js-Part-3-Tips-and-Trick), [Tutorial Part 4](http://www.codeproject.com/Articles/709735/Making-Dashboards-with-Dc-js-Part-4-Style)
+* [dc.js and leaflet untappd tutorial](https://github.com/austinlyons/dcjs-leaflet-untappd), by Austin Lyons
 
 ## Optimizing & Performance Tuning
 * [Read about ](https://github.com/dc-js/dc.js/wiki/Optimization-and-Performance-Tuning) tips on how to increase number of records, decrease latency and general optimization tricks.
