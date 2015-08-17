@@ -62,6 +62,7 @@ http://dc-js.github.io/dc.js/css/dc.css
 * [dc.js in IPython Notebooks](https://bitbucket.org/hrojas/dc.js-in-ipython-notebooks) by David Rojas
 * [Startup Founder Demographics](http://dataviz.pitchbook.com/founders/)
 * [Simple Tag Based Filtering](http://jsfiddle.net/jackstouffer/13gecj9s/)
+* [Epistat - Belgian Infectious Diseases](https://epistat.wiv-isp.be/)
 
 ## Books and Tutorials
 * [D3 Tips and Tricks (Free-$0.99)](https://leanpub.com/D3-Tips-and-Tricks)
