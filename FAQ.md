@@ -104,7 +104,7 @@ There are two ways to do this.
  2. Another way is to create a "fake group".  The idea is to wrap the original group from crossfilter in another object which will first fetch the results from the original group and then do something to them: add bins, remove bins, manipulate keys or values. 
 
 ### Fake Groups
-dc.js uses a very limited part of the crossfilter API - in fact, it really only uses `dimension.filter()` and `group.all()`. (It also currently uses `group.top()` but [this will go way in v2.1](https://github.com/dc-js/dc.js/issues/934).)
+dc.js uses a very limited part of the crossfilter API - in fact, it really only uses `dimension.filter()` and `group.all()`. (It also currently uses `group.top()` but [this will go way in v2.1](https://github.com/dc-js/dc.js/issues/934). And it uses [crossfilter.quicksort](https://github.com/square/crossfilter/wiki/API-Reference#quicksort).)
 
 So to change the way dc.js pulls data, create an object with a `.all() method and pass this "fake group" to your chart where you would have passed the original group, and your chart will read from it instead.
 
