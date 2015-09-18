@@ -25,14 +25,6 @@ Follow these rigorously when tagging a new version!  Follow them even if you're 
  4. Check in artifacts
  4. Add entries to Changelog.md
 
-### Publish to the web
-The website now follows `master`, so it needs to be updated after each hotfix or release. This is especially important because github.io is a decent CDN for anyone who just wants the latest release of dc.js.
- 1. `git checkout master`
- 1. `git push`
- 2. *Wait for Travis tests to cycle!*
- 3. `git diff origin/gh-pages master:web` (review changes before site deployment)
- 4. `grunt web`
-
 ### Merge a hotfix
 
 Every hotfix gets merged to `master`, tagged, and merged to `develop`.  Usually the tag will be a version number, but names are also acceptable if you don't plan to make a release.  It's not recommended to have multiple hotfix branches open at once, and not a good idea to publish/push hotfix branches to GitHub.
@@ -112,6 +104,15 @@ Finally, if Travis says it's okay:
 npm publish
 ```
 cdnjs will pick it up automatically.
+
+
+### Publish to the web
+The website now follows `master`, so it needs to be updated after each hotfix or release. This is especially important because github.io is a decent CDN for anyone who just wants the latest release of dc.js.
+ 1. `git checkout master`
+ 1. `git push`
+ 2. *Wait for Travis tests to cycle!*
+ 3. `git diff origin/gh-pages master:web` (review changes before site deployment)
+ 4. `grunt web`
 
 
 
