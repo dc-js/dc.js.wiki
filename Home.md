@@ -63,6 +63,7 @@ http://dc-js.github.io/dc.js/css/dc.css
 * [Startup Founder Demographics](http://dataviz.pitchbook.com/founders/)
 * [Simple Tag Based Filtering](http://jsfiddle.net/jackstouffer/13gecj9s/)
 * [Epistat - Belgian Infectious Diseases](https://epistat.wiv-isp.be/)
+* [USA Mortality Data - Top Causes of Death by State](https://www.infino.me/usa-mortality)
 
 ## Books and Tutorials
 * [D3 Tips and Tricks (Free-$0.99)](https://leanpub.com/D3-Tips-and-Tricks)
