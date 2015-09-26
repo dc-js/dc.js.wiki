@@ -64,6 +64,7 @@ http://dc-js.github.io/dc.js/css/dc.css
 * [Simple Tag Based Filtering](http://jsfiddle.net/jackstouffer/13gecj9s/)
 * [Epistat - Belgian Infectious Diseases](https://epistat.wiv-isp.be/)
 * [USA Mortality Data - Top Causes of Death by State](https://www.infino.me/usa-mortality)
+* [Dive into the Lending Club Data](http://100mdeep.com/), by Clement Miglietti
 
 ## Books and Tutorials
 * [D3 Tips and Tricks (Free-$0.99)](https://leanpub.com/D3-Tips-and-Tricks)
