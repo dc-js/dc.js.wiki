@@ -267,6 +267,26 @@ function accumulate_group(source_group) {
 }
 ```
 
+Sometimes you may need to sort your bins manually. In particular, the [line chart can get messed up](https://github.com/dc-js/dc.js/issues/598) if you need an ordering different from the natural order of keys, which is what crossfilter will provide through `.all()`
+
+So here is `sort_group`:
+```
+function sort_group(group, order) {
+    return {
+        all: function() {
+            var g = group.all(), map = {};
+         
+            g.forEach(function(kv) {
+                map[kv.key] = kv.value;
+            });
+            return order.map(function(k) {
+                return {key: k, value: map[k]};
+            });
+        }
+    };
+};
+```
+
 
 #### ... but I need `.top()`?
 If you are using one of the capped charts (e.g. the row chart with `.rowsCap()`, you may also need to define a `top` method on the fake group, which returns items in sorted order just like [crossfilter's group.top does](https://github.com/square/crossfilter/wiki/API-Reference#group_top).  
