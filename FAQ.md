@@ -267,6 +267,7 @@ function accumulate_group(source_group) {
 }
 ```
 
+#### Sort a group
 Sometimes you may need to sort your bins manually. In particular, the [line chart can get messed up](https://github.com/dc-js/dc.js/issues/598) if you need an ordering different from the natural order of keys, which is what crossfilter will provide through `.all()`
 
 So here is `sort_group`:
