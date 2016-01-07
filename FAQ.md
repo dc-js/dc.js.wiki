@@ -312,6 +312,50 @@ function remove_empty_bins(source_group) {
 }
 ```
 
+### Do reductions that require all the row data
+Note: [reductio](https://github.com/esjewett/reductio) does min, max, and median out of the box, so if that's all you need, you should use reductio. This section is if you need to do something more complicated, if you don't want the dependency, or if you want to understand how this works.
+
+In order to calculate the minimum, maximum, or median, among other things, you need to maintain an array of all the rows in each bin.
+
+There is no way around this. For example, you might think that to calculate the maximum, all you need to do is see whether each added value is greater than the current maximum. But what do you do when that value is removed? Do you know if there were multiple rows with that value? What was the second-to-maximum value which you should restore? What should you do once that value is removed?
+
+Crossfilter does not provide access to the underlying rows in each bin. It probably could do this, [but it doesn't](https://github.com/crossfilter/crossfilter/issues/25). So you'll need to keep track of the arrays yourself. 
+
+The best way to do this is to maintain an array sorted on some unique key, so that you can remove the entry for a row when you see a reduceRemove for it. Or you can maintain an array of just the values that you need for your metric.
+
+This code shows how to maintain an array of the rows themselves, inside your reduce functions. Since JavaScript uses references everywhere, this is reasonably efficient and the most general solution. 
+```js
+  function groupArrayAdd(keyfn) {
+      var bisect = d3.bisector(keyfn);
+      return function(elements, item) {
+          var pos = bisect.right(elements, keyfn(item));
+          elements.splice(pos, 0, item);
+          return elements;
+      };
+  }
+
+  function groupArrayRemove(keyfn) {
+      var bisect = d3.bisector(keyfn);
+      return function(elements, item) {
+          var pos = bisect.left(elements, keyfn(item));
+          if(keyfn(elements[pos])===keyfn(item))
+              elements.splice(pos, 1);
+          return elements;
+      };
+  }
+
+  function groupArrayInit() {
+      return [];
+  }
+```
+
+These functions take a key function which provides the unique key to maintain the array with. They return a function you can use for your custom reduction:
+
+```js
+var runAvgGroup = runDimension.group().reduce(groupArrayAdd(exptKey), groupArrayRemove(exptKey), groupArrayInit);
+```
+
+Complete example [here](http://dc-js.github.io/dc.js/examples/complex-reduce.html).
 
 ## Why...?
 ### Why is the data returned from `d3.csv` or `d3.json` undefined?
