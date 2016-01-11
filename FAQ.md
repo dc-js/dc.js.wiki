@@ -180,7 +180,7 @@ function remove_bins(source_group) { // (source_group, bins...}
     return {
         all:function () {
             return source_group.all().filter(function(d) {
-                return bins.indexOf(d.key) !== -1;
+                return bins.indexOf(d.key) === -1;
             });
         }
     };
