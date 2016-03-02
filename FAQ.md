@@ -368,6 +368,23 @@ Then you'll provide accessors which actually calculate the metric:
 
 Complete example [here](http://dc-js.github.io/dc.js/examples/complex-reduce.html).
 
+### How do I replace crossfilter with a server-side solution?
+
+#### Alternatives to crossfilter
+
+Crossfilter runs in the browser and the practical limit is somewhere around half a million to a million rows of data. If you are binning your data properly (so that you aren't drawing thousands of bars, lines, or dots), the drawing is usually not the bottleneck. The bottleneck is usually the download of large data files and the memory usage of large data sets. It depends on the complexity of the row too (number of columns, data types).
+
+If the data size is okay but it's hurting the interactivity of your page, you can try [crossfilter-async](https://github.com/crossfilter/crossfilter-async) to put crossfilter in a webworker.
+
+If, however, you start hitting hard limits, you may want to consider a server-side solution. The response time will not be quite as good, but if your data is that big, then network latency is probably less of a problem than processing the data.
+
+Here are some third-party solutions for using dc.js with a server-based data store. Note: these will probably require some modification of your dc.js configuration. To our knowledge, there is currently no drop-in replacement. If you run into trouble, the [dc.js users group](https://groups.google.com/forum/?fromgroups#!forum/dc-js-user-group) is probably the best place to ask (in addition to any forums associated with the projects themselves).
+
+* Mongo solution, by Blair Nilsson. [dc-mongo-client](https://github.com/blairn/dc-mongo-client), [dc-mongo-server](https://github.com/blairn/dc-mongo-server) [users group announcement](https://groups.google.com/d/msgid/dc-js-user-group/dedc7ea3-607c-4b36-ae98-c18dc943ed44%40googlegroups.com?utm_medium=email&utm_source=footer)
+* [Smartfilter](https://github.com/darshit-shah/smartfilter), by Darshit Shah, a Node-based crossfilter replacement.
+* Ziggy Jonsson's [server-side crossfilter](https://github.com/ZJONSSON/crossfilter)
+* [Nanocubes](http://nanocubes.net) and [nanofilter](https://github.com/att/nanofilter), from AT&T Research, a server tuned for aggregations in multiple dimensions.
+
 ## Why...?
 ### Why is the data returned from `d3.csv` or `d3.json` undefined?
 Make sure you are using the data within the callback from the function. These functions return immediately and the data will not be defined outside of the callback. Once the data fetch and parsing has been done, the callback will be called.
