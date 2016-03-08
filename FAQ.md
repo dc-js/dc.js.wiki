@@ -257,7 +257,6 @@ function accumulate_group(source_group) {
     return {
         all:function () {
             var cumulate = 0;
-            var result = [];
             return source_group.all().map(function(d) {
                 cumulate += d.value;
                 return {key:d.key, value:cumulate};
