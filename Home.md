@@ -66,6 +66,7 @@ http://dc-js.github.io/dc.js/css/dc.css
 * [USA Mortality Data - Top Causes of Death by State](https://www.infino.me/usa-mortality)
 * [Dive into the Lending Club Data](http://100mdeep.com/), by Clement Miglietti
 * [IMDb Ratings Chart](http://diegostrubolini.github.io/infovis/imdb-reviews), by Diego Strubolini
+* [Amazon products linked in Reddit comments the most](http://vizpro.top/redditproducts.html)
 
 ## Books and Tutorials
 * [D3 Tips and Tricks (Free-$0.99)](https://leanpub.com/D3-Tips-and-Tricks)
