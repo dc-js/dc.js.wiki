@@ -39,7 +39,7 @@ http://dc-js.github.io/dc.js/css/dc.css
 
 
 ## Community Examples
-* applications
+* **Applications**
     * [Scoring the European Parliament by Xavier Dutoit](http://www.score-ep.org/)
     * [Epistat - Belgian Infectious Diseases](https://epistat.wiv-isp.be/)
     * [Nashville Building Permit Mashup by Chris Vincent](http://cmvee.github.io/Nashville-Building-Permits/)
@@ -51,13 +51,13 @@ http://dc-js.github.io/dc.js/css/dc.css
     * [USA Mortality Data - Top Causes of Death by State](https://www.infino.me/usa-mortality)
     * [Amazon products linked in Reddit comments the most](http://vizpro.top/redditproducts.html)
     * [Snack Dashboard by Jeroen Ooms](http://jeroenooms.github.io/dashboard/snack/)
-* vida.io
+* **Vida.io**
     * [Sales Opportunities Dashboard](https://vida.io/documents/AS7wSdfQWAdzPbZYN)
     * [Twitter Analytics Dashboard](https://vida.io/documents/qcNqZk8oRMPCdFHg9)
-* bl.ocks.org
+* **Bl.ocks.org**
     * [Example by Evan Wheeler](http://bl.ocks.org/ewheeler/5354775)
     * [Earthquake Data Discovery by d3noob](http://bl.ocks.org/d3noob/6077996)
-* github.io
+* **Github.io**
     * [UC System Campuses : Revenue & Expense Trends by Sara Quigley] (http://saraquigley.github.io/uc-trends/)
     * [Signal Analysis on S&P 500 using dc.js & crossfilter by @timelyportfolio](http://timelyportfolio.github.io/rCharts_crossfilter_dcjs/signal_slidify_withcumul.html)
     * [Ireland's Property Price Register by Colm McDonnell] (http://colmmcdonnell.github.io/ppr/)
