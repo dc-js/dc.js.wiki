@@ -57,7 +57,6 @@ http://dc-js.github.io/dc.js/css/dc.css
 * [Dancing Data Business Dashboard by David Foster](http://www.dancingdata.co.uk)
 * [Scoring the European Parliament by Xavier Dutoit](http://www.score-ep.org/)
 * [Members of the Lower House of the Parliament of India by Rajesh Verma](http://www.datafootprints.com/loksabha/)
-* [dc.js in IPython Notebooks](https://bitbucket.org/hrojas/dc.js-in-ipython-notebooks) by David Rojas
 * [Startup Founder Demographics](http://dataviz.pitchbook.com/founders/)
 * [Simple Tag Based Filtering](http://jsfiddle.net/jackstouffer/13gecj9s/)
 * [Epistat - Belgian Infectious Diseases](https://epistat.wiv-isp.be/)
@@ -71,6 +70,7 @@ http://dc-js.github.io/dc.js/css/dc.css
 * Data Visualization with D3.js Cookbook - [Amazon](http://www.amazon.com/dp/178216216X/), [Safari](http://my.safaribooksonline.com/9781782162162?cid=packt-cat-readnow-9781782162162), [Barnes & Noble](http://www.barnesandnoble.com/s/?keyword=Data+Visualization+with+D3.js+Cookbook), [O'Reilly](http://shop.oreilly.com/product/9781782162162.do)
 * [Tutorial Part 1](http://www.codeproject.com/Articles/693841/Making-Dashboards-with-Dc-js-Part-1-Using-Crossfil), [Tutorial Part 2](http://www.codeproject.com/Articles/697043/Making-Dashboards-with-Dc-js-Part-2-Graphing), [Tutorial Part 3](http://www.codeproject.com/Articles/703261/Making-Dashboards-with-Dc-js-Part-3-Tips-and-Trick), [Tutorial Part 4](http://www.codeproject.com/Articles/709735/Making-Dashboards-with-Dc-js-Part-4-Style)
 * [dc.js and Leaflet Untappd Tutorial](https://github.com/austinlyons/dcjs-leaflet-untappd), by Austin Lyons
+* [dc.js in IPython Notebooks](https://bitbucket.org/hrojas/dc.js-in-ipython-notebooks) by David Rojas
 
 ## Optimizing & Performance Tuning
 * [Read about ](https://github.com/dc-js/dc.js/wiki/Optimization-and-Performance-Tuning) tips on how to increase number of records, decrease latency and general optimization tricks.
