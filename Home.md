@@ -44,8 +44,6 @@ http://dc-js.github.io/dc.js/css/dc.css
 * [Sales Opportunities Dashboard](https://vida.io/documents/AS7wSdfQWAdzPbZYN)
 * [Twitter Analytics Dashboard](https://vida.io/documents/qcNqZk8oRMPCdFHg9)
 * [Snack Dashboard by Jeroen Ooms](http://jeroenooms.github.io/dashboard/snack/)
-* [Example by Eamonn O'Loughlin](http://arcane-coast-3553.herokuapp.com/sna/visual)
-* [2nd Example by Eamonn O'Loughlin](http://frozen-hollows-5121.herokuapp.com/)
 * [Example by Evan Wheeler](http://bl.ocks.org/ewheeler/5354775)
 * [Public Accounts of Canada 2009-2012 by Ted Strauss](http://tedstrauss.github.io/expenditures/)
 * [Stock Market Selection Strategy by Lon Riesberg](http://www.acrodatics.com)
