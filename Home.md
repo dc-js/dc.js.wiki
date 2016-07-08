@@ -56,7 +56,6 @@ http://dc-js.github.io/dc.js/css/dc.css
 * [World Innovation Forum Kuala Lumpur (WIF-KL 2013) Social Media Analytics by Cawcah] (http://s.cawcah.com/wifkl2013)
 * [Dancing Data Business Dashboard by David Foster](http://www.dancingdata.co.uk)
 * [Scoring the European Parliament by Xavier Dutoit](http://www.score-ep.org/)
-* [Members of the Lower House of the Parliament of India by Rajesh Verma](http://www.datafootprints.com/loksabha/)
 * [Startup Founder Demographics](http://dataviz.pitchbook.com/founders/)
 * [Simple Tag Based Filtering](http://jsfiddle.net/jackstouffer/13gecj9s/)
 * [Epistat - Belgian Infectious Diseases](https://epistat.wiv-isp.be/)
