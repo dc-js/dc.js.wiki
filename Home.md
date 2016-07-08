@@ -53,7 +53,6 @@ http://dc-js.github.io/dc.js/css/dc.css
 * [Texas Death Row visualization by Joe Nudell](http://joenoodles.com/2013/7/texecutions)
 * [UC System Campuses : Revenue & Expense Trends by Sara Quigley] (http://saraquigley.github.io/uc-trends/)
 * [Ireland's Property Price Register by Colm McDonnell] (http://colmmcdonnell.github.io/ppr/)
-* [World Innovation Forum Kuala Lumpur (WIF-KL 2013) Social Media Analytics by Cawcah] (http://s.cawcah.com/wifkl2013)
 * [Scoring the European Parliament by Xavier Dutoit](http://www.score-ep.org/)
 * [Startup Founder Demographics](http://dataviz.pitchbook.com/founders/)
 * [Simple Tag Based Filtering](http://jsfiddle.net/jackstouffer/13gecj9s/)
