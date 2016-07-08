@@ -38,32 +38,41 @@ http://dc-js.github.io/dc.js/css/dc.css
 ```
 
 
-## Examples contributed by community
-* [Morocco's 2016 Budget analysis by Anass Bensrhir ](http://labs.bolddata.net/#detailed-tab)
+## Community Examples
+#### Applications
+* [Scoring the European Parliament by Xavier Dutoit](http://www.score-ep.org/)
+* [Epistat - Belgian Infectious Diseases](https://epistat.wiv-isp.be/)
 * [Nashville Building Permit Mashup by Chris Vincent](http://cmvee.github.io/Nashville-Building-Permits/)
+* [Startup Founder Demographics](http://dataviz.pitchbook.com/founders/)
+* [Morocco's 2016 Budget analysis by Anass Bensrhir ](http://labs.bolddata.net/#detailed-tab)
+* [Dive into the Lending Club Data](http://100mdeep.com/), by Clement Miglietti
+* [Stock Market Selection Strategy by Lon Riesberg](http://www.acrodatics.com)
+* [IMDb Ratings Chart](http://diegostrubolini.github.io/infovis/imdb-reviews), by Diego Strubolini
+* [USA Mortality Data - Top Causes of Death by State](https://www.infino.me/usa-mortality)
+* [Amazon products linked in Reddit comments the most](http://vizpro.top/redditproducts.html)
+* [Snack Dashboard by Jeroen Ooms](http://jeroenooms.github.io/dashboard/snack/)
+
+#### Vida.io
 * [Sales Opportunities Dashboard](https://vida.io/documents/AS7wSdfQWAdzPbZYN)
 * [Twitter Analytics Dashboard](https://vida.io/documents/qcNqZk8oRMPCdFHg9)
-* [Snack Dashboard by Jeroen Ooms](http://jeroenooms.github.io/dashboard/snack/)
+
+#### bl.ocks.org
 * [Example by Evan Wheeler](http://bl.ocks.org/ewheeler/5354775)
-* [Stock Market Selection Strategy by Lon Riesberg](http://www.acrodatics.com)
 * [Earthquake Data Discovery by d3noob](http://bl.ocks.org/d3noob/6077996)
-* [Signal Analysis on S&P 500 using dc.js & crossfilter by @timelyportfolio](http://timelyportfolio.github.io/rCharts_crossfilter_dcjs/signal_slidify_withcumul.html)
+
+#### Github.io
 * [UC System Campuses : Revenue & Expense Trends by Sara Quigley] (http://saraquigley.github.io/uc-trends/)
+* [Signal Analysis on S&P 500 using dc.js & crossfilter by @timelyportfolio](http://timelyportfolio.github.io/rCharts_crossfilter_dcjs/signal_slidify_withcumul.html)
 * [Ireland's Property Price Register by Colm McDonnell] (http://colmmcdonnell.github.io/ppr/)
-* [Scoring the European Parliament by Xavier Dutoit](http://www.score-ep.org/)
-* [Startup Founder Demographics](http://dataviz.pitchbook.com/founders/)
-* [Simple Tag Based Filtering](http://jsfiddle.net/jackstouffer/13gecj9s/)
-* [Epistat - Belgian Infectious Diseases](https://epistat.wiv-isp.be/)
-* [USA Mortality Data - Top Causes of Death by State](https://www.infino.me/usa-mortality)
-* [Dive into the Lending Club Data](http://100mdeep.com/), by Clement Miglietti
-* [IMDb Ratings Chart](http://diegostrubolini.github.io/infovis/imdb-reviews), by Diego Strubolini
-* [Amazon products linked in Reddit comments the most](http://vizpro.top/redditproducts.html)
+
+
 
 ## Books and Tutorials
 * [D3 Tips and Tricks (Free-$0.99)](https://leanpub.com/D3-Tips-and-Tricks)
 * Data Visualization with D3.js Cookbook - [Amazon](http://www.amazon.com/dp/178216216X/), [Safari](http://my.safaribooksonline.com/9781782162162?cid=packt-cat-readnow-9781782162162), [Barnes & Noble](http://www.barnesandnoble.com/s/?keyword=Data+Visualization+with+D3.js+Cookbook), [O'Reilly](http://shop.oreilly.com/product/9781782162162.do)
 * [Tutorial Part 1](http://www.codeproject.com/Articles/693841/Making-Dashboards-with-Dc-js-Part-1-Using-Crossfil), [Tutorial Part 2](http://www.codeproject.com/Articles/697043/Making-Dashboards-with-Dc-js-Part-2-Graphing), [Tutorial Part 3](http://www.codeproject.com/Articles/703261/Making-Dashboards-with-Dc-js-Part-3-Tips-and-Trick), [Tutorial Part 4](http://www.codeproject.com/Articles/709735/Making-Dashboards-with-Dc-js-Part-4-Style)
 * [dc.js and Leaflet Untappd Tutorial](https://github.com/austinlyons/dcjs-leaflet-untappd), by Austin Lyons
+* [Simple Tag Based Filtering](http://jsfiddle.net/jackstouffer/13gecj9s/)
 * [dc.js in IPython Notebooks](https://bitbucket.org/hrojas/dc.js-in-ipython-notebooks) by David Rojas
 
 ## Optimizing & Performance Tuning
