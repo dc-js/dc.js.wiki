@@ -59,7 +59,7 @@ http://dc-js.github.io/dc.js/css/dc.css
     * [Earthquake Data Discovery](http://bl.ocks.org/d3noob/6077996), by d3noob
 * **Github.io**
     * [UC System Campuses : Revenue & Expense Trends] (http://saraquigley.github.io/uc-trends/), by Sara Quigley
-    * [Signal Analysis on S&P 500 using dc.js & crossfilter](http://timelyportfolio.github.io/rCharts_crossfilter_dcjs/signal_slidify_withcumul.html), by @timelyportfolio
+    * [Signal Analysis on S&P 500](http://timelyportfolio.github.io/rCharts_crossfilter_dcjs/signal_slidify_withcumul.html), by @timelyportfolio
     * [Ireland's Property Price Register] (http://colmmcdonnell.github.io/ppr/), by Colm McDonnell
 
 
