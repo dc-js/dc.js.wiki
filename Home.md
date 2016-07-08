@@ -43,7 +43,7 @@ http://dc-js.github.io/dc.js/css/dc.css
     * [Scoring the European Parliament](http://www.score-ep.org/), by Xavier Dutoit
     * [Epistat - Belgian Infectious Diseases](https://epistat.wiv-isp.be/), by Mathias Leroy
     * [Nashville Building Permit Mashup](http://cmvee.github.io/Nashville-Building-Permits/), by Chris Vincent
-    * [Morocco's 2016 Budget analysis by Anass Bensrhir ](http://labs.bolddata.net/#detailed-tab)
+    * [Morocco's 2016 Budget analysis](http://labs.bolddata.net/#detailed-tab), by Anass Bensrhir
     * [Dive into the Lending Club Data](http://100mdeep.com/), by Clement Miglietti
     * [Stock Market Selection Strategy](http://www.acrodatics.com), by Lon Riesberg
     * [IMDb Ratings Chart](http://diegostrubolini.github.io/infovis/imdb-reviews), by Diego Strubolini
