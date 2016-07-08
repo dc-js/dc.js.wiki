@@ -46,11 +46,9 @@ http://dc-js.github.io/dc.js/css/dc.css
     * [Morocco's 2016 Budget analysis](http://labs.bolddata.net/#detailed-tab), by Anass Bensrhir
     * [Dive into the Lending Club Data](http://100mdeep.com/), by Clement Miglietti
     * [Stock Market Selection Strategy](http://www.acrodatics.com), by Lon Riesberg
-    * [IMDb Ratings Chart](http://diegostrubolini.github.io/infovis/imdb-reviews), by Diego Strubolini
     * [Top Causes of Death by State](https://www.infino.me/usa-mortality)
     * [Startup Founder Demographics](http://dataviz.pitchbook.com/founders/)
     * [Top Products on Reddit](http://vizpro.top/redditproducts.html)
-    * [Snack Dashboard](http://jeroenooms.github.io/dashboard/snack/), by Jeroen Ooms
 * **Vida.io**
     * [Sales Opportunities Dashboard](https://vida.io/documents/AS7wSdfQWAdzPbZYN)
     * [Twitter Analytics Dashboard](https://vida.io/documents/qcNqZk8oRMPCdFHg9)
@@ -59,8 +57,10 @@ http://dc-js.github.io/dc.js/css/dc.css
     * [Earthquake Data Discovery](http://bl.ocks.org/d3noob/6077996), by d3noob
 * **Github.io**
     * [UC System Campuses : Revenue & Expense Trends] (http://saraquigley.github.io/uc-trends/), by Sara Quigley
+    * [IMDb Ratings Chart](http://diegostrubolini.github.io/infovis/imdb-reviews), by Diego Strubolini
     * [Signal Analysis on S&P 500](http://timelyportfolio.github.io/rCharts_crossfilter_dcjs/signal_slidify_withcumul.html), by @timelyportfolio
     * [Ireland's Property Price Register] (http://colmmcdonnell.github.io/ppr/), by Colm McDonnell
+    * [Snack Dashboard](http://jeroenooms.github.io/dashboard/snack/), by Jeroen Ooms
 
 
 
