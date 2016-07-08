@@ -47,9 +47,9 @@ http://dc-js.github.io/dc.js/css/dc.css
     * [Dive into the Lending Club Data](http://100mdeep.com/), by Clement Miglietti
     * [Stock Market Selection Strategy](http://www.acrodatics.com), by Lon Riesberg
     * [IMDb Ratings Chart](http://diegostrubolini.github.io/infovis/imdb-reviews), by Diego Strubolini
-    * [USA Mortality Data - Top Causes of Death by State](https://www.infino.me/usa-mortality)
+    * [Top Causes of Death by State](https://www.infino.me/usa-mortality)
     * [Startup Founder Demographics](http://dataviz.pitchbook.com/founders/)
-    * [Amazon products linked in Reddit comments the most](http://vizpro.top/redditproducts.html)
+    * [Top Products on Reddit](http://vizpro.top/redditproducts.html)
     * [Snack Dashboard](http://jeroenooms.github.io/dashboard/snack/), by Jeroen Ooms
 * **Vida.io**
     * [Sales Opportunities Dashboard](https://vida.io/documents/AS7wSdfQWAdzPbZYN)
