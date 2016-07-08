@@ -45,7 +45,6 @@ http://dc-js.github.io/dc.js/css/dc.css
 * [Twitter Analytics Dashboard](https://vida.io/documents/qcNqZk8oRMPCdFHg9)
 * [Snack Dashboard by Jeroen Ooms](http://jeroenooms.github.io/dashboard/snack/)
 * [Example by Evan Wheeler](http://bl.ocks.org/ewheeler/5354775)
-* [Public Accounts of Canada 2009-2012 by Ted Strauss](http://tedstrauss.github.io/expenditures/)
 * [Stock Market Selection Strategy by Lon Riesberg](http://www.acrodatics.com)
 * [Earthquake Data Discovery by d3noob](http://bl.ocks.org/d3noob/6077996)
 * [Signal Analysis on S&P 500 using dc.js & crossfilter by @timelyportfolio](http://timelyportfolio.github.io/rCharts_crossfilter_dcjs/signal_slidify_withcumul.html)
