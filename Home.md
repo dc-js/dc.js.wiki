@@ -40,27 +40,27 @@ http://dc-js.github.io/dc.js/css/dc.css
 
 ## Community Examples
 * **Applications**
-    * [Scoring the European Parliament by Xavier Dutoit](http://www.score-ep.org/)
-    * [Epistat - Belgian Infectious Diseases](https://epistat.wiv-isp.be/)
-    * [Nashville Building Permit Mashup by Chris Vincent](http://cmvee.github.io/Nashville-Building-Permits/)
-    * [Startup Founder Demographics](http://dataviz.pitchbook.com/founders/)
+    * [Scoring the European Parliament](http://www.score-ep.org/), by Xavier Dutoit
+    * [Epistat - Belgian Infectious Diseases](https://epistat.wiv-isp.be/), by Mathias Leroy
+    * [Nashville Building Permit Mashup](http://cmvee.github.io/Nashville-Building-Permits/), by Chris Vincent
     * [Morocco's 2016 Budget analysis by Anass Bensrhir ](http://labs.bolddata.net/#detailed-tab)
     * [Dive into the Lending Club Data](http://100mdeep.com/), by Clement Miglietti
-    * [Stock Market Selection Strategy by Lon Riesberg](http://www.acrodatics.com)
+    * [Stock Market Selection Strategy](http://www.acrodatics.com), by Lon Riesberg
     * [IMDb Ratings Chart](http://diegostrubolini.github.io/infovis/imdb-reviews), by Diego Strubolini
     * [USA Mortality Data - Top Causes of Death by State](https://www.infino.me/usa-mortality)
+    * [Startup Founder Demographics](http://dataviz.pitchbook.com/founders/)
     * [Amazon products linked in Reddit comments the most](http://vizpro.top/redditproducts.html)
-    * [Snack Dashboard by Jeroen Ooms](http://jeroenooms.github.io/dashboard/snack/)
+    * [Snack Dashboard](http://jeroenooms.github.io/dashboard/snack/), by Jeroen Ooms
 * **Vida.io**
     * [Sales Opportunities Dashboard](https://vida.io/documents/AS7wSdfQWAdzPbZYN)
     * [Twitter Analytics Dashboard](https://vida.io/documents/qcNqZk8oRMPCdFHg9)
 * **Bl.ocks.org**
-    * [Example by Evan Wheeler](http://bl.ocks.org/ewheeler/5354775)
-    * [Earthquake Data Discovery by d3noob](http://bl.ocks.org/d3noob/6077996)
+    * [Emergency cases in Rwanda](http://bl.ocks.org/ewheeler/5354775), by Evan Wheeler
+    * [Earthquake Data Discovery](http://bl.ocks.org/d3noob/6077996), by d3noob
 * **Github.io**
-    * [UC System Campuses : Revenue & Expense Trends by Sara Quigley] (http://saraquigley.github.io/uc-trends/)
-    * [Signal Analysis on S&P 500 using dc.js & crossfilter by @timelyportfolio](http://timelyportfolio.github.io/rCharts_crossfilter_dcjs/signal_slidify_withcumul.html)
-    * [Ireland's Property Price Register by Colm McDonnell] (http://colmmcdonnell.github.io/ppr/)
+    * [UC System Campuses : Revenue & Expense Trends] (http://saraquigley.github.io/uc-trends/), by Sara Quigley
+    * [Signal Analysis on S&P 500 using dc.js & crossfilter](http://timelyportfolio.github.io/rCharts_crossfilter_dcjs/signal_slidify_withcumul.html), by @timelyportfolio
+    * [Ireland's Property Price Register] (http://colmmcdonnell.github.io/ppr/), by Colm McDonnell
 
 
 
