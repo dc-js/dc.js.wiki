@@ -59,6 +59,7 @@ http://dc-js.github.io/dc.js/css/dc.css
     * [UC System Campuses : Revenue & Expense Trends] (http://saraquigley.github.io/uc-trends/), by Sara Quigley
     * [IMDb Ratings Chart](http://diegostrubolini.github.io/infovis/imdb-reviews), by Diego Strubolini
     * [Signal Analysis on S&P 500](http://timelyportfolio.github.io/rCharts_crossfilter_dcjs/signal_slidify_withcumul.html), by @timelyportfolio
+    * [Public Accounts of Canada], by Ted Strauss
     * [Ireland's Property Price Register] (http://colmmcdonnell.github.io/ppr/), by Colm McDonnell
     * [Snack Dashboard](http://jeroenooms.github.io/dashboard/snack/), by Jeroen Ooms
 
@@ -67,7 +68,7 @@ http://dc-js.github.io/dc.js/css/dc.css
 ## Books and Tutorials
 * Data Visualization with D3.js Cookbook, by Nick Qi Zhu - [Amazon](http://www.amazon.com/dp/178216216X/), [Safari](http://my.safaribooksonline.com/9781782162162?cid=packt-cat-readnow-9781782162162), [Barnes & Noble](http://www.barnesandnoble.com/s/?keyword=Data+Visualization+with+D3.js+Cookbook), [O'Reilly](http://shop.oreilly.com/product/9781782162162.do)
 * [D3 Tips and Tricks (Free-$0.99)](https://leanpub.com/D3-Tips-and-Tricks)
-* codeproject.com - dc.js Tutorial [Part 1](http://www.codeproject.com/Articles/693841/Making-Dashboards-with-Dc-js-Part-1-Using-Crossfil), [Part 2](http://www.codeproject.com/Articles/697043/Making-Dashboards-with-Dc-js-Part-2-Graphing), [Part 3](http://www.codeproject.com/Articles/703261/Making-Dashboards-with-Dc-js-Part-3-Tips-and-Trick), [Part 4](http://www.codeproject.com/Articles/709735/Making-Dashboards-with-Dc-js-Part-4-Style), by The Myth
+* codeproject.com dc.js Tutorial [Part 1](http://www.codeproject.com/Articles/693841/Making-Dashboards-with-Dc-js-Part-1-Using-Crossfil), [Part 2](http://www.codeproject.com/Articles/697043/Making-Dashboards-with-Dc-js-Part-2-Graphing), [Part 3](http://www.codeproject.com/Articles/703261/Making-Dashboards-with-Dc-js-Part-3-Tips-and-Trick), [Part 4](http://www.codeproject.com/Articles/709735/Making-Dashboards-with-Dc-js-Part-4-Style), by The Myth
 * [dc.js and Leaflet Untappd Tutorial](https://github.com/austinlyons/dcjs-leaflet-untappd), by Austin Lyons
 * [Simple Tag Based Filtering](http://jsfiddle.net/jackstouffer/13gecj9s/), by Jack Stouffer
 * [dc.js in IPython Notebooks](https://bitbucket.org/hrojas/dc.js-in-ipython-notebooks) by David Rojas
