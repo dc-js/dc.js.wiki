@@ -22,14 +22,17 @@ dc.js depends on the following javascript libraries to function properly.
 * [Latest dc.js from master branch](https://github.com/dc-js/dc.js)
 * [Tagged stable version](https://github.com/dc-js/dc.js/tags)
 
+## Versioning
+Although 1.7.5 is the last stable version, current development is on the 2.0 branch - please try one of the betas, because dc.js 2.0 will be released soon.
+
 ## CDN location
+Navigate on CDNJS to get the latest 2.0 betas.
 ```
 http://cdnjs.cloudflare.com/ajax/libs/dc/1.7.5/dc.js
 http://cdnjs.cloudflare.com/ajax/libs/dc/1.7.5/dc.min.js
 http://cdnjs.cloudflare.com/ajax/libs/dc/1.7.5/dc.css
 ```
-Please do not use github.io as a CDN unless you need the bleeding-edge features, as it is not
-stable (and GitHub doesn't like you doing that).  In particular, we are sorry to report that `nickqizhu.github.io/dc.js/*` went away when we transferred the project to dc-js.github.io.
+Please do not use github.io as a CDN unless you need the bleeding-edge features, as it is not stable (and GitHub doesn't like you doing that).  In particular, we are sorry to report that `nickqizhu.github.io/dc.js/*` went away when we transferred the project to dc-js.github.io.
 
 If you really must use github.io as a CDN, the URLs are:
 ```
@@ -46,6 +49,7 @@ http://dc-js.github.io/dc.js/css/dc.css
     * [Morocco's 2016 Budget analysis](http://labs.bolddata.net/#detailed-tab), by Anass Bensrhir
     * [Dive into the Lending Club Data](http://100mdeep.com/), by Clement Miglietti
     * [Stock Market Selection Strategy](http://www.acrodatics.com), by Lon Riesberg
+    * [Microbial Pan-genome Analysis and Visualization](http://pangenome.tuebingen.mpg.de/), by Wei Ding
     * infino.me - [Top Causes of Death by State](https://www.infino.me/usa-mortality)
     * [Startup Founder Demographics](http://dataviz.pitchbook.com/founders/)
     * [Top Products on Reddit](http://vizpro.top/redditproducts.html)
