@@ -1,5 +1,21 @@
 # dc.js Frequently Asked Questions
-## How do I...?
+### Why are some of my charts not filtering?
+Two charts on the same dimension will not filter each other, or more specifically, a group will not observe filters on its own dimension. This is the design of crossfilter:
+> Note: a grouping intersects the crossfilter's current filters, **except for the associated dimension's filter**. Thus, group methods consider only records that satisfy every filter except this dimension's filter. So, if the crossfilter of payments is filtered by type and total, then group by total only observes the filter by type.
+
+https://github.com/square/crossfilter/wiki/API-Reference#dimension_group
+
+The assumption is that you don't want to remove data from the current chart when you filter within it.  (Instead, dc.js will draw filtered-out data in grey on the filtering chart, but it's still there.)
+
+If you want to have two charts tracking the same dimension and filtering each other, create a duplicate dimension and give each chart its own dimension and group. Except with [range/focus charts](https://github.com/dc-js/dc.js/blob/develop/web/docs/api-latest.md#coordinategridmixinrangechartrangechart--coordinategridmixin), you almost always want each chart to have its own dimension, with its group created from the dimension.
+
+### How does dc.js work?
+There really is no magic here - when you filter a chart, it sets the filter on the corresponding dimension object. Then the chart broadcasts a redraw message to the other charts in the chart group using the [Chart Registry](https://github.com/dc-js/dc.js/blob/develop/web/docs/api-latest.md#dcchartregistry--object). Then all charts in the chart group pull new data from their crossfilter groups and animate from the old data to the new data.
+
+(These are two separate meanings of the word "group". A crossfilter group is really a grouping or binning of the data. A chart group is a set of charts that respond to each other. Usually a chart group is associated with a crossfilter object.)
+
+In almost all cases, a dimension is write-only and a group is read-only. The only exception in standard dc.js usage is that the data chart pulls ungrouped data directly from its dimension.
+
 ### How do I reuse custom reduce functions?
 dc.js uses [Crossfilter's generic group reduce](https://github.com/square/crossfilter/wiki/API-Reference#group_reduce) to let you specify initialize, add, and remove functions for custom aggregation of groups. Typically, these are anonymous inline functions with field names hardcoded, but you can instead use a closure to return such a function with custom parameters (thanks @jefffriesen):
 
@@ -384,7 +400,6 @@ Here are some third-party solutions for using dc.js with a server-based data sto
 * Ziggy Jonsson's [server-side crossfilter](https://github.com/ZJONSSON/crossfilter)
 * [Nanocubes](http://nanocubes.net) and [nanofilter](https://github.com/att/nanofilter), from AT&T Research, a server tuned for aggregations in multiple dimensions.
 
-## Why...?
 ### Why is the data returned from `d3.csv` or `d3.json` undefined?
 Make sure you are using the data within the callback from the function. These functions return immediately and the data will not be defined outside of the callback. Once the data fetch and parsing has been done, the callback will be called.
 
@@ -399,16 +414,6 @@ var chart = dc.barChart(...).this(...).that(...);
 var xAxis = chart.xAxis().tickFormat(...).ticks(...);
 var yAxis = chart.yAxis().tickFormat(...).ticks(...);
 ```
-
-### Why do two charts on the same dimension not filter each other?
-This is the design of crossfilter:
-> Note: a grouping intersects the crossfilter's current filters, **except for the associated dimension's filter**. Thus, group methods consider only records that satisfy every filter except this dimension's filter. So, if the crossfilter of payments is filtered by type and total, then group by total only observes the filter by type.
-
-https://github.com/square/crossfilter/wiki/API-Reference#dimension_group
-
-The assumption is that you don't want to remove data from the current chart when you filter within it.  (Instead, dc.js will draw filtered-out data in grey.)
-
-If you want to have two charts tracking the same dimension and filtering each other, create a duplicate dimension.
 
 ### Why does a function I created in a loop not work?
 (This is a general JavaScript question, but it comes up a lot with d3 & dc because a lot of function objects are used.)
