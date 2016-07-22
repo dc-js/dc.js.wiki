@@ -7,7 +7,7 @@ https://github.com/square/crossfilter/wiki/API-Reference#dimension_group
 
 The assumption is that you don't want to remove data from the current chart when you filter within it.  (Instead, dc.js will draw filtered-out data in grey on the filtering chart, but it's still there.)
 
-If you want to have two charts tracking the same dimension and filtering each other, create a duplicate dimension and give each chart its own dimension and group. Except with [range/focus charts](https://github.com/dc-js/dc.js/blob/develop/web/docs/api-latest.md#coordinategridmixinrangechartrangechart--coordinategridmixin), you almost always want each chart to have its own dimension, with its group created from the dimension.
+If you want to have two charts tracking the same data and filtering each other, create a duplicate dimension and give each chart its own dimension and group. Except with [range/focus charts](https://github.com/dc-js/dc.js/blob/develop/web/docs/api-latest.md#coordinategridmixinrangechartrangechart--coordinategridmixin), you almost always want each chart to have its own dimension, with its group created from the dimension.
 
 ### How does dc.js work?
 There really is no magic here - when you filter a chart, it sets the filter on the corresponding dimension object. Then the chart broadcasts a redraw message to the other charts in the chart group using the [Chart Registry](https://github.com/dc-js/dc.js/blob/develop/web/docs/api-latest.md#dcchartregistry--object). Then all charts in the chart group pull new data from their crossfilter groups and animate from the old data to the new data.
