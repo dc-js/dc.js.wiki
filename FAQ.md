@@ -1,6 +1,6 @@
 # dc.js Frequently Asked Questions
 ### Why are some of my charts not filtering?
-Two charts on the same dimension will not filter each other, or more specifically, a group will not observe filters on its own dimension. This is the design of crossfilter:
+Two charts on the same dimension will not filter each other. More precisely, a group will not observe filters on its own dimension. This is the design of crossfilter:
 > Note: a grouping intersects the crossfilter's current filters, **except for the associated dimension's filter**. Thus, group methods consider only records that satisfy every filter except this dimension's filter. So, if the crossfilter of payments is filtered by type and total, then group by total only observes the filter by type.
 
 https://github.com/square/crossfilter/wiki/API-Reference#dimension_group
