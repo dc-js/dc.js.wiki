@@ -46,7 +46,7 @@ http://dc-js.github.io/dc.js/css/dc.css
     * [Morocco's 2016 Budget analysis](http://labs.bolddata.net/#detailed-tab), by Anass Bensrhir
     * [Dive into the Lending Club Data](http://100mdeep.com/), by Clement Miglietti
     * [Stock Market Selection Strategy](http://www.acrodatics.com), by Lon Riesberg
-    * [Top Causes of Death by State](https://www.infino.me/usa-mortality)
+    * infino.me - [Top Causes of Death by State](https://www.infino.me/usa-mortality)
     * [Startup Founder Demographics](http://dataviz.pitchbook.com/founders/)
     * [Top Products on Reddit](http://vizpro.top/redditproducts.html)
 * **Vida.io**
