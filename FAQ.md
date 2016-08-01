@@ -16,6 +16,9 @@ There really is no magic here - when you filter a chart, it sets the filter on t
 
 In almost all cases, a dimension is write-only and a group is read-only. The only exception in standard dc.js usage is that the data chart pulls ungrouped data directly from its dimension.
 
+### Why doesn't elasticX respond when groups become empty?
+As far as crossfilter is concerned, a bin still exists if its value is zero - and dc.js will happily draw empty bins. See [remove empty bins](https://github.com/dc-js/dc.js/wiki/FAQ#remove-empty-bins) for a "fake group" that will remove these bins dynamically, causing the domain to get smaller.
+
 ### How do I reuse custom reduce functions?
 dc.js uses [Crossfilter's generic group reduce](https://github.com/square/crossfilter/wiki/API-Reference#group_reduce) to let you specify initialize, add, and remove functions for custom aggregation of groups. Typically, these are anonymous inline functions with field names hardcoded, but you can instead use a closure to return such a function with custom parameters (thanks @jefffriesen):
 
