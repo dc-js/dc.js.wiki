@@ -53,6 +53,7 @@ http://dc-js.github.io/dc.js/css/dc.css
     * infino.me - [Top Causes of Death by State](https://www.infino.me/usa-mortality)
     * [Startup Founder Demographics](http://dataviz.pitchbook.com/founders/)
     * [Top Products on Reddit](http://vizpro.top/redditproducts.html)
+    * [Motorcycle riders' performance comparison](https://marioalberich.com/motoviz/), by Mario Alberich
 * **Vida.io**
     * [Sales Opportunities Dashboard](https://vida.io/documents/AS7wSdfQWAdzPbZYN)
     * [Twitter Analytics Dashboard](https://vida.io/documents/qcNqZk8oRMPCdFHg9)
