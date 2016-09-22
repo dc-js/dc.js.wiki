@@ -50,7 +50,7 @@ http://dc-js.github.io/dc.js/css/dc.css
     * [Dive into the Lending Club Data](http://100mdeep.com/), by Clement Miglietti
     * [Stock Market Selection Strategy](http://www.acrodatics.com), by Lon Riesberg
     * [Microbial Pan-genome Analysis and Visualization](http://pangenome.tuebingen.mpg.de/), by Wei Ding
-    * infino.me - [Top Causes of Death by State](https://www.infino.me/usa-mortality)
+    * [Top Causes of Death by State](https://www.infino.me/usa-mortality), by Cosmo
     * [Startup Founder Demographics](http://dataviz.pitchbook.com/founders/)
     * [Top Products on Reddit](http://vizpro.top/redditproducts.html)
     * [Motorcycle riders' performance comparison](https://marioalberich.com/motoviz/), by Mario Alberich
