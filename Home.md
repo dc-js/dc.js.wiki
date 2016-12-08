@@ -3,14 +3,15 @@ JavaScript Library for Multi-Dimensional Charting
 
 dc.js is a multi-dimensional charting library built to work natively with crossfilter and rendered using d3.js. 
 
-* [Release Notes](http://github.com/dc-js/dc.js/releases/)
-* [Roadmap](wiki/Roadmap)
 * [Example Site](http://dc-js.github.com/dc.js/)
-* [API Reference - Stable](https://github.com/dc-js/dc.js/blob/master/web/docs/api-1.6.0.md)
-* [API Reference - Master](https://github.com/dc-js/dc.js/blob/master/web/docs/api-latest.md)
-* [Frequently Asked Questions](https://github.com/dc-js/dc.js/wiki/FAQ)
-* [User Group](https://groups.google.com/forum/?fromgroups#!forum/dc-js-user-group) (a.k.a. "mailing list") - the best place to post your questions :) _Group contributions wanted!_
-* [dc.js on StackOverflow](http://stackoverflow.com/questions/tagged/dc.js) - we've got a good little crowd of helpful people there, too.
+* [Changelog](https://github.com/dc-js/dc.js/blob/develop/Changelog.md)
+* [FAQ](https://github.com/dc-js/dc.js/wiki/FAQ)
+* [API Reference](http://dc-js.github.io/dc.js/docs/html/) - Latest ([markdown](https://github.com/dc-js/dc.js/blob/master/web/docs/api-latest.md))
+* [v1.7 API Reference](https://github.com/dc-js/dc.js/blob/master/web/docs/api-1.7.0.md)
+* [dc.js on StackOverflow](http://stackoverflow.com/questions/tagged/dc.js) - the best place to ask questions
+* [User Group](https://groups.google.com/forum/?fromgroups#!forum/dc-js-user-group) ("mailing list") - the best place for discussion and longer topics
+* [GitHub Issues](https://github.com/dc-js/dc.js/issues) - for bug reports and feature requests. **Please direct questions and support requests to SO or the user group.**</li>
+
 
 ## Dependencies
 
