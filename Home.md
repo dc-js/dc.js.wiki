@@ -11,7 +11,7 @@ dc.js is a multi-dimensional charting library built to work natively with crossf
 * [User Group](https://groups.google.com/forum/?fromgroups#!forum/dc-js-user-group) ("mailing list") - for discussion and longer topics
 * [GitHub Issues](https://github.com/dc-js/dc.js/issues) - for bug reports and feature requests. 
 
-*Please direct questions and support requests to Stack Overflow or the user group. When posting to Stack Overflow, use the `[dc.js]` and/or `[crossfilter]` tags - other tags are likely to draw unwanted attention.*
+*Please direct questions and support requests to Stack Overflow or the user group. When posting to Stack Overflow, use the* `[dc.js]` *and/or* `[crossfilter]` *tags - other tags are likely to draw unwanted attention.*
 
 
 ## Dependencies
