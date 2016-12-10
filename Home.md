@@ -7,11 +7,11 @@ dc.js is a multi-dimensional charting library built to work natively with crossf
 * [Changelog](https://github.com/dc-js/dc.js/blob/develop/Changelog.md)
 * [Frequently Asked Questions](https://github.com/dc-js/dc.js/wiki/FAQ)
 * [v2.0 API Reference](http://dc-js.github.io/dc.js/docs/html/) ([markdown](https://github.com/dc-js/dc.js/blob/master/web/docs/api-latest.md)) [<sup>(next - 2.1)</sup>](https://github.com/dc-js/dc.js/blob/develop/web/docs/api-latest.md) [<sup>(last - v1.7)</sup>](https://github.com/dc-js/dc.js/blob/master/web/docs/api-1.7.0.md)
-* [dc.js on StackOverflow](http://stackoverflow.com/questions/tagged/dc.js) - the best place to ask questions and get help
-* [User Group](https://groups.google.com/forum/?fromgroups#!forum/dc-js-user-group) ("mailing list") - the best place for discussion and longer topics
+* [dc.js on StackOverflow](http://stackoverflow.com/questions/tagged/dc.js) - ask questions and get help
+* [User Group](https://groups.google.com/forum/?fromgroups#!forum/dc-js-user-group) ("mailing list") - for discussion and longer topics
 * [GitHub Issues](https://github.com/dc-js/dc.js/issues) - for bug reports and feature requests. 
 
-*Please direct questions and support requests to Stack Overflow or the user group.*
+*Please direct questions and support requests to Stack Overflow or the user group. When posting to Stack Overflow, use the `[dc.js]` and/or `[crossfilter]` tags - other tags are likely to draw unwanted attention.*
 
 
 ## Dependencies
