@@ -10,13 +10,13 @@ Ensure origin looks like this in `.git/config`. The key element here is the seco
   fetch = +refs/pull/*/head:refs/remotes/origin/pr/*
 ```
 
-As of January 2015, we use the git-flow workflow to support two active versions at once.  An excellent introduction is here: http://jeffkreeftmeijer.com/2010/why-arent-you-using-git-flow/
-
-First, decide whether you will merge the change as a hotfix (to master), or as a feature (to develop).
+We use the git-flow workflow to support two active versions at once - see [Development Branches](Versioning-and-Branches#Development-Branches) for details. The [AVH Edition of git-flow](https://github.com/petervanderdoes/gitflow-avh) is really helpful.
 
 ### General build steps
 
 Follow these rigorously when tagging a new version!  Follow them even if you're not.
+
+You'll need to decide whether you will merge the change as a hotfix (to master), or as a feature (to develop).
 
  0. `npm update` (update node modules that may be pulled into `web/`)
  1. **Change version** in package.json, component.json (if doing a hotfix or release)
@@ -27,7 +27,7 @@ Follow these rigorously when tagging a new version!  Follow them even if you're 
 
 ### Merge a hotfix
 
-Every hotfix gets merged to `master`, tagged, and merged to `develop`.  Usually the tag will be a version number, but names are also acceptable if you don't plan to make a release.  It's not recommended to have multiple hotfix branches open at once, and not a good idea to publish/push hotfix branches to GitHub.
+Every hotfix gets merged to `master`, tagged, and merged to `develop`.  Usually the tag will be a version number, but names are also acceptable if you don't plan to make a release.  git-flow (at least the avh version) multiple hotfix branches open at once, and not a good idea to publish/push hotfix branches to GitHub.
 
 ```
 git flow hotfix start <tag>
