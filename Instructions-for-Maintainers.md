@@ -27,14 +27,14 @@ You'll need to decide whether you will merge the change as a hotfix (to master),
 
 ### Merge a hotfix
 
-Every hotfix gets merged to `master`, tagged, and merged to `develop`.  Usually the tag will be a version number, but names are also acceptable if you don't plan to make a release.  git-flow (at least the avh version) multiple hotfix branches open at once, and not a good idea to publish/push hotfix branches to GitHub.
+Every hotfix gets merged to `master`, tagged, and merged to `develop`.  Usually the tag will be a version number, but names are also acceptable if you don't plan to make a release.  git-flow (at least the avh version) does not allow multiple hotfix branches open at once.
 
 ```
 git flow hotfix start <tag>
 git merge origin/pr/###
 ```
 
-Fix stuff, make sure there are tests and (if relevant) that the tests fail before the PR.
+Fix stuff, make sure there are tests and if this is a bugfix, verify that the tests fail before the PR.
 
 ```
 git flow hotfix finish <tag>
@@ -77,6 +77,11 @@ grunt docs
 Add all of them (warning: this is powerful, you should test again before to make sure everything has been generated):
 ```
 git add dc.*js dc.*map web/docs/*.* web/js/*
+```
+
+And commit - if the commit hooks are enabled, this will fail if there are unresolved merge conflicts, or linting problems.
+```
+git commit -m "message"
 ```
 
 
