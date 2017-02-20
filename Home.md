@@ -59,6 +59,7 @@ http://dc-js.github.io/dc.js/css/dc.css
     * [Startup Founder Demographics](http://dataviz.pitchbook.com/founders/)
     * [Top Products on Reddit](http://vizpro.top/redditproducts.html)
     * [Motorcycle riders' performance comparison](https://marioalberich.com/motoviz/), by Mario Alberich
+    * [Presidential Assassination Attempts](http://robertjliguori.blogspot.com/2016/12/crossfilter-example-piechart-rowchart.html), by Robert James Liguori
 * **Vida.io**
     * [Sales Opportunities Dashboard](https://vida.io/documents/AS7wSdfQWAdzPbZYN)
     * [Twitter Analytics Dashboard](https://vida.io/documents/qcNqZk8oRMPCdFHg9)
