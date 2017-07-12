@@ -150,7 +150,8 @@ function remove_empty_bins(source_group) {
     return {
         all:function () {
             return source_group.all().filter(function(d) {
-                return d.value != 0;
+                //return Math.abs(d.value) > 0.00001; // if using floating-point numbers
+                return d.value !== 0; // if integers only
             });
         }
     };
@@ -315,7 +316,8 @@ Here is an example expanding `remove_empty_bins` with `.top()`.  The process is 
 ```
 function remove_empty_bins(source_group) {
     function non_zero_pred(d) {
-        return d.value != 0;
+        //return Math.abs(d.value) > 0.00001; // if using floating-point numbers
+        return d.value !== 0; // if integers only
     }
     return {
         all: function () {
