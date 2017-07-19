@@ -13,6 +13,7 @@ Often there's a group element `<g>` which wraps the visual element and other stu
 | Chart | Item | Selector | Visual Element |
 | ----- | ---- | -------- | -------------- |
 | [dc.barChart](http://dc-js.github.io/dc.js/docs/html/dc.barChart.html) | bar | `rect.bar` |
+| [dc.bubbleChart](http://dc-js.github.io/dc.js/docs/html/dc.bubbleChart.html)<br>[dc.bubbleOverlay](http://dc-js.github.io/dc.js/docs/html/dc.bubbleOverlay.html) | bubble | `g.node` |
 | [dc.heatMap](http://dc-js.github.io/dc.js/docs/html/dc.heatMap.html) | rect | `rect.heat-box` |
 | [dc.pieChart](http://dc-js.github.io/dc.js/docs/html/dc.pieChart.html) | slice | `g.pie-slice` | `g.pie-slice path` |
 |  | label | `text.pie-label` |
