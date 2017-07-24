@@ -47,7 +47,7 @@ http://dc-js.github.io/dc.js/css/dc.css
 
 ## Community Examples
 * **Applications**
-    * [Who will quit the company next?(http://www.demos.donneesbrutes.com/who-will-quit-next), by Mathieu Anderhalt from [Données Brutes](http://www.donneesbrutes.com)
+    * [Who will quit the company next?](http://www.demos.donneesbrutes.com/who-will-quit-next), by Mathieu Anderhalt from [Données Brutes](http://www.donneesbrutes.com)
     * [Paleo Climate Proxies Finder](http://climateproxiesfinder.ipsl.fr/), by Patrick Brockmann, Cathy Nangini
     * [Scoring the European Parliament](http://www.score-ep.org/), by Xavier Dutoit
     * [Epistat - Belgian Infectious Diseases](https://epistat.wiv-isp.be/), by Mathias Leroy
