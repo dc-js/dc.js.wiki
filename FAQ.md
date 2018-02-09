@@ -75,7 +75,7 @@ var group = dimension.group().reduce(
         return {};
     });
 ```
-This reduces the sum of any field `type`s it finds; if you want a count, use `1` instead of `p.value`.
+This reduces the sum of any field `type`s it finds; if you want a count, use `1` instead of `v.value`.
 
 #### What if the rows contain multiple values?
 
