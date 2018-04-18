@@ -18,3 +18,4 @@ Often there's a group element `<g>` which wraps the visual element and other stu
 | [dc.pieChart](http://dc-js.github.io/dc.js/docs/html/dc.pieChart.html) | slice | `g.pie-slice` | `g.pie-slice path` |
 |  | label | `text.pie-label` |
 | [dc.rowChart](http://dc-js.github.io/dc.js/docs/html/dc.rowChart.html) | row | `g.row` | `g.row rect` |
+| [dc.scatterPlot](https://dc-js.github.io/dc.js/docs/html/dc.scatterPlot.html) | dot/symbol | `path.symbol` |
