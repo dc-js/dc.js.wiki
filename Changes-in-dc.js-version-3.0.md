@@ -8,7 +8,7 @@ We'll document those changes here. Since this is a wiki, feel free to add any ch
 
 ### Scales
 
-D3v4 requires us to use `d3.scaleBands` instead of `d3.scaleOrdinal` for coordinate grid charts. If you use `d3.scaleOrdinal` it should be converted automatically with a warning.
+D3v4 requires us to use `d3.scaleBands` instead of `d3.scaleOrdinal` for ordinal coordinate grid charts. If you use `d3.scaleOrdinal` it should be converted automatically with a warning.
 
 ### Axes
 
