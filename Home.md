@@ -27,23 +27,16 @@ dc.js depends on the following javascript libraries to function properly.
 * [Tagged stable version](https://github.com/dc-js/dc.js/tags)
 
 ## Versioning
-Although 1.7.5 is the last stable version, current development is on the 2.0 branch - please try one of the betas, because dc.js 2.0 will be released soon.
+Version 3.* is compatible with d3 versions 4 and 5. Use dc.js 2.* if you still need compatibility with d3 version 3.
 
 ## CDN location
-Navigate on CDNJS to get the latest 2.0 betas.
-```
-http://cdnjs.cloudflare.com/ajax/libs/dc/1.7.5/dc.js
-http://cdnjs.cloudflare.com/ajax/libs/dc/1.7.5/dc.min.js
-http://cdnjs.cloudflare.com/ajax/libs/dc/1.7.5/dc.css
-```
-Please do not use github.io as a CDN unless you need the bleeding-edge features, as it is not stable (and GitHub doesn't like you doing that).  In particular, we are sorry to report that `nickqizhu.github.io/dc.js/*` went away when we transferred the project to dc-js.github.io.
 
-If you really must use github.io as a CDN, the URLs are:
 ```
-http://dc-js.github.io/dc.js/js/dc.js
-http://dc-js.github.io/dc.js/css/dc.css
+http://unpkg.com/dc@3/dc.js
+http://unpkg.com/dc@3/dc.css
 ```
 
+or copy the latest links from [CDNJS](https://cdnjs.com/libraries/dc)
 
 ## Community Examples
 * **Applications**
