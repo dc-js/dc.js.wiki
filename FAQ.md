@@ -193,7 +193,7 @@ function ensure_group_bins(source_group) { // (source_group, bins...}
 ```
 
 #### Ensure that all (minutes, hours, days) exist in a group
-This takes a d3 interval for the second parameter, e.g. `d3.timeHour`.
+This takes a d3 interval for the second parameter, e.g. `d3.timeHour`. [Explanation.](https://stackoverflow.com/a/50337225/676195)
 ```
 function fill_intervals(group, interval) {
   return {
