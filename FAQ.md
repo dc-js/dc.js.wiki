@@ -192,6 +192,35 @@ function ensure_group_bins(source_group) { // (source_group, bins...}
 };
 ```
 
+#### Ensure that all (minutes, hours, days) exist in a group
+This takes a d3 interval for the second parameter, e.g. `d3.timeHour`.
+```
+function fill_intervals(group, interval) {
+  return {
+  	all: function() {
+      var orig = group.all().map(kv => ({key: new Date(kv.key), value: kv.value}));
+      var target = interval.range(orig[0].key, orig[orig.length-1].key);
+      var result = [];
+      for(var oi = 0, ti = 0; oi < orig.length && ti < target.length;) {
+        if(orig[oi].key <= target[ti]) {
+          result.push(orig[oi]);
+          if(orig[oi++].key.valueOf() === target[ti].valueOf())
+            ++ti;
+        } else {
+          result.push({key: target[ti], value: 0});
+          ++ti;
+        }
+      }
+      if(oi<orig.length)
+        Array.prototype.push.apply(result, orig.slice(oi));
+      if(ti<target.length)
+        Array.prototype.push.apply(result, target.slice(ti).map(t => ({key: t, value: 0})));
+      return result;
+    }
+  }
+}
+```
+
 #### Remove particular bins
 (Really just a specialization of `filter_bins`, but a common one.)
 ```
