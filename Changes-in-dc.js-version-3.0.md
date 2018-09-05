@@ -1,4 +1,5 @@
-Version 3 is compatible with D3 versions 3 and 4. Thanks to Deepak Kumar for all his effort on the port.
+dc.js version 3.* is compatible with D3 versions 4 and 5.  Thanks to Deepak Kumar for all his effort on the port.
+Use dc.js version 2.* if you still need compatibility with D3 version 3.
 
 We've made every effort to keep the library backward compatible. Most of the changes you will need to make are due to the great namespace flattening of D3V4, [documented in d3/CHANGES.md](https://github.com/d3/d3/blob/master/CHANGES.md).
 
