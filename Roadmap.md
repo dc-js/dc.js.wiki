@@ -1,15 +1,13 @@
 Version 1.7 was repurposed as an AMD version of 1.6.
 
-### Goals for 2.0
-* Improved Howto Guide / tutorials
-* More chart types (scatterplot, heatmap, boxplot)
-* Stabilize the changes that went into making this
-* Method for pre-filtering groups or using non-crossfilter data (`.data()` - needs fortification)
+### 2.0
+Version 2.* is compatible with D3v3. We will try to honor specific requests for updates to this version, but most new development is going into 3.*
 
-### Goals for 2.x
-* Improvements to APIs that take into account advances in D3 (color scales, range-bands, zoom behaviors, etc...)
+### 3.0
+Version 3.* is compatible with D3v4 and D3v5. Open problems are listed below - these are in active development, or contributions are welcome.
+
+* "Fake groups" work okay for preprocessing group data, but the architecture could be improved. Although charts support non-crossfilter data through `.data()`, dc.js also uses this internally, which makes the method difficult to use. ([#584](https://github.com/dc-js/dc.js/issues/584))
+* In many cases, charts can make better use of D3 features - e.g. many charts do not use axes & scales. Also there are new D3 utilities which need to be tested and/or charts need to be fixed to work with them. (color scales, zoom behaviors, etc...)
 * Identify an approach for small multiples 
-* More chart types (Mekko chart/tree map, sparklines)
-* More flexible data table
-* Driver concept to support different backend
+* More chart types (Mekko chart/tree map)
 * Better crossfilter to support full drill-up-down & slice-dice 
