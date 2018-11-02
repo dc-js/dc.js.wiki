@@ -63,7 +63,7 @@ or copy the latest links from [CDNJS](https://cdnjs.com/libraries/dc)
     * [IMDb Ratings Chart](http://diegostrubolini.github.io/infovis/imdb-reviews), by Diego Strubolini
     * [Signal Analysis on S&P 500](http://timelyportfolio.github.io/rCharts_crossfilter_dcjs/signal_slidify_withcumul.html), by @timelyportfolio
     * [Public Accounts of Canada](http://tedstrauss.github.io/expenditures/), by Ted Strauss
-    * [Ireland's Property Price Register] (http://colmmcdonnell.github.io/ppr/), by Colm McDonnell
+    * [Ireland's Property Price Register](http://colmmcdonnell.github.io/ppr/), by Colm McDonnell
     * [Snack Dashboard](http://jeroenooms.github.io/dashboard/snack/), by Jeroen Ooms
 
 
