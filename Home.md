@@ -59,7 +59,7 @@ or copy the latest links from [CDNJS](https://cdnjs.com/libraries/dc)
     * [Emergency cases in Rwanda](http://bl.ocks.org/ewheeler/5354775), by Evan Wheeler
     * [Earthquake Data Discovery](http://bl.ocks.org/d3noob/6077996), by d3noob
 * **Github.io**
-    * [UC System Campuses : Revenue & Expense Trends] (http://saraquigley.github.io/uc-trends/), by Sara Quigley
+    * [UC System Campuses : Revenue & Expense Trends](http://saraquigley.github.io/uc-trends/), by Sara Quigley
     * [IMDb Ratings Chart](http://diegostrubolini.github.io/infovis/imdb-reviews), by Diego Strubolini
     * [Signal Analysis on S&P 500](http://timelyportfolio.github.io/rCharts_crossfilter_dcjs/signal_slidify_withcumul.html), by @timelyportfolio
     * [Public Accounts of Canada](http://tedstrauss.github.io/expenditures/), by Ted Strauss
