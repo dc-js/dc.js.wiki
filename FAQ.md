@@ -22,7 +22,7 @@ As far as crossfilter is concerned, a bin still exists if its value is zero - an
 ### How do I reuse custom reduce functions?
 dc.js uses [Crossfilter's generic group reduce](https://github.com/square/crossfilter/wiki/API-Reference#group_reduce) to let you specify initialize, add, and remove functions for custom aggregation of groups. Typically, these are anonymous inline functions with field names hardcoded, but you can instead use a closure to return such a function with custom parameters (thanks @jefffriesen):
 
-```
+```js
 // create functions to generate averages for any attribute
 function reduceAddAvg(attr) {
   return function(p,v) {
@@ -61,7 +61,7 @@ There are lots of ways to do reductions with crossfilter.  I'll just cover the t
 
 Say there is a field `type` in each row which determines which type of value the row's `value` field contributes to.
 
-```
+```js
 var group = dimension.group().reduce(
     function(p, v) { // add
         p[v.type] = (p[v.type] || 0) + v.value;
@@ -80,7 +80,7 @@ This reduces the sum of any field `type`s it finds; if you want a count, use `1`
 #### What if the rows contain multiple values?
 
 Here we use the reusable reduce function pattern from above, to avoid tying the functions to global variables:
-```
+```js
 function reduceFieldsAdd(fields) {
     return function(p, v) {
         fields.forEach(function(f) {
@@ -131,7 +131,7 @@ Some fake group generation functions are shown below.  Each takes a group and pr
 
 Add them to your usual crossfilter code like this:
 
-```
+```js
 var ndx = crossfilter(...)
 var dim = ndx.dimension(...)
 var group = dim.group(...) ... 
@@ -145,7 +145,7 @@ chart.dimension(dim)
 Some examples of "fake groups" follow.
 
 #### Remove empty bins
-```
+```js
 function remove_empty_bins(source_group) {
     return {
         all:function () {
@@ -159,7 +159,7 @@ function remove_empty_bins(source_group) {
 ```
 
 #### Filter out bins by a predicate function on the values
-```
+```js
 function filter_bins(source_group, f) {
     return {
         all:function () {
@@ -172,7 +172,7 @@ function filter_bins(source_group, f) {
 ```
 
 #### Ensure that bins exist even if there are no values in them
-```
+```js
 function ensure_group_bins(source_group) { // (source_group, bins...}
     var bins = Array.prototype.slice.call(arguments, 1);
     return {
@@ -223,7 +223,7 @@ function fill_intervals(group, interval) {
 
 #### Remove particular bins
 (Really just a specialization of `filter_bins`, but a common one.)
-```
+```js
 function remove_bins(source_group) { // (source_group, bins...}
     var bins = Array.prototype.slice.call(arguments, 1);
     return {
@@ -240,7 +240,7 @@ function remove_bins(source_group) { // (source_group, bins...}
 
 Say we have a few groups we want to stack, but they have different X values, so the stack mixin won't display them properly as they are. 
 
-```
+```js
 function combine_groups() { // (groups...)
     var groups = Array.prototype.slice.call(arguments);
     return {
@@ -267,7 +267,7 @@ function combine_groups() { // (groups...)
 ```
 
 The stacks can be accessed by index:
-```
+```js
 var combined = combine_groups(group1, group2, ...);
 
 chart
@@ -281,12 +281,12 @@ chart
 Sometimes crossfilter groups with floating point values don't cancel out to zero when the same values are added and then removed. This can cause strange artifacts like [negative bars when there are no negative numbers](http://stackoverflow.com/questions/29232203/crossfilter-showing-negative-numbers-on-dc-js-with-no-negative-numbers-in-the-da) and [the "blank" color not showing for ordinal colors](http://stackoverflow.com/questions/29266793/dc-js-choropleth-filtering-issue)
 
 In mathematical terms, [floating point numbers are not associative or distributive](https://en.m.wikipedia.org/wiki/Floating_point#Accuracy_problems), so e.g.
-```
+```js
 1 + .2 - 1 - .2 === -5.551115123125783e-17
 ```
 
 This fake group will "snap" values to zero when they get close:
-```
+```js
 function snap_to_zero(source_group) {
     return {
         all:function () {
@@ -301,7 +301,7 @@ function snap_to_zero(source_group) {
 
 #### Accumulate values
 (thanks Xavier Dutoit!)
-```
+```js
 function accumulate_group(source_group) {
     return {
         all:function () {
@@ -319,7 +319,7 @@ function accumulate_group(source_group) {
 Sometimes you may need to sort your bins manually. In particular, the [line chart can get messed up](https://github.com/dc-js/dc.js/issues/598) if you need an ordering different from the natural order of keys, which is what crossfilter will provide through `.all()`
 
 So here is `sort_group`:
-```
+```js
 function sort_group(group, order) {
     return {
         all: function() {
@@ -336,13 +336,23 @@ function sort_group(group, order) {
 };
 ```
 
+#### Round a group
+Round group values to a quantum.
+```js
+  function round_group(group, q) {
+      return {
+          all: () => group.all().map(kv => ({key: kv.key, value: Math.floor(kv.value/q)*q}))
+      };
+  }
+```
+
 
 #### ... but I need `.top()`?
 If you are using one of the capped charts (e.g. the row chart with `.rowsCap()`, you may also need to define a `top` method on the fake group, which returns items in sorted order just like [crossfilter's group.top does](https://github.com/square/crossfilter/wiki/API-Reference#group_top).  
 
 Here is an example expanding `remove_empty_bins` with `.top()`.  The process is similar for the other fake groups:
 
-```
+```js
 function remove_empty_bins(source_group) {
     function non_zero_pred(d) {
         //return Math.abs(d.value) > 0.00001; // if using floating-point numbers
@@ -443,7 +453,7 @@ Check that you have set `.xUnits` on your chart. The parameter should be [one of
 ### Why does everything break after a call to `.xAxis` or `.yAxis`??
 Although most dc.js methods chain, some do not chain to the same object. `xAxis` returns a d3 axis object which is not the chart. If you access the axis objects of a chart, do it last or do it in a separate line:
 
-```
+```js
 var chart = dc.barChart(...).this(...).that(...);
 var xAxis = chart.xAxis().tickFormat(...).ticks(...);
 var yAxis = chart.yAxis().tickFormat(...).ticks(...);
@@ -454,14 +464,14 @@ var yAxis = chart.yAxis().tickFormat(...).ticks(...);
 
 If you refer to a variable outside the body of the lambda function, you are using the variable by reference, not by value.  So when the function is run, it will have the current value of the variable, not the value the variable had when you created the function:
 
-```
+```js
 var a = []
 for(var i = 0; i < 10; ++i) a.push(function() { return i;});
 a.map(function(f) { return f(); }); // returns [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
 ```
 
 One way around this is to "capture" the value using an auxiliary function:
-```
+```js
 var a = []
 function helper(i) { return function() { return i; }; };
 for(var i = 0; i < 10; ++i) a.push(helper(i));
@@ -469,7 +479,7 @@ a.map(function(f) { return f(); }); // returns [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 ```
 
 Or to keep the code in one place, you can use an [IIFE](http://en.wikipedia.org/wiki/Immediately-invoked_function_expression):
-```
+```js
 var a = []
 for(var i = 0; i < 10; ++i) 
   a.push(function(i) { 
@@ -484,7 +494,7 @@ Often a chart will work with ordinal or linear scales, but not work when using `
 The usual reason for this is that the dates need to be parsed as JavaScript [Date Objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) in order to be used with d3 time scales.
 
 Before passing your data to crossfilter, do something like this:
-```
+```js
     data.forEach(function(d) {
         d.date = new Date(d.date);
     });
