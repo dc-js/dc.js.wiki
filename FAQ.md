@@ -448,7 +448,11 @@ Here are some third-party solutions for using dc.js with a server-based data sto
 Make sure you are using the data within the callback from the function. These functions return immediately and the data will not be defined outside of the callback. Once the data fetch and parsing has been done, the callback will be called.
 
 ### Why are my bars one pixel wide?
-Check that you have set `.xUnits` on your chart. The parameter should be [one of the `dc.units`](https://github.com/dc-js/dc.js/blob/master/web/docs/api-latest.md#dcunitsintegers) helpers.
+Check that you have set `.xUnits` on your chart. The parameter should correspond to the [X scale](https://dc-js.github.io/dc.js/docs/html/dc.coordinateGridMixin.html#x__anchor) and the reduction keys of the chart's group.
+
+* if the X scale is one of [the D3 continuous scales](https://github.com/d3/d3-scale/blob/master/README.md#continuous-scales), `xUnits` should be [`dc.units.integers`](https://dc-js.github.io/dc.js/docs/html/dc.units.html#.integers__anchor) or [`dc.units.fp`](https://dc-js.github.io/dc.js/docs/html/dc.units.fp.html)
+* if the X scale is [a D3 Ordinal Scale](https://github.com/d3/d3/blob/master/API.md#ordinal-scales), `xUnits` should be [`dc.units.ordinal`](https://dc-js.github.io/dc.js/docs/html/dc.units.html#.ordinal__anchor)
+* if the X scale is [a D3 Time Scale](https://github.com/d3/d3-scale/blob/master/README.md#scaleTime), `xUnits` should be one of the [d3 time interval ranges](https://github.com/d3/d3-time/blob/master/README.md#ranges)
 
 ### Why does everything break after a call to `.xAxis` or `.yAxis`??
 Although most dc.js methods chain, some do not chain to the same object. `xAxis` returns a d3 axis object which is not the chart. If you access the axis objects of a chart, do it last or do it in a separate line:
