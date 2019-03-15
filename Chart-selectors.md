@@ -20,6 +20,6 @@ Often there's a group element `<g>` which wraps the visual element and other stu
 | [dc.rowChart](http://dc-js.github.io/dc.js/docs/html/dc.rowChart.html) | row | `g.row` | `g.row rect` |
 | [dc.scatterPlot](https://dc-js.github.io/dc.js/docs/html/dc.scatterPlot.html) | dot/symbol | `path.symbol` |
 | [dc.dataTable](https://dc-js.github.io/dc.js/docs/html/dc.dataTable.html) | row | `tr.dc-table-row` |
-|  | section header | `tr.dc-table-section` |
+|  | section header | `tr.dc-table-section` or `tr.dc-table-group` |
 |  | cell | `td.dc-table-column` |
 |  | column header | `th.dc-table-head` |
