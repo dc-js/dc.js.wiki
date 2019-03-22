@@ -236,6 +236,19 @@ function remove_bins(source_group) { // (source_group, bins...}
 }
 ```
 
+#### Static copy of a graph
+One way to compare filtered against unfiltered values, is to copy and freeze the values when the group is created. [Example]((http://dc-js.github.io/dc.js/examples/compare-unfiltered.html)
+```js
+  function static_copy_group(group) {
+      var all = group.all().map(kv => ({key: kv.key, value: kv.value}));
+      return {
+          all: function() {
+              return all;
+          }
+      }
+  }
+```
+
 #### Combine groups
 
 Say we have a few groups we want to stack, but they have different X values, so the stack mixin won't display them properly as they are. 
