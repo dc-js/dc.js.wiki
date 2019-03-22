@@ -236,7 +236,7 @@ function remove_bins(source_group) { // (source_group, bins...}
 }
 ```
 
-#### Static copy of a graph
+#### Static copy of a group
 One way to compare filtered against unfiltered values, is to copy and freeze the values when the group is created. [Example]((http://dc-js.github.io/dc.js/examples/compare-unfiltered.html)
 ```js
   function static_copy_group(group) {
