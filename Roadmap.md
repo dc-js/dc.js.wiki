@@ -11,3 +11,6 @@ Version 3.* is compatible with D3v4 and D3v5. Open problems are listed below - t
 * Identify an approach for small multiples 
 * More chart types (Mekko chart/tree map)
 * Better crossfilter to support full drill-up-down & slice-dice 
+
+### 4.0
+Idea ([#1520](https://github.com/dc-js/dc.js/issues/1520)) for 4.0 is to leave ES5 behind and transform the code to use ES6 features, as D3v6 is doing. The new version will not support IE. See ticket for details.
