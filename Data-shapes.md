@@ -1,4 +1,4 @@
-### What sort of data is each chart expecting?
+### What "shape" (or format) of data is each chart expecting?
 
 Every chart takes the output of `group.all()`, i.e. an array of `{key,value}` pairs. However, the interpretation of the key can vary, and some charts take multiple groups.
 
