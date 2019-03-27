@@ -30,13 +30,17 @@ The key/value array has bins for each X value in each child chart. The array is 
 
 The data is a flat array, where `keyAccessor` returns an ordinal key, and `valueAccessor` returns a value. The array is sorted and sliced in order to implement [capping](http://dc-js.github.io/dc.js/docs/html/dc.capMixin.html).
 
+#### Box plot
+
+Each key is an X value (ordinal or linear depending on the X scale); each value is an array of values, which d3-box sorts and computes quantiles on.
+
 #### Geo Choropleth
 
 The data is ordinal key, numeric value. Not related to data shape, but a curious thing about this chart is that it [binds the geojson to the chart and keeps the group data hidden as an auxiliary data structure](https://github.com/dc-js/dc.js/issues/1239#issuecomment-267872494).
 
 #### Sunburst chart
 
-The keys are arrays specifying the path down the tree to the slice; the values drive the relative size of the slices, aggregated up the tree.
+The keys are arrays specifying the path down the tree to the slice; the values drive the relative size of the slices, which aggregate back up the tree.
 
 #### Select menu, checkbox menu
 
