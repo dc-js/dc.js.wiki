@@ -4,7 +4,7 @@ Every chart takes the output of `group.all()`, i.e. an array of `{key,value}` pa
 
 #### Bubble chart and bubble overlay
 
-By default, X and Y are driven by the `keyAccessor` and `valueAccessor`, respectively. However, these can be overridden to give bubbles some other identity if they should move position in response to filters.
+By default, X and Y are driven by the `keyAccessor` and `valueAccessor`, respectively. However, these can be overridden to give bubbles some other identity function if they should move position in response to filters.
 
 #### Scatter plot and heatmap
 
