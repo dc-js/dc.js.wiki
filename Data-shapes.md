@@ -8,7 +8,7 @@ By default, X and Y are driven by the `keyAccessor` and `valueAccessor`, respect
 
 #### Scatter plot and heatmap
 
-The key is an array of X and Y coordinates. This does not allow symbols/cells to change position. ([#621](https://github.com/dc-js/dc.js/issues/621), [#702](https://github.com/dc-js/dc.js/issues/702)). But it is necessary (?) for brushing, since a filter can only look at the key.
+The key is an array of X and Y coordinates. This does not allow symbols/cells to change position. ([#621](https://github.com/dc-js/dc.js/issues/621), [#702](https://github.com/dc-js/dc.js/issues/702)). But it seems to be necessary to implement 2D brushing for the scatter plot, since a filter can only look at the key.
 
 Sometimes people stick the color in a third element of the key array because it's easier to create a custom key than a custom value.
 
