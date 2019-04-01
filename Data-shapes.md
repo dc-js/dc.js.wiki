@@ -4,7 +4,7 @@ Every chart takes the output of `group.all()`, i.e. an array of `{key,value}` pa
 
 #### Bubble chart and bubble overlay
 
-By default, X and Y are driven by the `keyAccessor` and `valueAccessor`, respectively. However, these can be overridden to give bubbles some other identity function if they should move position in response to filters.
+By default, X and Y are driven by the `keyAccessor` and `valueAccessor`, respectively. However, these can be overridden to give bubbles a different identity function if they should move position in response to filters.
 
 #### Scatter plot and heatmap
 
@@ -14,7 +14,7 @@ Sometimes people stick the color in a third element of the key array because it'
 
 #### Bar chart and line chart
 
-Key is X value and value is Y value (by default). Stacking introduces extra groups which must have the same keys.
+The key is the X value and the value is the Y value (by default). When these charts are brushed in X, the dimension key needs to encode X discretely or continuously. Stacking introduces extra groups which all must have the same keys.
 
 There are two alternative grouped bar proposals. One [takes over the stacking data](https://github.com/dc-js/dc.js/pull/1459) (stacking and grouping are mutually exclusive) and the other [takes over the composite data](https://github.com/dc-js/dc.js/pull/1470) (grouped+stacked is allowed, composite bar charts are not). There may be yet another data model for this.
 
@@ -22,9 +22,11 @@ There are two alternative grouped bar proposals. One [takes over the stacking da
 
 All bets are off since the dimension and group can be specified independently for each child chart. However, in order for brushing to work, the keys must be consistent across charts, because the composite will tell each child chart to filter on its `RangedFilter`.
 
+Even though any coordinate grid chart is a valid child of a composite, only 1D continuous ranged filtering is supported.
+
 #### Series chart
 
-The key/value array has bins for each X value in each child chart. The array is partitioned by `seriesAccessor` using [d3.nest](https://github.com/d3/d3-collection#nests), and each child chart is passed a fake group containing only the items in that series.
+The key/value array has bins for each X value in each child chart; typically this means that the key will include the ID of the child chart and the X value. The array is partitioned by `seriesAccessor` using [d3.nest](https://github.com/d3/d3-collection#nests), and each child chart is passed a fake group containing only the items in that series.
 
 #### Row chart, pie chart
 
@@ -36,11 +38,13 @@ Each key is an X value (ordinal or linear depending on the X scale); each value 
 
 #### Geo Choropleth
 
-The data is ordinal key, numeric value. Not related to data shape, but a curious thing about this chart is that it [binds the geojson to the chart and keeps the group data hidden as an auxiliary data structure](https://github.com/dc-js/dc.js/issues/1239#issuecomment-267872494).
+The data is ordinal key, numeric value. 
+
+Not related to data shape, but a curious thing about this chart is that it [binds the geojson to the chart and keeps the group data hidden as an auxiliary data structure](https://github.com/dc-js/dc.js/issues/1239#issuecomment-267872494).
 
 #### Sunburst chart
 
-The keys are arrays specifying the path down the tree to the slice; the values drive the relative size of the slices, which aggregate back up the tree.
+The keys are arrays (or can be converted to arrays using `keyAccessor`) specifying the path down the tree to the slice; the values drive the relative size of the slices, which aggregate back up the tree.
 
 #### Select menu, checkbox menu
 
