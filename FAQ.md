@@ -10,9 +10,9 @@ The assumption is that you don't want to remove data from the current chart when
 If you want to have two charts tracking the same data and filtering each other, create a duplicate dimension and give each chart its own dimension and group. Except with [range/focus charts](https://github.com/dc-js/dc.js/blob/develop/web/docs/api-latest.md#coordinategridmixinrangechartrangechart--coordinategridmixin), you almost always want each chart to have its own dimension, with its group created from the dimension.
 
 ### How does dc.js work?
-There really is no magic here - when you filter a chart, it sets the filter on the corresponding dimension object. Then the chart broadcasts a redraw message to the other charts in the chart group using the [Chart Registry](https://github.com/dc-js/dc.js/blob/develop/web/docs/api-latest.md#dcchartregistry--object). Then all charts in the chart group pull new data from their crossfilter groups and animate from the old data to the new data.
+There really is no magic - when you filter a chart, it sets the filter on the corresponding dimension object. Then the chart broadcasts a redraw message to the other charts in the chart group using the [Chart Registry](https://github.com/dc-js/dc.js/blob/develop/web/docs/api-latest.md#dcchartregistry--object). Then all charts in the chart group pull new data from their crossfilter groups and animate from the old data to the new data.
 
-(These are two separate meanings of the word "group". A crossfilter group is really a grouping or binning of the data. A chart group is a set of charts that respond to each other. Usually a chart group is associated with a crossfilter object.)
+(These are two separate meanings of the word "group". A crossfilter group is really a grouping or binning of the data. A chart group is a set of charts that respond to each other. Usually a chart group is associated with a crossfilter instance and a dataset.)
 
 In almost all cases, a dimension is write-only and a group is read-only. The only exception in standard dc.js usage is that the data chart pulls ungrouped data directly from its dimension.
 
@@ -55,11 +55,41 @@ Or, check out Ethan Jewett's [reductio library](https://github.com/esjewett/redu
 
 ### How do I reduce multiple values at once?
 
-There are lots of ways to do reductions with crossfilter.  I'll just cover the two most common cases here, rows that contain a single value but a different value per row, and rows that contain multiple values.  Both use [the general form of group.reduce](https://github.com/square/crossfilter/wiki/API-Reference#group_reduce)
+There are lots of ways to do reductions with crossfilter.  Let's cover the three most common cases here:
+1. Reducing a few known values per row
+2. Reducing rows that contain a single value but a different value per row
+3. Reducing rows that each contain multiple values
 
-#### What if rows contain a single value but a different value per row?
+All of these use [the general form of group.reduce](https://github.com/square/crossfilter/wiki/API-Reference#group_reduce)
 
-Say there is a field `type` in each row which determines which type of value the row's `value` field contributes to.
+#### Reducing a few known values per row
+
+If there are just a few known values from known fields (a couple sums and counts, say, or a sum and color) it's straightforward to reduce the values into an an object directly:
+
+```js
+// reduce the total of field1 into sum1 and the total of field2 into sum2
+var group = dimension.group.reduce(
+    function(p, v) { // add
+        p.sum1 += v.field1;
+        p.sum2 += v.field2;
+        return p;
+    },
+    function(p, v) { // remove
+        p.sum1 -= v.field1;
+        p.sum2 -= v.field2;
+        return p;
+    },
+    function() { // init
+        return {sum1: 0, sum2: 0};
+    }
+);
+```
+
+This is simple because we know the exact fields we create, and we can properly initialize them to zero.
+
+#### Reducing rows that contain a single value but a different value per row
+
+Say that each row has fields `type` and `value`. `type` determines the name of the value which `value` should contribute to.
 
 ```js
 var group = dimension.group().reduce(
@@ -77,7 +107,9 @@ var group = dimension.group().reduce(
 ```
 This reduces the sum of any field `type`s it finds; if you want a count, use `1` instead of `v.value`.
 
-#### What if the rows contain multiple values?
+Note that each time we add a row to the reduction, we have to default the field with name `v.type` to zero. Otherwise, we would add a number to `undefined`, which produces `NaN`. It's not necessary to do this in the remove function, because crossfilter will only remove a row after it was added.
+
+#### Reducing rows that each contain multiple values
 
 Here we use the reusable reduce function pattern from above, to avoid tying the functions to global variables:
 ```js
