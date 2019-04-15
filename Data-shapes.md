@@ -10,7 +10,7 @@ By default, X and Y are driven by the `keyAccessor` and `valueAccessor`, respect
 
 The key is an array of X and Y coordinates. This does not allow symbols/cells to change position. ([#621](https://github.com/dc-js/dc.js/issues/621), [#702](https://github.com/dc-js/dc.js/issues/702)). But it seems to be necessary to implement 2D brushing for the scatter plot, since a filter can only look at the key.
 
-Sometimes people stick the color in a third element of the key array because it's easier to create a custom key than a custom value.
+Sometimes people stick the color in a third element of the key array because it's easier to create a custom key than a custom value. This works because [dc.filters.RangedTwoDimensionalFilter](https://dc-js.github.io/dc.js/docs/html/dc.filters.RangedTwoDimensionalFilter.html) ignores any extra dimensions in the key, but technically it makes more sense to [reduce multiple values](https://github.com/dc-js/dc.js/wiki/FAQ#how-do-i-reduce-multiple-values-at-once).
 
 #### Bar chart and line chart
 
