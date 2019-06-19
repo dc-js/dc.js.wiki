@@ -420,6 +420,26 @@ function remove_empty_bins(source_group) {
 }
 ```
 
+### Fake dimensions
+The `dataTable` is the only chart that fetches data from a crossfilter dimension. As noted [in the docs](http://dc-js.github.io/dc.js/docs/html/dc.dataTable.html), you can pass a group as the `dimension` parameter if you want to display aggregated data instead of raw data rows.
+
+The only catch is that this will only support descending order, without a little help, since a group only supports `.top()` but not `.bottom()`.
+
+Here is a "fake dimension" you can use to wrap the group and provide `.bottom()` in order to use ascending order:
+
+```js
+function reversible_group(group) {
+    return {
+        top: function(N) {
+            return group.top(N);
+        },
+        bottom: function(N) {
+            return group.top(Infinity).slice(-N).reverse();
+        }
+    };
+}
+```
+
 ### Do reductions that require all the row data
 Note: [reductio](https://github.com/esjewett/reductio) does min, max, and median out of the box, so if that's all you need, you should use reductio. This section is if you need to do something more complicated, or if you don't want the dependency or want to understand how this works.
 
