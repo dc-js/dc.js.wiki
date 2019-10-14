@@ -423,13 +423,13 @@ function remove_empty_bins(source_group) {
 ### Fake GroupAll
 Sometimes it's useful to create a "fake groupAll" object, for example to pass to [dc.numberDisplay](https://dc-js.github.io/dc.js/docs/html/dc.numberDisplay.html). This is an object with a `.value()` method that dynamically computes some value in response to changes in the filters.
 
-For example, here is a *unique count* fake groupAll which takes a group and returns the number of bins in the group:
+For example, here is a *unique count* fake groupAll which takes a group and returns the number of non-zero bins in the group:
 
 ```js
 function unique_count_groupall(group) {
   return {
     value: function() {
-      return group.all().length;
+      return group.all().filter(kv => kv.value).length;
     }
   };
 }
