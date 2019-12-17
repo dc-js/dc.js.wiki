@@ -9,6 +9,15 @@ The assumption is that you don't want to remove data from the current chart when
 
 If you want to have two charts tracking the same data and filtering each other, create a duplicate dimension and give each chart its own dimension and group. Except with [range/focus charts](https://github.com/dc-js/dc.js/blob/develop/web/docs/api-latest.md#coordinategridmixinrangechartrangechart--coordinategridmixin), you almost always want each chart to have its own dimension, with its group created from the dimension.
 
+### Why does everything break after a call to `.xAxis` or `.yAxis`??
+Although most dc.js methods chain, some do not chain to the same object. `xAxis` returns a d3 axis object which is not the chart. If you access the axis objects of a chart, do it last or do it in a separate line:
+
+```js
+var chart = dc.barChart(...).this(...).that(...);
+var xAxis = chart.xAxis().tickFormat(...).ticks(...);
+var yAxis = chart.yAxis().tickFormat(...).ticks(...);
+```
+
 ### How does dc.js work?
 There really is no magic - when you filter a chart, it sets the filter on the corresponding dimension object. Then the chart broadcasts a redraw message to the other charts in the chart group using the [Chart Registry](https://github.com/dc-js/dc.js/blob/develop/web/docs/api-latest.md#dcchartregistry--object). Then all charts in the chart group pull new data from their crossfilter groups and animate from the old data to the new data.
 
@@ -538,14 +547,6 @@ Check that you have set `.xUnits` on your chart. The parameter should correspond
 * if the X scale is [a D3 Ordinal Scale](https://github.com/d3/d3/blob/master/API.md#ordinal-scales), `xUnits` should be [`dc.units.ordinal`](https://dc-js.github.io/dc.js/docs/html/dc.units.html#.ordinal__anchor)
 * if the X scale is [a D3 Time Scale](https://github.com/d3/d3-scale/blob/master/README.md#scaleTime), `xUnits` should be one of the [d3 time interval ranges](https://github.com/d3/d3-time/blob/master/README.md#ranges)
 
-### Why does everything break after a call to `.xAxis` or `.yAxis`??
-Although most dc.js methods chain, some do not chain to the same object. `xAxis` returns a d3 axis object which is not the chart. If you access the axis objects of a chart, do it last or do it in a separate line:
-
-```js
-var chart = dc.barChart(...).this(...).that(...);
-var xAxis = chart.xAxis().tickFormat(...).ticks(...);
-var yAxis = chart.yAxis().tickFormat(...).ticks(...);
-```
 
 ### Why does a function I created in a loop not work?
 (This is a general JavaScript question, but it comes up a lot with d3 & dc because a lot of function objects are used.)
