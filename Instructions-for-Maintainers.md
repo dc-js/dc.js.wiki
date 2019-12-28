@@ -114,7 +114,7 @@ cdnjs will pick it up automatically.
 
 
 ### Publish to the web
-The website now follows `master`, so it needs to be updated after each hotfix or release. This is especially important because github.io is a decent CDN for anyone who just wants the latest release of dc.js.
+The website follows `master`, so it needs to be updated after each hotfix or release. 
  1. `git checkout master`
  1. `git push`
  2. *Wait for Travis tests to cycle!*
