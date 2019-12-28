@@ -2,7 +2,7 @@
 
 Also applies to changes without PRs.
 
-Ensure origin looks like this in `.git/config`. The key element here is the second fetch statement
+Optional: ensure origin looks like this in `.git/config`. The key element here is the second fetch statement
 ```
 [remote "origin"]
   url = git@github.com:dc-js/dc.js.git
@@ -10,20 +10,22 @@ Ensure origin looks like this in `.git/config`. The key element here is the seco
   fetch = +refs/pull/*/head:refs/remotes/origin/pr/*
 ```
 
+**2019 update**: a better way to do this is to add the contributor's fork as a remote. The advantage is the ability to push the changes back after they have been rebased (if the contributor so allowed). This rewrites the PR and their branch and reflects as a merge in the GitHub UI, with the correct commits.
+
 We use the git-flow workflow to support two active versions at once - see [Development Branches](Versioning-and-Branches#Development-Branches) for details. The [AVH Edition of git-flow](https://github.com/petervanderdoes/gitflow-avh) is really helpful.
 
 ### General build steps
 
-Follow these rigorously when tagging a new version!  Follow them even if you're not.
+Please follow these steps rigorously when tagging a new version.
 
-You'll need to decide whether you will merge the change as a hotfix (to master), or as a feature (to develop).
+You'll need to decide whether you will merge the change as a hotfix (to master), or as a feature (to develop). 
 
  0. `npm update` (update node modules that may be pulled into `web/`)
- 1. **Change version** in package.json, component.json (if doing a hotfix or release)
+ 1. **Change version** in package.json
  2. `grunt docs`
- 3. `grunt test && grunt test-browserify`
- 4. Check in artifacts
- 4. Add entries to Changelog.md
+ 3. `grunt test` or `grunt ci`
+ 4. ***(v3 support and special npm branches only)*** Check in artifacts
+ 5. Add entries to Changelog.md
 
 ### Merge a hotfix
 
@@ -43,7 +45,7 @@ This will do all the merges, and you may have to work the mergetool a few times.
 
 #### Ugh, merge conflicts!
 
-Unfortunately, you ***will*** get a bunch of merge conflicts at this point due to all the artifacts.
+***If you're working on a pre-4 version***, you ***will*** get a bunch of merge conflicts at this point due to all the artifacts. Skip the artifacts for v4+ releases!
 
 Get a list of conflicts with `git status`
 
