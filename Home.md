@@ -36,7 +36,7 @@ Version 4.* is compatible with d3 versions 4 and 5. It is not compatible with IE
 
 ```
 https://unpkg.com/dc@%5E4.0.0-beta.1/dist/dc.js
-https://unpkg.com/dc@%5E4.0.0-beta.1/dist/style/dc.js
+https://unpkg.com/dc@%5E4.0.0-beta.1/dist/style/dc.css
 ```
 
 or copy the latest links from [CDNJS](https://cdnjs.com/libraries/dc)
