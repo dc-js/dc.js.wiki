@@ -24,7 +24,7 @@ You'll need to decide whether you will merge the change as a hotfix (to master),
  1. **Change version** in package.json
  2. `grunt docs`
  3. `grunt test` or `grunt ci`
- 4. ***(v3 support and special npm branches only)*** Check in artifacts
+ 4. ***(v3 and earlier and special npm branches only)*** Check in artifacts
  5. Add entries to Changelog.md
 
 ### Merge a hotfix
