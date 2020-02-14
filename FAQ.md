@@ -164,13 +164,17 @@ There are two ways to do this.
  2. Another way is to create a "fake group".  The idea is to wrap the original group from crossfilter in another object which will first fetch the results from the original group and then do something to them: add bins, remove bins, manipulate keys or values. 
 
 ### Fake Groups
-dc.js uses a very limited part of the crossfilter API - in fact, it only uses `dimension.filter()` and `group.all()`. 
-
-(Exceptions: the `dataTable` uses `dimension.top()` and `dimension.bottom()`. Prior to 2.1.2 [capped charts used `group.top()`](https://github.com/dc-js/dc.js/issues/934). dc.js also uses [crossfilter.quicksort](https://github.com/square/crossfilter/wiki/API-Reference#quicksort).)
+dc.js uses a very limited part of the crossfilter API - in fact, or the most part it only uses `dimension.filter()` (`filterRange` etc.) and `group.all()`.
 
 This means you can easily change the way dc.js pulls data, in order to change the shape or values. 
 
 Just create an object with a `.all() method and pass this "fake group" to your chart where you would have passed the original group, and your chart will read from it instead.
+
+In some cases, you may need to implement other methods.
+
+The `dataTable` uses `dimension.top()` and `dimension.bottom()`, and it can be used with a group, so the fake group may [need these as well](#-but-i-need-top). 
+
+Prior to 2.1.2 [capped charts also used `group.top()`](https://github.com/dc-js/dc.js/issues/934).
 
 Some fake group generation functions are shown below.  Each takes a group and produces a fake group which you pass to dc.js instead of the original group.
 
@@ -188,6 +192,8 @@ chart.dimension(dim)
     ...
 ```
 Some examples of "fake groups" follow. You can find many more by [searching on Stack Overflow](https://stackoverflow.com/search?q=%5Bdc.js%5D+fake+group).
+
+<sup>*</sup>
 
 #### Remove empty bins
 ```js
