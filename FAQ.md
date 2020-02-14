@@ -412,9 +412,13 @@ Round group values to a quantum.
 
 
 #### ... but I need `.top()`?
-Prior to 2.1.2 [capped charts used `group.top()`](https://github.com/dc-js/dc.js/issues/934). If you are using an old version of dc.js with one of the capped charts (e.g. the row chart with `.rowsCap()`, you may also need to define a `top` method on the fake group, which returns items in sorted order just like [crossfilter's group.top does](https://github.com/square/crossfilter/wiki/API-Reference#group_top).  
+Since it expects a dimension instead of a group, the data table uses `.top()` or `.bottom()` to fetch data.
 
-Here is an example expanding `remove_empty_bins` with `.top()`.  The process is similar for the other fake groups:
+Also, prior to 2.1.2 [capped charts used `group.top()`](https://github.com/dc-js/dc.js/issues/934).
+
+If you are using a [fake group](#fake-groups) and you get an error saying that one of these methods is not defined, you can add the method to the fake group. These should return items in sorted order just like [crossfilter's group.top](https://github.com/square/crossfilter/wiki/API-Reference#group_top) and [dimension.bottom](https://github.com/square/crossfilter/wiki/API-Reference#dimension_bottom) do. `.all()` returns bins ordered by their key.
+
+Here is an example expanding `remove_empty_bins` with `.top()`.  The process is similar for other fake groups:
 
 ```js
 function remove_empty_bins(source_group) {
