@@ -13,16 +13,15 @@ Often there's a group element `<g>` which wraps the visual element and other stu
 | Chart | Item | Selector | Visual Element |
 | ----- | ---- | -------- | -------------- |
 | [dc.barChart](http://dc-js.github.io/dc.js/docs/html/dc.barChart.html) | bar | `rect.bar` |
+| [dc.bubbleChart](http://dc-js.github.io/dc.js/docs/html/dc.bubbleChart.html)<br>[dc.bubbleOverlay](http://dc-js.github.io/dc.js/docs/html/dc.bubbleOverlay.html) | bubble | `g.node` | `circle.bubble` |
+| [dc.dataTable](https://dc-js.github.io/dc.js/docs/html/dc.dataTable.html) | row | `tr.dc-table-row` |
+|  | section header | `tr.dc-table-section` or `tr.dc-table-group` |
+|  | cell | `td.dc-table-column` |
+|  | column header | `th.dc-table-head` || [dc.heatMap](http://dc-js.github.io/dc.js/docs/html/dc.heatMap.html) | cell/rect | `g.box-group` |`rect.heat-box` |
 | [dc.lineChart](http://dc-js.github.io/dc.js/docs/html/dc.lineChart.html) | line | `path.line` |
 |  | area fill | `path.area` |
 |  | dot | `circle.dot` |
-| [dc.bubbleChart](http://dc-js.github.io/dc.js/docs/html/dc.bubbleChart.html)<br>[dc.bubbleOverlay](http://dc-js.github.io/dc.js/docs/html/dc.bubbleOverlay.html) | bubble | `g.node` | `circle.bubble` |
-| [dc.heatMap](http://dc-js.github.io/dc.js/docs/html/dc.heatMap.html) | cell/rect | `g.box-group` |`rect.heat-box` |
 | [dc.pieChart](http://dc-js.github.io/dc.js/docs/html/dc.pieChart.html) | slice | `g.pie-slice` | `g.pie-slice path` |
 |  | label | `text.pie-label` |
 | [dc.rowChart](http://dc-js.github.io/dc.js/docs/html/dc.rowChart.html) | row | `g.row` | `g.row rect` |
 | [dc.scatterPlot](https://dc-js.github.io/dc.js/docs/html/dc.scatterPlot.html) | dot/symbol | `path.symbol` |
-| [dc.dataTable](https://dc-js.github.io/dc.js/docs/html/dc.dataTable.html) | row | `tr.dc-table-row` |
-|  | section header | `tr.dc-table-section` or `tr.dc-table-group` |
-|  | cell | `td.dc-table-column` |
-|  | column header | `th.dc-table-head` |
