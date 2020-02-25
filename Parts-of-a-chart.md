@@ -5,8 +5,6 @@ This screenshot shows which accessors control which text in a chart.
 
 ([fiddle](https://jsfiddle.net/gordonwoodhull/pbsg41zq/13/))
 
-## Documentation
-
 * [xAxisLabel](https://dc-js.github.io/dc.js/docs/html/CoordinateGridMixin.html#xAxisLabel__anchor)
 * [yAxisLabel](https://dc-js.github.io/dc.js/docs/html/CoordinateGridMixin.html#yAxisLabel__anchor)
 * [label](https://dc-js.github.io/dc.js/docs/html/BaseMixin.html#label__anchor)
