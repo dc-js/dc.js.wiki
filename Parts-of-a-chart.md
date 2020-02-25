@@ -1,4 +1,4 @@
-This screenshot shows which accessors control which text in a chart.
+This screenshot shows which properties and accessors control which text in a chart.
 
 
 ![labels screenshot](dcjs-labels.png)
