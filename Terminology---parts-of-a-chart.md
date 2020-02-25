@@ -3,7 +3,7 @@ This screenshot shows which accessors control which text in a chart.
 
 ![labels screenshot](dcjs-labels.png)
 
-Fiddle: https://jsfiddle.net/gordonwoodhull/pbsg41zq/10/
+([fiddle](https://jsfiddle.net/gordonwoodhull/pbsg41zq/13/))
 
 ## Documentation
 
