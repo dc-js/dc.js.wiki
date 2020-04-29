@@ -193,8 +193,6 @@ chart.dimension(dim)
 ```
 Some examples of "fake groups" follow. You can find many more by [searching on Stack Overflow](https://stackoverflow.com/search?q=%5Bdc.js%5D+fake+group).
 
-<sup>*</sup>
-
 #### Remove empty bins
 ```js
 function remove_empty_bins(source_group) {
