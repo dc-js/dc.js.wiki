@@ -14,6 +14,8 @@ Often there's a group element `<g>` which wraps the visual element and other stu
 | ----- | ---- | -------- | -------------- |
 | [dc.barChart](http://dc-js.github.io/dc.js/docs/html/dc.barChart.html) | bar | `rect.bar` |
 | [dc.boxPlot](http://dc-js.github.io/dc.js/docs/html/dc.boxPlot.html) | dot | `circle.data` |
+|  | dot| `circle.outlierBold` |
+|  | dot | `circle.outlier` |
 |  | box | `rect.box` |
 | [dc.bubbleChart](http://dc-js.github.io/dc.js/docs/html/dc.bubbleChart.html)<br>[dc.bubbleOverlay](http://dc-js.github.io/dc.js/docs/html/dc.bubbleOverlay.html) | bubble | `g.node` | `circle.bubble` |
 | [dc.dataTable](https://dc-js.github.io/dc.js/docs/html/dc.dataTable.html) | row | `tr.dc-table-row` |
