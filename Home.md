@@ -53,6 +53,7 @@ or copy the latest links from [CDNJS](https://cdnjs.com/libraries/dc)
     * [Top Causes of Death by State](https://www.infino.me/usa-mortality), by Cosmo
     * [Startup Founder Demographics](http://dataviz.pitchbook.com/founders/)
     * [Motorcycle riders' performance comparison](https://marioalberich.com/motoviz/), by Mario Alberich
+    * [Buscador de plazas de la RPT de la Junta de Andalucía](https://davidfunci.neocities.org/rptja/), by David Reyes López
 * **Vida.io**
     * [Sales Opportunities Dashboard](https://vida.io/documents/AS7wSdfQWAdzPbZYN)
     * [Twitter Analytics Dashboard](https://vida.io/documents/qcNqZk8oRMPCdFHg9)
