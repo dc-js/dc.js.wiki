@@ -41,22 +41,16 @@ or copy the latest links from [CDNJS](https://cdnjs.com/libraries/dc)
 
 ## Community Examples
 * **Applications**
-    * [Who will quit the company next?](http://www.demos.donneesbrutes.com/who-will-quit-next), by Mathieu Anderhalt from [Données Brutes](http://www.donneesbrutes.com)
     * [Paleo Climate Proxies Finder](http://climateproxiesfinder.ipsl.fr/), by Patrick Brockmann, Cathy Nangini
     * [Scoring the European Parliament](http://www.score-ep.org/), by Xavier Dutoit
     * [Epistat - Belgian Infectious Diseases](https://epistat.wiv-isp.be/), by Mathias Leroy
-    * [Nashville Building Permit Mashup](http://cmvee.github.io/Nashville-Building-Permits/), by Chris Vincent
     * [Morocco's 2016 Budget analysis](http://labs.bolddata.net/#detailed-tab), by Anass Bensrhir
-    * [Dive into the Lending Club Data](http://100mdeep.com/), by Clement Miglietti
     * [Stock Market Selection Strategy](http://www.acrodatics.com), by Lon Riesberg
     * [Microbial Pan-genome Analysis and Visualization](http://pangenome.tuebingen.mpg.de/), by Wei Ding
     * [Top Causes of Death by State](https://www.infino.me/usa-mortality), by Cosmo
-    * [Startup Founder Demographics](http://dataviz.pitchbook.com/founders/)
     * [Motorcycle riders' performance comparison](https://marioalberich.com/motoviz/), by Mario Alberich
     * [Buscador de plazas de la RPT de la Junta de Andalucía](https://davidfunci.neocities.org/rptja/), by David Reyes López
-* **Vida.io**
-    * [Sales Opportunities Dashboard](https://vida.io/documents/AS7wSdfQWAdzPbZYN)
-    * [Twitter Analytics Dashboard](https://vida.io/documents/qcNqZk8oRMPCdFHg9)
+    * [Chinese Political Prisoners](https://china.political-prisoner.org/en/), by a-prisoner
 * **Bl.ocks.org**
     * [Emergency cases in Rwanda](http://bl.ocks.org/ewheeler/5354775), by Evan Wheeler
     * [Earthquake Data Discovery](http://bl.ocks.org/d3noob/6077996), by d3noob
@@ -65,7 +59,6 @@ or copy the latest links from [CDNJS](https://cdnjs.com/libraries/dc)
     * [IMDb Ratings Chart](http://diegostrubolini.github.io/infovis/imdb-reviews), by Diego Strubolini
     * [Signal Analysis on S&P 500](http://timelyportfolio.github.io/rCharts_crossfilter_dcjs/signal_slidify_withcumul.html), by @timelyportfolio
     * [Public Accounts of Canada](http://tedstrauss.github.io/expenditures/), by Ted Strauss
-    * [Ireland's Property Price Register](http://colmmcdonnell.github.io/ppr/), by Colm McDonnell
     * [Snack Dashboard](http://jeroenooms.github.io/dashboard/snack/), by Jeroen Ooms
 
 
