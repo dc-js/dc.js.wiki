@@ -455,7 +455,11 @@ function unique_count_groupall(group) {
 ### Fake dimensions
 The `dataTable` is the only chart that fetches data from a crossfilter dimension. As noted [in the docs](http://dc-js.github.io/dc.js/docs/html/dc.dataTable.html), you can pass a group as the `dimension` parameter if you want to display aggregated data instead of raw data rows.
 
-The only catch is that this will only support descending order, without a little help, since a group only supports `.top()` but not `.bottom()`.
+The only catch is that this will only support descending order, without a little help, since a group only supports `.top()` but not `.bottom()`. So you may get an error like
+
+```
+_chart.dimension(...).bottom is not a function
+```
 
 Here is a "fake dimension" you can use to wrap the group and provide `.bottom()` in order to use ascending order:
 
