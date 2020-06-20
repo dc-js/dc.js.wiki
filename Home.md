@@ -44,7 +44,6 @@ or copy the latest links from [CDNJS](https://cdnjs.com/libraries/dc)
     * [Paleo Climate Proxies Finder](http://climateproxiesfinder.ipsl.fr/), by Patrick Brockmann, Cathy Nangini
     * [Scoring the European Parliament](http://www.score-ep.org/), by Xavier Dutoit
     * [Epistat - Belgian Infectious Diseases](https://epistat.wiv-isp.be/), by Mathias Leroy
-    * [Morocco's 2016 Budget analysis](http://labs.bolddata.net/#detailed-tab), by Anass Bensrhir
     * [Stock Market Selection Strategy](http://www.acrodatics.com), by Lon Riesberg
     * [Microbial Pan-genome Analysis and Visualization](http://pangenome.tuebingen.mpg.de/), by Wei Ding
     * [Top Causes of Death by State](https://www.infino.me/usa-mortality), by Cosmo
