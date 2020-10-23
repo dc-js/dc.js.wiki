@@ -271,7 +271,6 @@ function fill_intervals(group, interval) {
 ```
 
 #### Remove particular bins
-(Really just a specialization of `filter_bins`, but a common one.)
 ```js
 function remove_bins(source_group) { // (source_group, bins...}
     var bins = Array.prototype.slice.call(arguments, 1);
