@@ -562,7 +562,7 @@ Check that you have set `.xUnits` on your chart. The parameter should correspond
 ### Why does a function I created in a loop not work?
 (This is a general JavaScript question, but it comes up a lot with d3 & dc because a lot of function objects are used.)
 
-If you refer to a variable outside the body of the lambda function, you are using the variable by reference, not by value.  So when the function is run, it will have the current value of the variable, not the value the variable had when you created the function:
+If you refer to a variable outside the body of the function, you are using the variable by reference, not by value.  So when the function is run, it will have the current value of the variable, not the value the variable had when you created the function:
 
 ```js
 var a = []
@@ -570,7 +570,17 @@ for(var i = 0; i < 10; ++i) a.push(function() { return i;});
 a.map(function(f) { return f(); }); // returns [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
 ```
 
-One way around this is to "capture" the value using an auxiliary function:
+The easiest way to fix this is often to use [Array.forEach](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach) instead of a for loop:
+
+```js
+var a = []
+d3.range(10).forEach(function(i) { a.push(function() { return i;}); });
+a.map(function(f) { return f(); }); // returns [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+```
+
+This works because the intervening function captures the current value in a local variable.
+
+You can also use an auxiliary function:
 ```js
 var a = []
 function helper(i) { return function() { return i; }; };
