@@ -575,7 +575,7 @@ The easiest way to fix this is often to use [Array.forEach](https://developer.mo
 ```js
 var a = []
 d3.range(10).forEach(function(i) { a.push(function() { return i;}); });
-a.map(function(f) { return f(); }); // returns [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+a.map(function(f) { return f(); }); // returns [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 ```
 
 This works because the intervening function captures the current value in a local variable.
