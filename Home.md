@@ -41,6 +41,7 @@ or copy the latest links from [CDNJS](https://cdnjs.com/libraries/dc)
 
 ## Community Examples
 * **Applications**
+    * [Business intelligence dashboard (mobile-friendly)](https://webreportingstudio.com/hub/dcjs-order/start), by Daniel Oberbillig
     * [Paleo Climate Proxies Finder](http://climateproxiesfinder.ipsl.fr/), by Patrick Brockmann, Cathy Nangini
     * [Scoring the European Parliament](http://www.score-ep.org/), by Xavier Dutoit
     * [Epistat - Belgian Infectious Diseases](https://epistat.wiv-isp.be/), by Mathias Leroy
