@@ -437,7 +437,7 @@ function remove_empty_bins(source_group) {
 ```
 
 ### Fake GroupAll
-Sometimes it's useful to create a "fake groupAll" object, for example to pass to [dc.numberDisplay](https://dc-js.github.io/dc.js/docs/html/dc.numberDisplay.html). This is an object with a `.value()` method that dynamically computes some value in response to changes in the filters.
+Sometimes it's useful to create a "fake groupAll" object, for example to pass to [dc.numberDisplay](https://dc-js.github.io/dc.js/docs/html/dc.numberDisplay.html). This is an object with a `.value()` method that dynamically computes some value in response to changes in the filters - the same signature as crossfilter's [groupAll objects](https://github.com/crossfilter/crossfilter/wiki/API-Reference#crossfilter_groupAll).
 
 For example, here is a *unique count* fake groupAll which takes a group and returns the number of non-zero bins in the group:
 
