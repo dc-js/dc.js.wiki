@@ -270,6 +270,37 @@ function fill_intervals(group, interval) {
 }
 ```
 
+### Fill missing numeric-keyed data
+
+With fill value and stride, as [answered here](https://stackoverflow.com/questions/65637298/d3-break-line-graph-if-no-data).
+
+```js
+function fill_ints(group, fillval, stride = 1) {
+    return {
+      all: function() {
+        var orig = group.all();
+        var target = d3.range(orig[0].key, orig[orig.length-1].key, stride); // 2
+        var result = [];
+        for(var oi = 0, ti = 0; oi < orig.length && ti < target.length;) {
+          if(orig[oi].key <= target[ti]) {
+            result.push(orig[oi]);
+            if(orig[oi++].key === target[ti])
+              ++ti;
+          } else {
+            result.push({key: target[ti], value: fillval});
+            ++ti;
+          }
+        }
+        if(oi<orig.length)
+          Array.prototype.push.apply(result, orig.slice(oi));
+        if(ti<target.length)
+          result = [...result, ...target.slice(ti).map(t => ({key: t, value: fillval}))];
+        return result;
+      }
+    };
+}
+```
+
 #### Remove particular bins
 ```js
 function remove_bins(source_group) { // (source_group, bins...}
