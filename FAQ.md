@@ -270,7 +270,7 @@ function fill_intervals(group, interval) {
 }
 ```
 
-### Fill missing numeric-keyed data
+#### Fill missing numeric-keyed data
 
 With fill value and stride, as [answered here](https://stackoverflow.com/questions/65637298/d3-break-line-graph-if-no-data).
 
