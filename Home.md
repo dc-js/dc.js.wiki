@@ -52,7 +52,7 @@ or copy the latest links from [CDNJS](https://cdnjs.com/libraries/dc)
     * [Top Causes of Death by State](https://www.infino.me/usa-mortality), by Cosmo
     * [Motorcycle riders' performance comparison](https://marioalberich.com/motoviz/), by Mario Alberich
     * [Buscador de plazas de la RPT de la Junta de Andalucía](https://davidfunci.neocities.org/rptja/), by David Reyes López
-    * [Chinese Political Prisoners](https://china.political-prisoner.org/en/), by a-prisoner
+    * [Chinese Political Prisoners](https://political-prisoner.github.io/china/en/), by a-prisoner
 * **Bl.ocks.org**
     * [Emergency cases in Rwanda](http://bl.ocks.org/ewheeler/5354775), by Evan Wheeler
     * [Earthquake Data Discovery](http://bl.ocks.org/d3noob/6077996), by d3noob
